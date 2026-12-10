@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Map | Quick Commerce Engineering</title>
+<meta name="description" content="Five research lanes for last-mile delivery engineering: dispatch and routing, dark store fulfillment, networks and providers, people and rules, and the Learn library.">
+<link rel="canonical" href="https://meiftikaralam.github.io/quick-commerce-engineering/research-map.html">
+<meta property="og:title" content="Research Map | Quick Commerce Engineering">
+<meta property="og:description" content="Five research lanes for last-mile delivery engineering: dispatch and routing, dark store fulfillment, networks and providers, people and rules, and the Learn library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meiftikaralam.github.io/quick-commerce-engineering/research-map.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Quick Commerce Engineering" href="feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Quick Commerce Engineering","description":"Five research lanes for last-mile delivery engineering: dispatch and routing, dark store fulfillment, networks and providers, people and rules, and the Learn library.","url":"https://meiftikaralam.github.io/quick-commerce-engineering/research-map.html","author":{"@type":"Person","name":"Iftikar"}}</script>
+</head>
+<body>
+<!-- SITE-HEADER -->
+<header class="site-header">
+<div class="wrap">
+<p class="brand"><a href="index.html">Quick Commerce Engineering</a></p>
+<p class="tagline">Last-mile delivery and fulfillment systems, explained in simple words.</p>
+<nav class="site-nav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="editions.html">Daily Editions</a>
+<a href="posts.html">Posts</a>
+<a href="research-map.html" class="active">Research Map</a>
+<a href="sources.html">Sources</a>
+<a href="about.html">About</a>
+</nav>
+</div>
+</header>
+<!-- /SITE-HEADER -->
+<main class="wrap">
+<h1>Research map</h1>
+<p>The topic taxonomy for this blog. Each edition story and Learn piece files under one lane. The open questions under each lane are the research queue.</p>
+<h2>Lane 1: Dispatch and routing</h2>
+<p>Core mechanisms: rider and order assignment, batching, just-in-time assignment, logistic zones, vehicle routing with time windows, arrival-time prediction, supply incentives, marketplace balance.</p>
+<p>Open questions:</p>
+<ul>
+<li>How do assignment systems trade delivery speed against batching efficiency in production, and who sets the trade-off weights?</li>
+<li>What does reinforcement learning add on top of a constraint optimizer, and what safeguards keep it inside latency and feasibility limits?</li>
+<li>How accurate are arrival-time models after the routing engine baseline, and how is error measured: mean error, late-tail error, or on-time rate?</li>
+<li>How do zones get drawn and redrawn as demand shifts across a city?</li>
+</ul>
+<p>Primary sources: DoorDash dispatch posts, Swiggy Bytes assignment posts, Uber DeepETA, Instacart batching and routing write-ups.</p>
+<h2>Lane 2: Fulfillment and dark stores</h2>
+<p>Core mechanisms: dark store placement and radius, serviceability checks, inventory locks at cart and payment, picking paths, packing budgets, assortment selection under shelf limits, demand forecasting by area and time window, replenishment.</p>
+<p>Open questions:</p>
+<ul>
+<li>How is a dark store assortment chosen under a fixed shelf budget, and how often does it change?</li>
+<li>What does the 600-second delivery budget look like line by line, and where does it break first at peak?</li>
+<li>How do inventory locks prevent overselling without blocking honest carts?</li>
+<li>When does a second store join one order, and what does split fulfillment cost?</li>
+</ul>
+<p>Primary sources: Swiggy Instamart assignment and routing posts, Zomato and Blinkit reporting, quick commerce system design write-ups with confirmed facts labelled.</p>
+<h2>Lane 3: Networks and providers</h2>
+<p>Core mechanisms: store fulfillment, middle-mile network design under uncertainty, sortation, same-day delivery orchestration, third-party orchestration platforms, outsourced fulfillment.</p>
+<p>Open questions:</p>
+<ul>
+<li>How does a retailer decide which store or fulfillment center serves an order, and how are scheduled and unscheduled items combined?</li>
+<li>What does network design under uncertainty buy in practice: savings, resilience, or both?</li>
+<li>Where does a provider platform beat a built system: carrier breadth, implementation time, per-order cost?</li>
+</ul>
+<p>Primary sources: Amazon Science middle-mile posts, Walmart Global Tech delivery posts, Locus, FarEye, Bringg, Onfleet, ShipBob.</p>
+<h2>Lane 4: People, regulation, and hiring</h2>
+<p>Core mechanisms: worker classification tests, minimum pay for engaged time, algorithmic management disclosure, rider safety and insurance, dark store staffing models, festive and peak hiring.</p>
+<p>Open questions:</p>
+<ul>
+<li>What changes in app design when a jurisdiction presumes employment: login rules, shift offers, pay calculation, deactivation process?</li>
+<li>How is minimum pay computed from platform data, and which time counts: logged-in time or engaged time?</li>
+<li>What does a dark store crew look like by role and shift, and how does pay progress from picker to store manager?</li>
+<li>Which cities gain stores and which lose them, and what demand density separates the two?</li>
+</ul>
+<p>Primary sources: EU Platform Work Directive transposition reporting, United States Department of Labor classification rule, New York City minimum pay rules, India gig worker codes and state laws, company hiring announcements.</p>
+<h2>Lane 5: Learn, the mechanism library</h2>
+<p>One mechanism per piece, from primary sources, with a worked example. The queue:</p>
+<ol>
+<li>The vehicle routing problem with time windows, in plain words.</li>
+<li>Bipartite matching against mixed-integer programming for assignment.</li>
+<li>Ruin-and-recreate routing heuristics.</li>
+<li>Arrival-time prediction as routing baseline plus learned correction.</li>
+<li>Logistic zones and spatial indexing with H3 hexagons and geohashes.</li>
+<li>Just-in-time assignment and prep-time prediction.</li>
+<li>Batching economics: cost saved against minutes added.</li>
+<li>The dark store time budget, second by second.</li>
+<li>Assortment as a knapsack problem under shelf limits.</li>
+<li>Inventory locks: soft lock at cart, hard lock at payment.</li>
+<li>Demand forecasting signals for one small store.</li>
+<li>Serviceability: how an app decides it can serve an address.</li>
+<li>Supply incentives and peak pay as a control lever.</li>
+<li>Middle-mile network design under uncertainty.</li>
+<li>Worker classification tests and what each one asks of the app.</li>
+<li>Minimum pay arithmetic: engaged time, logged-in time, tips, and expenses.</li>
+<li>Proof of delivery and exception handling at the door.</li>
+<li>Cold chain handling inside a 10-minute promise.</li>
+<li>Split fulfillment across two dark stores.</li>
+<li>Reading an engineering blog claim: confirmed fact against common practice.</li>
+</ol>
+<div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>
+</main>
+<!-- SITE-FOOTER -->
+<footer class="site-footer">
+<div class="wrap">
+<p>Quick Commerce Engineering by Iftikar. Engineering research on last-mile delivery, quick commerce, and fulfillment.</p>
+<p><a href="feed.xml">RSS feed</a> · <a href="https://github.com/meiftikaralam/quick-commerce-engineering">Source on GitHub</a></p>
+</div>
+</footer>
+<!-- /SITE-FOOTER -->
+</body>
+</html>

@@ -1,0 +1,99 @@
+# Writing rules for Quick Commerce Engineering
+
+Adapted from Iftikar's islamicfintech.org writing rules on December 10, 2026. The discipline is the same. The subject is engineering, so the examples, terms, and diagrams change.
+
+## Voice and basics
+
+- Write in simple words, short sentences. Explain mechanics deeply: what the customer submits, what the system decides, what the rider or picker does next, and where the money and the goods move.
+- More depth means crisper and simpler. Teach one mechanism at a time.
+- No questions to the reader in blog prose, including headings. Statements only.
+- No "X, not Y" contrast flourishes. No "think of it as" analogies. No plumbing, machinery, or engine metaphors for processes. Plain direct comparisons and short plain sentences.
+- No bold-labelled prose. No staged openers, inflated significance, stock AI words, or one-line philosophical closers.
+- One term throughout a piece. Pick rider, driver, Dasher, or delivery partner for the company in the story, define it once, and keep it.
+- Cut sentences that add nothing.
+- Writing consistency is a trust signal. Same voice and simple format across editions and posts.
+
+## Reader test, run before handover every time
+
+Read the draft as a software engineer who is new to delivery systems. Fix every gap before Iftikar sees it.
+
+- Every acronym is spelled out at first mention: ETA (estimated time of arrival), VRP (vehicle routing problem), SKU (stock keeping unit, one distinct product variant), MIP (mixed-integer program), RL (reinforcement learning).
+- Every company is identified at first mention by what it does and where it operates. Zepto is an Indian quick commerce company. DoorDash is a United States delivery marketplace. Instamart is Swiggy's quick commerce arm in India.
+- Every place carries its country or state where a reader outside that market needs it. Bengaluru carries India. Seattle carries Washington.
+- Every amount in a non-USD currency carries a USD anchor at one stated rate per story.
+- Timelines run in calendar order.
+- Territory check: read the last three editions. A new event can still repeat covered ground. On thin days, show the closest filtered candidates with gate reasons before asking approval.
+- Check the company's own engineering blog and releases before failing a candidate for a missing angle.
+- Second re-read recorded before approval is asked. Figures checked against their source and footed against each other.
+
+## Numbers
+
+- Foot every figure before handover. Recompute rates, percentages, and per-order amounts against their sources. State the base where a percentage carries meaning.
+- Simple division and multiplication steps stay out of the text. State the result plainly. The steps live in the flow diagram or the worked example table where a reader needs them.
+- Delivery time budgets are stated as a budget: picking minutes, handover minutes, riding minutes. A total promise without its parts teaches nothing.
+- Company figures are labelled as company figures. Estimates from job postings, analyst counts, and third-party trackers are labelled as estimates.
+
+## Structure of an edition piece
+
+- Open with a 10-second highlight in plain sentences: what happened, the key numbers, why it matters. No bold label heading.
+- Then explain the terms used in the highlight, in flowing prose.
+- Then so what, how it works, impact, and a worked example, in short sentences, one idea each, with bridge sentences. Follow the reader's question order: what it is, why it is happening, how it works, who runs it, who it affects.
+- Where an order, goods, or money moves, the steps live in a flow diagram showing who hands what to whom, read top to bottom, with a bridge sentence before it and a plain reading after it.
+- No named-person opening example. Worked examples use plain numbers: one order, one store, one rider, one city zone.
+- End with a plain conclusion and the measures to watch.
+- Compare against the alternatives where a reader needs it. A dispatch story compares against nearest-rider assignment. A dark store story compares against store fulfillment and warehouse fulfillment. A provider story compares building the system against buying the platform.
+- Hard question rule: when a story raises an obvious engineering or compliance question, the lesson answers it. Examples: how a 10-minute promise survives a stockout, what worker classification changes in app design, what batching does to food quality and rider pay.
+
+## Selection gates
+
+Five gates before scoring.
+
+1. It happened. A launch, a published engineering post with a mechanism, a regulation taking effect, a store network change, a hiring program with numbers. Conference talk without a development does not pass.
+2. New mechanism, or a new result on a known mechanism. A new instance of a known format does not pass on its own.
+3. A named system, company, or product a reader can study now.
+4. Fresh event within about seven days for news, or a primary engineering post the blog has not covered for the Learn lane. Engineering posts age slower than news, so the Learn lane accepts older primary posts with real mechanics.
+5. Numbers with terms. Delivery times with distance and cost context. Store counts with city counts. Pay figures with engaged-time or logged-in-time bases.
+
+Scorecard for gate survivors, 100 points: teaches a mechanism ×4, engineering depth ×4, real numbers ×4, reader relevance for builders ×4, freshness ×2, each scored 1 to 5. Only 40 and above runs as a story. Below 40, the slot goes to a Learn piece.
+
+Every candidate appears in the audit report with its decision visible. The edition carries only stories at or above the cutoff. Three stories is a ceiling, not a target.
+
+## Lanes
+
+- Dispatch and routing: assignment, batching, routing, arrival-time prediction, marketplace balance.
+- Fulfillment: dark stores, picking, packing, inventory, assortment, forecasting, store placement.
+- Networks: middle-mile, sortation, store fulfillment, same-day networks, provider platforms.
+- People and rules: classification, minimum pay, safety, hiring, dark store staffing, licensing.
+- Learn: one mechanism explained from primary sources, with a worked example and a diagram.
+
+## In Short
+
+A material new development on a covered story runs in an In Short section before Today's stories. The section opens with the line "Quick updates on stories covered in earlier editions." Each item carries a bold title, 80 to 100 words in simple language, one linked line to the earlier coverage, and a source link. A follow-up with no new mechanism and no new numbers is an audit-report watch item only.
+
+## Cross-edition links
+
+Every past-edition reference carries an inline link in bracket form at the point of relevance. One line, then the link. Verify each linked page returns 200 before handover.
+
+## Title check before humanizer
+
+Title leads with "Quick Commerce Engineering News", names the day's searchable topics in reader words, about 60 characters. Description keeps the "Mon D:" format and names each story and Learn piece in searchable terms, about 150 characters.
+
+## Humanizer pass
+
+Run the 26-pattern check from the local humanizer skill on every prose piece before review. Keep every supported claim. Never invent facts to fill a gap. Final prose contains no em or en dashes. Template lines keep theirs.
+
+## Handover and approvals
+
+- Show the draft properly in full before approval, with flags attached.
+- An approval covers only what Iftikar named. Silence leaves an item unapplied. A removal order removes a piece until he orders it restored as a material new development.
+- Drafts stay in `drafts/`. The build reads only `content/editions/` and `content/posts/`. An approved edition moves to `content/editions/` on his publish word, then the site builds and the live page is verified.
+- Verify file state with grep before confirming any removal or content change. Done means verified on the live page.
+- Append every drafted story to `news-index.md` the same day. A reviewed draft counts as seen.
+- Log every Learn concept in `concepts-log.md` the same day.
+
+## Standing content rules
+
+- Educational only. Every edition and post carries the disclaimer. Companies are examples, never endorsements. Nothing here recommends buying, selling, or holding any security, and nothing here is legal or employment advice.
+- Disclaimer: "For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here."
+- Unconfirmed stack claims never run as company facts. Where a teaching source mixes confirmed facts with common industry practice, the edition keeps the labels.
+- Regulation stories state the jurisdiction, the effective date, and who must comply. Split legal readings print side by side with no verdict where authorities differ.
