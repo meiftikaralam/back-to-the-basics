@@ -166,8 +166,9 @@ def page_title(title):
         candidate = f"{base.split(' and ')[0]} | {SITE_NAME}"
     if len(candidate) > 60:
         candidate = f"{base.split(', ')[0]} | {SITE_NAME}"
-    if len(candidate) > 60:
-        candidate = candidate[:60].rsplit(" ", 1)[0]
+    while len(candidate) > 60 and " " in base:
+        base = base.rsplit(" ", 1)[0]
+        candidate = f"{base} | {SITE_NAME}"
     return candidate
 
 def chrome(title, description, canonical_path, body_html, active=""):
