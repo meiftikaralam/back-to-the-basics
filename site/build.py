@@ -157,6 +157,17 @@ def first_paragraph(md):
     return TAGLINE
 
 
+
+def page_title(title):
+    """Topic first, brand after, at most 60 characters."""
+    base = title.split(" — ")[0].strip()
+    candidate = f"{base} | {SITE_NAME}"
+    if len(candidate) > 60:
+        candidate = f"{base.split(' and ')[0]} | {SITE_NAME}"
+    if len(candidate) > 60:
+        candidate = candidate[:60].rsplit(" ", 1)[0]
+    return candidate
+
 def chrome(title, description, canonical_path, body_html, active=""):
     nav = [
         ("index.html", "Home", "home"),
@@ -339,7 +350,7 @@ def main():
             rel = f"{kind}/{item['slug']}.html"
             write_page(
                 rel,
-                chrome(item["title"][:60], item["description"], rel, item["html"], active),
+                chrome(page_title(item["title"]), item["description"], rel, item["html"], active),
             )
             pages.append(rel)
 
