@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart sells its routing | Back to the Basics</title>
+<meta name="description" content="March 2024 covers a retailer selling its truck-routing software, a grocery checkout that learned to split one basket across two payment methods, and a dark s">
+<link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-03.html">
+<meta property="og:title" content="Walmart sells its routing | Back to the Basics">
+<meta property="og:description" content="March 2024 covers a retailer selling its truck-routing software, a grocery checkout that learned to split one basket across two payment methods, and a dark s">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-03.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Back to the Basics","description":"March 2024 covers a retailer selling its truck-routing software, a grocery checkout that learned to split one basket across two payment methods, and a dark s","url":"https://meiftikaralam.github.io/back-to-the-basics/editions/2024-03.html","author":{"@type":"Person","name":"Iftikar"}}</script>
+</head>
+<body>
+<!-- SITE-HEADER -->
+<header class="site-header">
+<div class="wrap">
+<p class="brand"><a href="../index.html">Back to the Basics</a></p>
+<p class="tagline">Payments, agents, and delivery systems, explained in simple words.</p>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html">Home</a>
+<a href="../editions.html" class="active">Daily Editions</a>
+<a href="../posts.html">Posts</a>
+<a href="../research-map.html">Research Map</a>
+<a href="../sources.html">Sources</a>
+<a href="../about.html">About</a>
+</nav>
+</div>
+</header>
+<!-- /SITE-HEADER -->
+<main class="wrap">
+<h1>Walmart sells its routing, DoorDash widens SNAP, Blinkit breaks even — March 2024</h1>
+<p>March 2024 covers a retailer selling its truck-routing software, a grocery checkout that learned to split one basket across two payment methods, and a dark store network reaching its first profitable month.</p>
+<p>This is a backfill edition, researched in December 2026.</p>
+<h2>This month&#x27;s stories</h2>
+<h3>1. Walmart sells its internal routing system as a product</h3>
+<p>On March 14, 2024, Walmart made its Route Optimization software available to outside businesses through Walmart Commerce Technologies, its technology services arm. Walmart, a United States retailer, built the system for its own supply chain: planning truck routes, packing trailers, and arranging backhauls, where a truck carries goods on the return leg instead of driving empty. The 2024 event is the product launch. The routing system itself is older, and Walmart reports it won the Franz Edelman Award in 2023 for deployment at scale.</p>
+<p>Software as a service means the buyer rents the software over the internet instead of building and running it. Trailer packing means deciding which goods go into which trailer so space is used well and unloading order stays practical. An inefficient path, in Walmart&#x27;s terms, is a route the optimizer replaced with a shorter or better-loaded one.</p>
+<p>Walmart reports that using this technology it avoided 94 million pounds of carbon dioxide emissions by eliminating 30 million unnecessary miles and bypassing 110,000 inefficient paths. These are company figures. The release does not state the period over which the miles and emissions accrued, so the figures describe cumulative results rather than one year. The two figures together imply about 3.1 pounds of carbon dioxide per avoided mile, and about 270 avoided miles per bypassed path.</p>
+<p>The flow of one planning cycle looks like this.</p>
+<pre><code>Retailer loads orders, stores, and truck capacity
+  -&gt; Optimizer builds routes under time and capacity limits
+  -&gt; Optimizer packs trailers to match the route order
+  -&gt; Backhaul loads fill return legs where freight waits
+  -&gt; Trucks run the plan; results feed the next cycle</code></pre>
+<p>The diagram shows the two decisions the product sells: the route and the load. A route that ignores packing sends trucks that cannot unload in stop order. A load plan that ignores routes fills trailers for the wrong sequence of stores.</p>
+<p>Compare buying this platform with building routing in-house. Building gives a retailer control over its own constraints, such as store receiving windows and trailer rules, and it takes years of solver work to reach production quality. Buying rents that maturity and accepts the vendor&#x27;s model of the problem. The February Learn piece covered the routing problem underneath both choices.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-02.html">February 2024 edition: the vehicle routing problem with time windows</a></p>
+<p>The hard question is whether Walmart&#x27;s results transfer. The reported miles and emissions come from Walmart&#x27;s own network, with its store density and freight volume. A smaller retailer should expect the same mechanism, fewer empty miles and better-packed trailers, at a scale set by its own network. The release gives no customer results, so the transfer claim rests on the mechanism rather than measured buyer outcomes.</p>
+<p>Walmart&#x27;s launch turns an internal cost advantage into a product. Watch buyer results with stated periods, pricing by route or by truck, and whether the product extends from truck routes into last-mile van routing.</p>
+<p>Source: <a href="https://corporate.walmart.com/content/corporate/en_us//news/2024/03/14/walmart-commerce-technologies-launches-ai-powered-logistics-product.html">Walmart</a></p>
+<h3>2. DoorDash checkout learns to split a basket across two payment methods</h3>
+<p>In March 2024, DoorDash expanded SNAP and EBT grocery payment to more than 6,000 locations in the United States, with over 1.1 million consumers having added SNAP cards to the platform since the 2023 launch. SNAP is the Supplemental Nutrition Assistance Program, the United States federal food benefit. EBT, electronic benefit transfer, is the card system that carries the benefit. The engineering problem is a split basket: SNAP pays for eligible food items, and it cannot pay delivery fees, service fees, taxes, or tips. One checkout must therefore charge two payment methods for one order.</p>
+<p>Eligibility attaches to items. Each product in the catalog carries a flag for whether SNAP can pay for it. At checkout, the system totals the eligible items against the customer&#x27;s benefit balance and charges the rest, including every fee and tip, to a second payment method. The customer sees one order and two charges. The store sees one picking list. The delivery fee question matters for access, so DoorDash extended a two-month free DashPass trial to new customers who added a SNAP card. DashPass is DoorDash&#x27;s subscription, which removes delivery fees on eligible orders. The company reports DashPass members save $5 per eligible order on average. These are company figures.</p>
+<p>The flow of one SNAP order looks like this.</p>
+<pre><code>Customer builds a grocery basket
+  -&gt; System flags each item as SNAP-eligible or not
+  -&gt; Checkout totals eligible items against the benefit balance
+  -&gt; EBT card pays the eligible food total
+  -&gt; Second payment method pays fees, taxes, tip, and any remainder
+  -&gt; Store picks one order; a Dasher delivers it</code></pre>
+<p>The diagram shows the split happening at payment time, inside one order. The picking and delivery systems downstream see a normal grocery order. All the new work sits in catalog flags, balance checks, and the two-charge checkout.</p>
+<p>DoorDash reports that 49 percent of its SNAP deliveries went to consumers in low-income communities, and more than 1 in 6 went to consumers in food deserts, areas with limited access to fresh food retail. The base for both figures is DoorDash SNAP deliveries, in company-compiled data. Read them as reach indicators for the program rather than market-wide measures.</p>
+<p>Compare this checkout with a standard card checkout. A card checkout authorizes one amount against one instrument. The SNAP checkout authorizes two amounts under two rule sets, and the eligible total can change when an item is out of stock and substituted. The system must re-run the split when the basket changes, and a failed second payment must not strand a paid food order. That failure handling is where split-tender systems earn their keep.</p>
+<p>The March expansion shows a payments rule reshaping checkout design: item-level eligibility, a benefit balance check, and a second charge for everything the benefit cannot cover. Watch the location count, the share of SNAP orders completed without a second payment failure, and fee treatment for benefit customers after trial periods end.</p>
+<p>Source: <a href="https://about.doordash.com/en-us/news/doordash-expands-food-access-for-snap-customers">DoorDash</a></p>
+<h3>3. Blinkit reaches 526 dark stores and its first profitable month</h3>
+<p>Blinkit, an Indian quick commerce company owned by Zomato, an Indian food delivery company, turned adjusted EBITDA positive in March 2024. Adjusted EBITDA is earnings before interest, taxes, depreciation, and amortization, with company adjustments such as share-based pay added back. The month matters because it arrived during expansion: Blinkit added 75 net new dark stores in the quarter ending March 31, 2024, reaching 526 stores, and still covered its operating costs for the month. Zomato reported the figures in its Q4 FY24 shareholder letter in May 2024. All figures in this story are company figures, converted at ₹83 to the dollar.</p>
+<p>The store count rose from 451 to 526 in one quarter, growth of about 17 percent. The company reports the 75 additions exceeded the stores added in the three preceding quarters combined. Blinkit operated in 26 cities, with about 80 percent of stores in its top eight cities. Average delivery time in March 2024 was 12.5 minutes. Quick commerce revenue for the quarter was ₹769 crore, about $93 million, and gross order value for the financial year reached ₹12,469 crore, about $1.5 billion. Gross order value is the total value of orders placed, before the platform&#x27;s cut.</p>
+<p>The flow of money through one dark store looks like this.</p>
+<pre><code>Customers order from one dark store&#x27;s catchment
+  -&gt; Store sells goods and charges delivery and platform fees
+  -&gt; Revenue covers rent, picker and rider pay, and store costs
+  -&gt; Orders per day decide whether the store clears its costs
+  -&gt; Dense catchments add stores to shorten rides and raise orders</code></pre>
+<p>The diagram shows the unit that must work: one store, one catchment, one day of orders. Rent and staffing are fixed for the day. Revenue scales with orders. A store clears its costs when daily orders pass the level its catchment can support.</p>
+<p>The hard question is how adding stores can raise profit when every store adds rent and staff. Two effects run together. A new store shortens rides in its area, which cuts delivery time and rider cost per order. It also brings the service to customers who were too far from the old store, which adds orders. The March result says the combined effect covered expansion costs for one month. Zomato guided that adjusted EBITDA would hover near zero in following quarters as expansion continued, which keeps the March figure in proportion: one profitable month inside a build-out, reported by the company.</p>
+<p>Compare Blinkit&#x27;s position with a network still buying growth at a loss. The difference shows in the order of events. Blinkit reached monthly break-even at 526 stores, then kept expanding toward a stated goal of 1,000 stores by the end of FY25. The October 2024 edition covers the store-ramp economics Zomato disclosed later in the year.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: the dark store time budget inside a 10-minute promise</a></p>
+<p>Blinkit&#x27;s March shows density economics crossing a line: enough orders per store, in enough cities, for the network to cover its monthly costs while growing. Watch orders per store per day, delivery time as store count rises, and whether break-even survives quarters with heavier store additions.</p>
+<p>Source: <a href="https://inc42.com/features/blinkit-growth-year-fy24-zomato-quick-commerce/">Zomato Q4 FY24 shareholder letter, as reported by Inc42</a></p>
+<h2>Learn</h2>
+<h3>Batching economics: cost saved against minutes added</h3>
+<p>Batching gives one rider two or more orders on a single trip. It is the main lever dispatch systems use to cut cost per delivery, and it charges for that saving in customer minutes. Every batching decision weighs the same two quantities: rider time saved by combining trips, and delivery time added for the customer whose order waits or detours.</p>
+<p>Batch rate is the share of deliveries assigned to a rider already carrying another delivery on the same trip. A stacked delivery is one order inside such a trip. The February Learn piece covered route feasibility, the check that decides whether a combined route can still meet every promised window.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-02.html">February 2024 edition: the vehicle routing problem with time windows</a></p>
+<p>The flow of one batching decision looks like this.</p>
+<pre><code>Two orders from nearby stores become ready
+  -&gt; System builds the combined route and checks both windows
+  -&gt; Combined route saves rider time and keeps both promises
+  -&gt; Rider collects both orders, then delivers in sequence
+  -&gt; Second customer receives the order minutes later than a solo trip</code></pre>
+<p>The diagram shows the trade in one trip. The system saves a second rider journey. The second customer pays part of that saving in waiting time, and the first order rides along during the second pickup.</p>
+<p>A worked example puts numbers on the trade. Two orders sit at the same store, 12 minutes of riding from the first customer and 15 minutes from the second, with the two customers 6 minutes apart. Two solo trips cost 24 and 30 rider-minutes of round riding, 54 minutes in total. One batched trip rides to the first customer in 12 minutes, then 6 minutes to the second, and returns in 15 minutes: 33 rider-minutes. Batching saves 21 rider-minutes. The second customer waits 18 minutes from pickup instead of 15, an added 3 minutes. The first customer&#x27;s food spends the same 12 minutes riding as a solo trip, so its quality cost is near zero in this layout. Move the second pickup to a different store and the arithmetic changes: the first order waits at the second store, and its minutes grow.</p>
+<p>DoorDash describes this trade inside its optimizer: the objective function scores delivery speed and rider efficiency together, and the formulation allows routes with multiple deliveries under constraints that keep every delivery matched. The weights between speed and efficiency decide how much batching the system buys. Set the speed weight high and batches shrink. Set efficiency high and batch rate climbs while delivery duration lengthens. There is no free setting, only a chosen point on the trade.</p>
+<p>The measures to watch are batch rate, delivery duration for batched against solo orders, rider active time per delivery, and late deliveries inside batched trips. A batching change that reports cost savings without the duration figures has shown only half the trade.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash Engineering</a></p>
+<h2>Research queue</h2>
+<ul>
+<li><a href="https://commerce.walmart.com">Walmart Route Optimization product page</a> — the product surface behind story 1, for pricing and buyer terms.</li>
+<li><a href="https://www.zomato.com:443/blog/q2fy25/">Zomato Q2 FY25 shareholder letter</a> — the store-ramp break-even level disclosed later in 2024, covered in the October edition.</li>
+</ul>
+<h2>All sources</h2>
+<ul>
+<li><a href="https://corporate.walmart.com/content/corporate/en_us//news/2024/03/14/walmart-commerce-technologies-launches-ai-powered-logistics-product.html">Walmart</a> — launch date and cumulative miles, emissions, and path figures in story 1. Company figures; period not stated in the release.</li>
+<li><a href="https://about.doordash.com/en-us/news/doordash-expands-food-access-for-snap-customers">DoorDash</a> — location count, card count, delivery shares, and DashPass terms in story 2. Company figures.</li>
+<li><a href="https://inc42.com/features/blinkit-growth-year-fy24-zomato-quick-commerce/">Inc42 reporting on the Zomato Q4 FY24 letter</a> — store count, additions, March break-even, and delivery time in story 3. Company figures as reported.</li>
+<li><a href="https://www.medianama.com/2024/05/223-earnings-call-blinkit-store-expansion-ebitda-profitability-zomato/">MediaNama earnings-call report</a> — cross-check for the 526-store count, March break-even, and 12.5-minute delivery time in story 3.</li>
+<li><a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash Engineering</a> — multi-delivery routes and objective weights in the Learn piece. Company figures.</li>
+</ul>
+<hr>
+<p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
+<div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>
+</main>
+<!-- SITE-FOOTER -->
+<footer class="site-footer">
+<div class="wrap">
+<p>Back to the Basics by Iftikar. Engineering research on last-mile delivery, quick commerce, and fulfillment.</p>
+<p><a href="../feed.xml">RSS feed</a> · <a href="https://github.com/meiftikaralam/back-to-the-basics">Source on GitHub</a></p>
+</div>
+</footer>
+<!-- /SITE-FOOTER -->
+</body>
+</html>

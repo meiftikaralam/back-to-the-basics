@@ -5,3 +5,38 @@ Every Learn concept explained, with the edition that covered it. A concept repea
 - 2026-12-10 (draft): Assignment as a matching problem. Bipartite matching and the Hungarian algorithm against mixed-integer programming with a commercial solver. Vehicle routing with multiple deliveries per route. Source: DoorDash dispatch posts.
 - 2026-12-10 (draft): The dark store time budget. Picking, handover, and riding minutes inside a 10-minute promise, and the store radius the budget allows.
 - 2026-12-10 (draft): Worker classification tests in plain words. Control, profit and loss opportunity, and what each test asks of app design.
+- 2024-01 (backfill, published Dec 10, 2026): Arrival-time prediction: a routing baseline plus a learned correction.
+- 2024-02 (backfill, published Dec 10, 2026): The vehicle routing problem with time windows, in plain words.
+- 2024-03 (backfill, published Dec 10, 2026): Batching economics: cost saved against minutes added.
+- 2024-04 (backfill, published Dec 10, 2026): Pay clocks: engaged time against connected time.
+- 2024-05 (backfill, published Dec 10, 2026): Peak pay: buying rider supply by the hour and the zone.
+- 2024-06 (backfill, published Dec 10, 2026): Demand forecasting for one small store.
+- 2024-07 (backfill, published Dec 10, 2026): Inventory locks: reserving stock before the picker walks.
+- 2024-08 (backfill, published Dec 10, 2026): Picking paths: the order of picks inside the store.
+- 2024-09 (backfill, published Dec 10, 2026): Found rate and cycle counting: knowing the count is real.
+- 2024-10 (backfill, published Dec 10, 2026): Hexagonal grids: how delivery systems index a city.
+- 2024-11 (backfill, published Dec 10, 2026): Serviceability: how an app decides it can serve an address.
+- 2024-12 (backfill, published Dec 10, 2026): Middle-mile network design: planning for the day that goes wrong.
+- 2025-01 (backfill, published Dec 10, 2026): Precomputed travel-time grids: answering routing questions from a table.
+- 2025-02 (backfill, published Dec 10, 2026): Address quality: how a written address becomes a routable point.
+- 2025-03 (backfill, published Dec 10, 2026): Fraud rules with backtesting and shadow mode: how a rule earns production.
+- 2025-04 (backfill, published Dec 10, 2026): Anomaly detection over many small segments: spotting a fraud trend early.
+- 2025-05 (backfill, published Dec 10, 2026): Simulation before launch: testing dispatch policies off production.
+- 2025-06 (backfill, published Dec 10, 2026): Assortment: choosing which items a small store stocks.
+- 2025-07 (backfill, published Dec 10, 2026): Route density: why cost per delivery falls as stops per route rise.
+- 2025-08 (backfill, published Dec 10, 2026): Payment authorization holds: reserving money before the bag is packed.
+- 2025-09 (backfill, published Dec 10, 2026): Rider supply forecasting: predicting how many riders a zone needs by hour.
+- 2025-10 (backfill, published Dec 10, 2026): Inventory ownership: who carries the risk when stock does not sell.
+- 2025-11 (backfill, published Dec 10, 2026): Cold chain in minutes: keeping frozen and chilled goods safe on a short ride.
+- 2025-12 (backfill, published Dec 10, 2026): Agent checkout: how an AI agent builds a cart and pays.
+- 2026-01 (backfill, published Dec 10, 2026): Percentile promises: a delivery promise is one point on a distribution.
+- 2026-02 (backfill, published Dec 10, 2026): Energy-aware routing: planning by charge instead of distance.
+- 2026-03 (backfill, published Dec 10, 2026): Coordinator and compute split: how assignment scales past quadratic growth.
+- 2026-04 (backfill, published Dec 10, 2026): Agent-run simulation: software agents rehearse dispatch decisions.
+- 2026-05 (backfill, published Dec 10, 2026): Forecasting with foundation models: pretrained time-series models at work.
+- 2026-06 (backfill, published Dec 10, 2026): Agent memory and grounding: how a shopping agent remembers without inventing prices.
+- 2026-07 (backfill, published Dec 10, 2026): Store densification economics: why adding stores can raise cost before it lowers it.
+- 2026-08 (backfill, published Dec 10, 2026): Fleet pooling: how shared rider capacity serves many clients at once.
+- 2026-09 (backfill, published Dec 10, 2026): Algorithmic-management disclosure: what platforms must tell workers about automated decisions.
+- 2026-10 (backfill, published Dec 10, 2026): Dispatch scaling: why assignment work grows with the square of orders and riders.
+- 2026-11 (backfill, published Dec 10, 2026): EV fleet charging planning: energy as the planning variable.

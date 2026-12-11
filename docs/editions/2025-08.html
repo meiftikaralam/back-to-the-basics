@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh groceries in Same-Day | Back to the Basics</title>
+<meta name="description" content="August 2025 covers perishable groceries entering a same-day parcel network, foundation models that predict robot traffic inside fulfillment centers, and stor">
+<link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-08.html">
+<meta property="og:title" content="Fresh groceries in Same-Day | Back to the Basics">
+<meta property="og:description" content="August 2025 covers perishable groceries entering a same-day parcel network, foundation models that predict robot traffic inside fulfillment centers, and stor">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-08.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Back to the Basics","description":"August 2025 covers perishable groceries entering a same-day parcel network, foundation models that predict robot traffic inside fulfillment centers, and stor","url":"https://meiftikaralam.github.io/back-to-the-basics/editions/2025-08.html","author":{"@type":"Person","name":"Iftikar"}}</script>
+</head>
+<body>
+<!-- SITE-HEADER -->
+<header class="site-header">
+<div class="wrap">
+<p class="brand"><a href="../index.html">Back to the Basics</a></p>
+<p class="tagline">Payments, agents, and delivery systems, explained in simple words.</p>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html">Home</a>
+<a href="../editions.html" class="active">Daily Editions</a>
+<a href="../posts.html">Posts</a>
+<a href="../research-map.html">Research Map</a>
+<a href="../sources.html">Sources</a>
+<a href="../about.html">About</a>
+</nav>
+</div>
+</header>
+<!-- /SITE-HEADER -->
+<main class="wrap">
+<h1>Fresh groceries in Same-Day, robot traffic models, and store delivery growth — August 2025</h1>
+<p>August 2025 covers perishable groceries entering a same-day parcel network, foundation models that predict robot traffic inside fulfillment centers, and store-fulfilled delivery growing to nearly half again its prior size at Walmart.</p>
+<p>This is a backfill edition, researched in December 2026 from sources published in August 2025.</p>
+<h2>This month&#x27;s stories</h2>
+<h3>1. Amazon puts perishable groceries inside Same-Day Delivery</h3>
+<p>Amazon, a United States e-commerce company, announced on August 13, 2025 that perishable groceries joined its Same-Day Delivery service in more than 1,000 cities and towns, with a plan to reach over 2,300 by the end of 2025 (company figures). One cart now mixes milk, produce, meat, and frozen food with electronics and household goods. Prime members pay no delivery fee on orders over $25. Orders under $25 carry a $2.99 fee, and customers without Prime pay $12.99 (company figures).</p>
+<p>Perishable groceries are foods that spoil without temperature control: produce, dairy, meat, seafood, baked goods, and frozen items. Same-Day Delivery is Amazon&#x27;s hours-level delivery service, run from local fulfillment sites stocked with fast-moving items. The engineering problem is mixing two temperature worlds in one order. A novel travels at room temperature. Ice cream melts. The system must pick, check, pack, and carry both in one bag flow without breaking the cold chain, the unbroken refrigerated path from storage to door.</p>
+<p>Amazon describes a temperature-controlled fulfillment network behind the service. Every perishable item passes a six-point quality check on arrival at the site and again before leaving for delivery. Temperature-sensitive items travel in insulated bags, the same bags used by Amazon Fresh and Whole Foods Market deliveries. City counts in the announcement are coverage counts, meaning places where customers can order. They are not counts of fulfillment sites.</p>
+<p>The flow of one mixed order looks like this.</p>
+<pre><code>Customer checks out one cart: milk, strawberries, and a novel
+  -&gt; System routes the order to a Same-Day site holding all three
+  -&gt; Picker collects ambient items and cold items in one pass
+  -&gt; Quality check runs on the perishable items before packing
+  -&gt; Cold items go into an insulated bag inside the delivery bag
+  -&gt; Driver delivers the full order within hours</code></pre>
+<p>The diagram shows the merge point. Two storage regimes feed one pick, one pack, and one delivery. A failure in the cold leg fails the whole order promise, because the customer bought one delivery time.</p>
+<p>A worked example shows the fee design. A Prime order of $30 ships free. A Prime order of $20 carries the $2.99 fee, which adds about 15% to the basket. The threshold pushes grocery baskets toward $25 and above, where picking and delivery cost spreads across more items. Amazon reports that shoppers in early regions who bought fresh food returned to shop twice as often with Same-Day Delivery as those who did not (company figure, early regions). Strawberries reached the top five best sellers across all Same-Day products in those regions (company figure).</p>
+<p>The comparison is against a separate grocery network. Amazon already runs Amazon Fresh and Whole Foods Market delivery as distinct services with their own sites and slots. Putting perishables inside Same-Day reuses parcel sites, drivers, and the one-cart checkout, at the cost of cold-chain handling inside buildings designed for ambient goods. The announcement keeps both models running side by side.</p>
+<p>The hard question is quality at speed. A six-point check catches damaged produce at the site. It cannot catch a bag that sat in a hot car. Insulated bags buy time, and the delivery window is hours, so route density and stop order decide how long cold items ride. Measures to watch are the city count against the 2,300 plan, refund rates on perishable items, and whether the $25 threshold moves.</p>
+<p>Source: <a href="https://press.aboutamazon.com/2025/8/amazon-announces-major-grocery-expansion-tens-of-millions-of-prime-members-can-now-shop-perishable-groceries-alongside-the-rest-of-amazons-same-day-selection-with-fast-free-delivery">Amazon press release, August 13, 2025</a></p>
+<h3>2. Amazon trains foundation models to predict robot traffic</h3>
+<p>Amazon published a science post on August 11, 2025 describing DeepFleet, a family of four foundation models that predict how its mobile robots will move through fulfillment centers and sortation centers. Amazon reports the models already help assign robot tasks and route robots around congestion, increasing robot deployment efficiency by 10% (company figure, baseline not disclosed). The fleet passed one million robots in the same period (company figure).</p>
+<p>A foundation model is a large model trained on broad data with little or no hand labelling, then reused across tasks. DeepFleet applies that pattern to robot location prediction. The training data is robot navigation history, which Amazon describes as billions of hours across its fleet. Each model reads the floor as a grid. Cells hold robots, obstacles, storage pods, packages, or open travel lanes. The model predicts the next state of the floor, and the planning system uses that prediction to spot congestion before it forms.</p>
+<p>The four models differ in what they read. The robot-centric model follows one robot and embeds its state with the 30 nearest robots, 100 nearest grid cells, and 100 nearest objects. The robot-floor model embeds all robots against the whole floor. The image-floor model treats the floor as an image and runs convolutional filters over it. The graph-floor model treats cells as graph nodes and learns over space and time together. All four use the Transformer architecture, the attention-based design behind large language models.</p>
+<p>The flow of one prediction looks like this.</p>
+<pre><code>Robots report position, direction, and load state
+  -&gt; Model embeds robot states and floor layout
+  -&gt; Model predicts each robot&#x27;s next action and likely congestion
+  -&gt; Task assignment routes robots around predicted congestion
+  -&gt; Robots move pods and packages; outcomes return as training data</code></pre>
+<p>The diagram shows why prediction beats simulation here. Simulating thousands of interacting robots faster than real time costs more computation than the fleet has spare. A learned model infers likely traffic quickly, and the planner spends its budget on decisions.</p>
+<p>Evaluation used two metrics. Dynamic-time-warping distance compares predicted and actual robot trajectories across position, speed, state, and load timing. Congestion delay error compares predicted delay with actual delay. The robot-centric model scored best on congestion delay error and on position and state prediction. The robot-floor model scored best on timing. The graph-floor model stayed strong at 13 million parameters, against 97 million for the robot-centric model and 840 million for the robot-floor model. The image-floor model performed poorly, which Amazon attributes to convolutional filters abstracting away the cell-level detail the task needs.</p>
+<p>A worked example shows what a 10% efficiency gain means at fleet scale. If a robot spends 100 minutes of a shift moving pods, a 10% efficiency improvement does the same work in about 91 minutes. Across a million robots, minutes of that size compound into sortation and fulfillment capacity without new buildings. Amazon does not disclose the baseline behind the 10%, so the edition reports the figure as a company figure and the example as an illustration of scale.</p>
+<p>The comparison is against rule-based traffic management, where robots follow fixed priority rules at crossings. Rules handle known conflicts. They cannot see a jam forming three aisles away. Prediction moves the decision earlier, to task assignment, where rerouting is cheap. Measures to watch are congestion delay error in production, whether the models move from prediction into direct task assignment, and efficiency gains reported with disclosed baselines.</p>
+<p>Source: <a href="https://www.amazon.science/blog/amazon-builds-first-foundation-model-for-multirobot-coordination">Amazon Science, DeepFleet foundation models</a></p>
+<h3>3. Walmart store-fulfilled delivery grows nearly 50%</h3>
+<p>Walmart, a United States retailer, reported second-quarter results on August 21, 2025. Walmart U.S. eCommerce sales grew 26% year on year. Sales through store-fulfilled delivery channels grew nearly 50%, and about one-third of those orders were expedited (company figures). The quarter covers the 13 weeks ended August 1, 2025, against the 13 weeks ended July 26, 2024.</p>
+<p>Store-fulfilled delivery means the store is the warehouse. An online order is picked from store shelves by store staff and handed to a delivery driver at the store. Expedited orders are the fastest delivery options Walmart sells, including delivery in hours. The model turns thousands of existing stores into fulfillment nodes near customers, without building dark stores.</p>
+<p>The mechanism is inventory placement. A supercenter already stocks the grocery and household range a same-day order needs, replenished by the store supply chain. The order system checks store stock, assigns picking to store staff, and matches a driver for the last mile. Distance from store to customer replaces distance from warehouse to customer, and the store network was placed for shopping trips, which puts it close to homes by design.</p>
+<p>The flow of one store-fulfilled order looks like this.</p>
+<pre><code>Customer orders groceries and household items online
+  -&gt; System checks stock at the nearest store holding the items
+  -&gt; Store staff pick the order from shelves
+  -&gt; Driver collects the bags at the store pickup point
+  -&gt; Driver delivers to the customer&#x27;s door</code></pre>
+<p>The diagram shows the two labor pools. Store staff absorb picking work that a warehouse would staff separately. Driver supply decides delivery speed after the pick.</p>
+<p>A worked example shows the growth shape. Set store-fulfilled delivery sales in the prior-year quarter at an index of 100. Nearly 50% growth puts the new quarter at about 150. One-third of orders expedited means about 33 of every 100 store-fulfilled orders chose the fastest options. Walmart U.S. comparable sales grew 4.6% in the same quarter, so store delivery grew far faster than the store business as a whole (company figures).</p>
+<p>The comparison is against the dark store model covered in earlier editions. A dark store holds only online stock, picks without shoppers in the aisles, and pays rent for a building customers never enter. A supercenter shares rent and stock with walk-in trade, and picking competes with shoppers for the same shelf units. Store fulfillment wins on coverage speed and capital. Dark stores win on pick control and inventory accuracy.</p>
+<p>The hard question is shelf truth. A store count drifts as shoppers move items, so the system promises against stock that may not be on the shelf. Found rate at picking, the share of ordered items the picker actually finds, decides whether the model holds its delivery promise. Measures to watch are store-fulfilled growth against eCommerce growth, the expedited share, and cancellation rates from missing items.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-12.html">December 2025 edition: Walmart&#x27;s AI network picks the node and the window</a></p>
+<p>Source: <a href="https://stock.walmart.com/_assets/_584724612834b84e661f0caf26ece998/walmart/db/938/9959/earnings_release/Earnings+Release+%28FY26+Q2%29.pdf">Walmart Q2 FY26 earnings release, August 21, 2025</a></p>
+<h2>Learn</h2>
+<h3>Payment authorization holds: reserving money before the bag is packed</h3>
+<p>A grocery order is priced twice. The cart total at checkout is an estimate. Weighed items, substitutions, and missing items change the final total at packing. Payment authorization holds solve the gap. An authorization asks the card issuer to reserve an amount on the customer&#x27;s card. The money does not move. Capture is the later step that takes the money. Manual capture means the merchant authorizes first and captures when the order is final.</p>
+<p>Three states matter. Authorized means the issuer approved and holds the amount, reducing the customer&#x27;s available credit or balance. Captured means the merchant claimed the money, in full or in part. Cancelled or expired means the hold released without a charge. A partial capture takes less than the authorized amount and releases the remainder automatically. For most card payments, one capture is all the authorization allows, so the capture amount must be the final amount.</p>
+<p>The hold has a clock. For online card payments, authorizations typically stay valid for 7 days, with network windows stated in processor documentation: Visa customer-initiated payments 7 days, Visa merchant-initiated payments about 5 days, Mastercard and American Express 7 days. Capture after expiry fails, the funds release, and the payment cancels. Delivery orders settle in hours, so the window rarely binds. It binds when a merchant authorizes days before fulfillment, such as scheduled grocery slots booked a week ahead.</p>
+<p>The flow of one held grocery payment looks like this.</p>
+<pre><code>Customer checks out; merchant authorizes the estimated total
+  -&gt; Issuer holds the amount on the card; no money moves
+  -&gt; Picker packs the order; one item is unavailable
+  -&gt; Merchant captures the final, lower total at delivery
+  -&gt; The uncaptured remainder releases back to the card</code></pre>
+<p>The diagram shows where the design earns its keep. The risky work, packing against real stock, happens while the money is still reversible without a refund.</p>
+<p>A worked example shows the amounts. A customer checks out a $40.00 grocery order and the merchant authorizes $40.00. One item priced at $3.50 is unavailable at picking. The merchant captures $36.50 at delivery. The remaining $3.50 of the hold releases. The customer sees one charge of $36.50 and a pending hold that disappears. Under charge-first design, the customer would see a $40.00 charge and a $3.50 refund days later, and the merchant would pay processing costs on money it returned.</p>
+<p>Two design rules follow. Authorize with headroom when final totals vary, because capturing more than the authorized amount is restricted and often impossible. A weighed item that runs heavy needs the buffer inside the original hold. Capture once, at the moment the amount is final, because a second capture for the difference is usually unavailable. Systems that capture at order acceptance and then adjust with refunds invert both rules and pay for it in refund volume and support contacts.</p>
+<p>The hard question is the customer&#x27;s view. Some issuers show holds and captured payments alike on statements, so a hold reads as a double charge. Clear pending labels and fast release on cancellation are product requirements, not courtesies. Measures to watch are authorization expiry rate, partial-capture share, refund rate on held orders against charged orders, and support contacts per thousand orders about pending charges.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-07.html">July 2024 edition: inventory locks reserve stock the same way holds reserve money</a></p>
+<p>Sources: <a href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method">Stripe documentation, place a hold on a payment method</a></p>
+<h2>Research queue</h2>
+<ul>
+<li>Uber published airport forecasting models on August 19, 2025: estimated time to request trained on actual waits, earnings per hour as a distribution, and driver-deficit forecasting in five-minute intervals. Airports carry 15% of Uber&#x27;s global mobility gross bookings (company figure). The September Learn piece builds on this post. <a href="https://www.uber.com/cr/en/blog/forecasting-models-to-improve-availability-at-airports">Uber Engineering, airport forecasting</a></li>
+<li>Delivery Hero launched Last Stop on August 14, 2025. Riders drop a pin for where the session should end, and assignment tries to end the last order near it, usually within 2 kilometers in the vast majority of cases (company figure, no success rate published). The mechanism is session-aware assignment; the missing number is the hit rate. <a href="https://www.deliveryhero.com/newsroom/delivery-hero-launches-last-stop-feature-to-give-riders-control-over-how-their-session-ends/">Delivery Hero, Last Stop</a></li>
+<li>ShipBob&#x27;s Fall 2025 release adds Foreign-Trade Zone warehouses that defer or eliminate duties after the de minimis suspension, onboarding in as little as one week into 60-plus locations, and a one-day dock-to-stock service level for qualifying merchants (company figures). Peak context: 20 million-plus orders last peak at 99.6% on-time shipping (company figures). <a href="https://www.shipbob.com/release/fall-25/">ShipBob Fall 2025 release</a></li>
+<li>India&#x27;s festive capacity programs opened in August 2025. Amazon India announced over 150,000 seasonal work opportunities in more than 400 cities, with a majority already onboarded. Flipkart announced over 2.2 lakh seasonal opportunities across 28 states with 650 festive-only delivery hubs. One lakh is 100,000. The September edition carries the festive story with rider incentives. <a href="https://press.aboutamazon.com/in/news/operations/2025/8/amazon-creates-over-150-000-seasonal-work-opportunities-nationwide-as-festive-season-approaches">Amazon India festive announcement</a></li>
+</ul>
+<h2>All sources</h2>
+<ul>
+<li><a href="https://press.aboutamazon.com/2025/8/amazon-announces-major-grocery-expansion-tens-of-millions-of-prime-members-can-now-shop-perishable-groceries-alongside-the-rest-of-amazons-same-day-selection-with-fast-free-delivery">Amazon press release, perishable groceries in Same-Day Delivery</a> — city counts, fees, six-point quality check, early-region behavior.</li>
+<li><a href="https://www.amazon.science/blog/amazon-builds-first-foundation-model-for-multirobot-coordination">Amazon Science, DeepFleet</a> — four models, evaluation metrics, parameter counts, 10% efficiency figure.</li>
+<li><a href="https://stock.walmart.com/_assets/_584724612834b84e661f0caf26ece998/walmart/db/938/9959/earnings_release/Earnings+Release+%28FY26+Q2%29.pdf">Walmart Q2 FY26 earnings release</a> — U.S. eCommerce growth, store-fulfilled delivery growth, expedited share.</li>
+<li><a href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method">Stripe documentation, place a hold on a payment method</a> — authorization windows, partial capture, expiry behavior for the Learn piece.</li>
+<li><a href="https://www.uber.com/cr/en/blog/forecasting-models-to-improve-availability-at-airports">Uber Engineering, airport forecasting</a> — research queue entry and September Learn source.</li>
+<li><a href="https://www.deliveryhero.com/newsroom/delivery-hero-launches-last-stop-feature-to-give-riders-control-over-how-their-session-ends/">Delivery Hero, Last Stop</a> — research queue entry on session-aware assignment.</li>
+<li><a href="https://www.shipbob.com/release/fall-25/">ShipBob Fall 2025 release</a> — research queue entry on FTZ warehouses and receiving service levels.</li>
+<li><a href="https://press.aboutamazon.com/in/news/operations/2025/8/amazon-creates-over-150-000-seasonal-work-opportunities-nationwide-as-festive-season-approaches">Amazon India festive announcement</a> — research queue entry; festive capacity numbers carried into September.</li>
+</ul>
+<hr>
+<p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
+<div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>
+</main>
+<!-- SITE-FOOTER -->
+<footer class="site-footer">
+<div class="wrap">
+<p>Back to the Basics by Iftikar. Engineering research on last-mile delivery, quick commerce, and fulfillment.</p>
+<p><a href="../feed.xml">RSS feed</a> · <a href="https://github.com/meiftikaralam/back-to-the-basics">Source on GitHub</a></p>
+</div>
+</footer>
+<!-- /SITE-FOOTER -->
+</body>
+</html>

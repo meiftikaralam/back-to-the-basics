@@ -12,3 +12,235 @@ Every story seen, published or reviewed in draft. Check this file before selecti
 - Amazon last-mile analytics talk, Chinmoy Mohapatra, City College of New York, Nov 12, 2026. LinkedIn lane watch item.
 - dlivrd Technologies portfolio: Expedite dispatch, Logiscal route planning, Gigee workforce. LinkedIn lane provider watch item.
 - Learn concept: assignment as matching against mixed-integer programming, with the vehicle routing problem. Logged in concepts-log.md.
+
+## Backfill editions published Dec 10, 2026 (researched Dec 2026, approved by Iftikar)
+
+
+### 2024-01 monthly edition (published)
+
+- Seattle sets a per-offer pay floor for app-based delivery. Story.
+- Walmart turns drone delivery into a metro network in Texas. Story.
+- Learn concept: Arrival-time prediction: a routing baseline plus a learned correction. Logged in concepts-log.md.
+
+### 2024-02 monthly edition (published)
+
+- Shadowfax raises $100 million to expand a shared delivery network. Story.
+- Learn concept: The vehicle routing problem with time windows, in plain words. Logged in concepts-log.md.
+
+### 2024-03 monthly edition (published)
+
+- Walmart sells its internal routing system as a product. Story.
+- DoorDash checkout learns to split a basket across two payment methods. Story.
+- Blinkit reaches 526 dark stores and its first profitable month. Story.
+- Learn concept: Batching economics: cost saved against minutes added. Logged in concepts-log.md.
+
+### 2024-04 monthly edition (published)
+
+- New York City raises its delivery pay floor, and the two pay methods split the market. Story.
+- Learn concept: Pay clocks: engaged time against connected time. Logged in concepts-log.md.
+
+### 2024-05 monthly edition (published)
+
+- Uber's Michelangelo platform carries 5,000 production models, and delivery runs on it. Story.
+- Minnesota sets a pay floor from miles and minutes. Story.
+- A federal rule treats buy-now-pay-later accounts as credit cards. Story.
+- Learn concept: Peak pay: buying rider supply by the hour and the zone. Logged in concepts-log.md.
+
+### 2024-06 monthly edition (published)
+
+- Colorado sets a 60-second floor under every delivery offer. Story.
+- Massachusetts pools driver benefits across Uber and Lyft. Story.
+- Zepto raises $665 million to double its dark store network. Story.
+- Learn concept: Demand forecasting for one small store. Logged in concepts-log.md.
+
+### 2024-07 monthly edition (published)
+
+- California Supreme Court upholds Proposition 22. Story.
+- FarEye prices the choice to outsource one delivery. Story.
+- Swiggy Instamart batches two orders per picker. Story.
+- Learn concept: Inventory locks: reserving stock before the picker walks. Logged in concepts-log.md.
+
+### 2024-08 monthly edition (published)
+
+- Amazon plans electric van routes by energy, not distance. Story.
+- BigBasket drops slotted delivery for 10 to 30 minute delivery. Story.
+- DispatchTrack adds reload routes and reserved capacity. Story.
+- Learn concept: Picking paths: the order of picks inside the store. Logged in concepts-log.md.
+
+### 2024-09 monthly edition (published)
+
+- ShipBob turns fulfillment centers into regional hubs. Story.
+- Learn concept: Found rate and cycle counting: knowing the count is real. Logged in concepts-log.md.
+
+### 2024-10 monthly edition (published)
+
+- Blinkit names the sales level where a new dark store breaks even. Story.
+- The EU writes the design rules for delivery algorithms. Story.
+- DoorDash tests one forecasting model against thousands of separate ones. Story.
+- Learn concept: Hexagonal grids: how delivery systems index a city. Logged in concepts-log.md.
+
+### 2024-11 monthly edition (published)
+
+- Instamart builds bigger stores and splits the delivery promise. Story.
+- Learn concept: Serviceability: how an app decides it can serve an address. Logged in concepts-log.md.
+
+### 2024-12 monthly edition (published)
+
+- Delivery Hero plans warehouse-to-store routes with a modular solver. Story.
+- Walmart redraws delivery areas as hexagonal tiles. Story.
+- Amazon pilots 15-minute delivery in India. Story.
+- Blinkit crosses 1,000 dark stores. In Short follow-up.
+- EU Platform Work Directive enters into force. In Short follow-up.
+- Learn concept: Middle-mile network design: planning for the day that goes wrong. Logged in concepts-log.md.
+
+### 2025-01 monthly edition (published)
+
+- Seattle makes deactivation a documented process with deadlines. Story.
+- The Netherlands restarts contractor enforcement, and practice decides. Story.
+- Shadowfax buys critical-logistics capability instead of building it. Story.
+- Learn concept: Precomputed travel-time grids: answering routing questions from a table. Logged in concepts-log.md.
+
+### 2025-02 monthly edition (published)
+
+- India gives gig workers identity cards, registration, and health cover. Story.
+- Dutch Supreme Court confirms the holistic contractor test in the Uber judgment. In Short follow-up.
+- Learn concept: Address quality: how a written address becomes a routable point. Logged in concepts-log.md.
+
+### 2025-03 monthly edition (published)
+
+- DoorDash answers travel-time questions from a precomputed grid. Story.
+- Massachusetts pools driver hours across Uber and Lyft for benefits. Story.
+- Learn concept: Fraud rules with backtesting and shadow mode: how a rule earns production. Logged in concepts-log.md.
+
+### 2025-04 monthly edition (published)
+
+- New York City raises its delivery pay floor to $21.44 an hour. Story.
+- Bringg computes delivery slots from live fleet capacity at checkout. Story.
+- Learn concept: Anomaly detection over many small segments: spotting a fraud trend early. Logged in concepts-log.md.
+
+### 2025-05 monthly edition (published)
+
+- Karnataka writes gig-worker welfare into platform system requirements. Story.
+- Swiggy Instamart adds 316 dark stores in one quarter. Story.
+- DispatchTrack briefs drivers by voice before each stop. Story.
+- Learn concept: Simulation before launch: testing dispatch policies off production. Logged in concepts-log.md.
+
+### 2025-06 monthly edition (published)
+
+- Amazon Wellspring maps entrances, parking, and mailrooms for 2.8 million addresses. Story.
+- ShipBob zone skipping turns a fulfillment provider into a middle-mile carrier. Story.
+- Amazon Now enters 10-minute delivery in three Bengaluru pin codes. Story.
+- Learn concept: Assortment: choosing which items a small store stocks. Logged in concepts-log.md.
+
+### 2025-07 monthly edition (published)
+
+- Uber teaches its matcher to value where a trip ends. Story.
+- Bmart times rider arrivals to the minute packing finishes. Story.
+- Delhivery buys Ecom Express and retires its network. Story.
+- Learn concept: Route density: why cost per delivery falls as stops per route rise. Logged in concepts-log.md.
+
+### 2025-08 monthly edition (published)
+
+- Amazon puts perishable groceries inside Same-Day Delivery. Story.
+- Amazon trains foundation models to predict robot traffic. Story.
+- Walmart store-fulfilled delivery grows nearly 50%. Story.
+- Learn concept: Payment authorization holds: reserving money before the bag is packed. Logged in concepts-log.md.
+
+### 2025-09 monthly edition (published)
+
+- DoorDash finds fraud trends in days instead of months. Story.
+- DoorDash builds Dot, a robot for roads, bike lanes, and sidewalks. Story.
+- India builds festive capacity in warehouses, hubs, and rider pay. Story.
+- Learn concept: Rider supply forecasting: predicting how many riders a zone needs by hour. Logged in concepts-log.md.
+
+### 2025-10 monthly edition (published)
+
+- Blinkit stops renting its shelves and buys the stock. Story.
+- IKEA's owner buys Locus and keeps it independent. Story.
+- Swiggy routes support chats to specialist agents with live data. Story.
+- Learn concept: Inventory ownership: who carries the risk when stock does not sell. Logged in concepts-log.md.
+
+### 2025-11 monthly edition (published)
+
+- India's Labour Codes take effect, and gig work gets a legal definition. Story.
+- Delhivery prices the Ecom Express integration. In Short follow-up.
+- Learn concept: Cold chain in minutes: keeping frozen and chilled goods safe on a short ride. Logged in concepts-log.md.
+
+### 2025-12 monthly edition (published)
+
+- Instacart puts the cart and the checkout inside ChatGPT. Story.
+- Zepto files for a listing with losses growing faster than revenue. Story.
+- Walmart's agents rebalance routes while the truck is moving. Story.
+- Amazon Now accelerates to two new centres a day. In Short follow-up.
+- Learn concept: Agent checkout: how an AI agent builds a cart and pays. Logged in concepts-log.md.
+
+### 2026-01 monthly edition (published)
+
+- New York City extends minimum pay to grocery apps, and the pay engine becomes the product. Story.
+- India removes the 10-minute delivery claim from quick commerce branding. Story.
+- Locus publishes graded autonomy levels for logistics agents. Story.
+- Learn concept: Percentile promises: a delivery promise is one point on a distribution. Logged in concepts-log.md.
+
+### 2026-02 monthly edition (published)
+
+- Learn concept: Energy-aware routing: planning by charge instead of distance. Logged in concepts-log.md.
+
+### 2026-03 monthly edition (published)
+
+- DoorDash moves fraud rules out of code and into a real-time decision engine. Story.
+- Learn concept: Coordinator and compute split: how assignment scales past quadratic growth. Logged in concepts-log.md.
+
+### 2026-04 monthly edition (published)
+
+- New York City raises the delivery pay floor to $22.13 an hour. Story.
+- Swiggy moves autocomplete ranking inside the search engine. Story.
+- Learn concept: Agent-run simulation: software agents rehearse dispatch decisions. Logged in concepts-log.md.
+
+### 2026-05 monthly edition (published)
+
+- Instamart rebuilds demand forecasting on a foundation model and deep hierarchies. Story.
+- Swiggy learns the last stretch inside residential complexes from delivery traces. Story.
+- Learn concept: Forecasting with foundation models: pretrained time-series models at work. Logged in concepts-log.md.
+
+### 2026-06 monthly edition (published)
+
+- DoorDash Assistant ships with tool-grounded agents and consumer memory. Story.
+- Instamart verifies claim photos with routed vision models and code-decided verdicts. Story.
+- Learn concept: Agent memory and grounding: how a shopping agent remembers without inventing prices. Logged in concepts-log.md.
+
+### 2026-07 monthly edition (published)
+
+- Blinkit adds 200 stores and reaches operating profit in the same quarter. Story.
+- Instamart reaches contribution break-even by adding stores slowly. Story.
+- Shadowfax moves 247 million orders through one rider pool. Story.
+- Zepto pauses its listing after public investors price it near $3 billion. In Short follow-up.
+- Learn concept: Store densification economics: why adding stores can raise cost before it lowers it. Logged in concepts-log.md.
+
+### 2026-08 monthly edition (published)
+
+- Bengaluru restaurants force consent into the promotion system. Story.
+- Trimble ships one agent with a skills catalog for transport offices. Story.
+- Learn concept: Fleet pooling: how shared rider capacity serves many clients at once. Logged in concepts-log.md.
+
+### 2026-09 monthly edition (published)
+
+- New York City recovers $131.5 million after DoorDash's pay engine left time out. Story.
+- DoorDash unveils its own drone and puts it under the same dispatch system. Story.
+- Flipkart Minutes reaches nearly 1,200 centres and pushes into smaller cities. Story.
+- Trimble adds route orchestration and a driver assistant at its Insight conference. In Short follow-up.
+- Learn concept: Algorithmic-management disclosure: what platforms must tell workers about automated decisions. Logged in concepts-log.md.
+
+### 2026-10 monthly edition (published)
+
+- DoorDash splits dispatch into a coordinator and compute workers, and throughput rises tenfold. Story.
+- Swiggy predicts a range of delivery times and picks the promise per region. Story.
+- Grab agents run dispatch experiments inside a simulator and keep only what survives checks. Story.
+- Blinkit adds 308 dark stores in one quarter and raises its target to 3,500. In Short follow-up.
+- Learn concept: Dispatch scaling: why assignment work grows with the square of orders and riders. Logged in concepts-log.md.
+
+### 2026-11 monthly edition (published)
+
+- Amazon plans electric delivery routes around energy, and stranded vehicles fall to nearly zero. Story.
+- Walmart says its stores reach 60% of US households in 30 minutes, with picking inside the budget. Story.
+- Italy publishes its platform-work law, and the build list for delivery apps gets specific. Story.
+- Learn concept: EV fleet charging planning: energy as the planning variable. Logged in concepts-log.md.

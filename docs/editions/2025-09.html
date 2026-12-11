@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud trends found in days | Back to the Basics</title>
+<meta name="description" content="September 2025 covers a fraud detection platform that finds trends in days instead of months, a delivery robot built for roads and sidewalks, and India&#x27;s fes">
+<link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-09.html">
+<meta property="og:title" content="Fraud trends found in days | Back to the Basics">
+<meta property="og:description" content="September 2025 covers a fraud detection platform that finds trends in days instead of months, a delivery robot built for roads and sidewalks, and India&#x27;s fes">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-09.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Back to the Basics","description":"September 2025 covers a fraud detection platform that finds trends in days instead of months, a delivery robot built for roads and sidewalks, and India&#x27;s fes","url":"https://meiftikaralam.github.io/back-to-the-basics/editions/2025-09.html","author":{"@type":"Person","name":"Iftikar"}}</script>
+</head>
+<body>
+<!-- SITE-HEADER -->
+<header class="site-header">
+<div class="wrap">
+<p class="brand"><a href="../index.html">Back to the Basics</a></p>
+<p class="tagline">Payments, agents, and delivery systems, explained in simple words.</p>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html">Home</a>
+<a href="../editions.html" class="active">Daily Editions</a>
+<a href="../posts.html">Posts</a>
+<a href="../research-map.html">Research Map</a>
+<a href="../sources.html">Sources</a>
+<a href="../about.html">About</a>
+</nav>
+</div>
+</header>
+<!-- /SITE-HEADER -->
+<main class="wrap">
+<h1>Fraud trends found in days, a delivery robot, and festive capacity — September 2025</h1>
+<p>September 2025 covers a fraud detection platform that finds trends in days instead of months, a delivery robot built for roads and sidewalks, and India&#x27;s festive season capacity build across warehouses, hubs, and rider incentives.</p>
+<p>This is a backfill edition, researched in December 2026 from sources published in September 2025.</p>
+<h2>This month&#x27;s stories</h2>
+<h3>1. DoorDash finds fraud trends in days instead of months</h3>
+<p>DoorDash, a United States delivery marketplace, published an engineering post on September 15, 2025 describing an anomaly detection platform for fraud trends. The platform scans hundreds of millions of user segments every day and clusters anomalies into 20 to 60 investigable clusters (company figures). DoorDash reports that over 60% of new fraud trends now surface through this system, and average time-to-detect fell from over 100 days to under 3 days over the past year (company figures). The platform saves tens of millions of dollars a year by the company&#x27;s account, with the savings method undisclosed.</p>
+<p>An anomaly here is a trend, not a single bad transaction. A segment is a slice of the marketplace defined by dimension values, such as one retailer in one country on one checkout platform. A metric is an early-warning count or dollar value, such as credit and refund claims. A trend is a metric rising inside a segment across days. No single delivery needs to look wrong for the collection to signal fraud.</p>
+<p>The system runs as a daily batch. It aggregates each metric across single, double, and triple dimension combinations, which produces hundreds of millions of segments. Aggregation runs in under 10 minutes with DuckDB, an in-memory analytics database (company figure). Each segment becomes a 28-day time series. The first 21 days form the baseline. Day 28 is the test day, with a seven-day gap that keeps the noisy start of a scaling trend out of the baseline.</p>
+<p>A series flags when two tests pass together. The statistical test asks whether day 28 sits more than 6 standard deviations above the baseline mean. Standard deviation measures how much the metric normally swings, so 6 standard deviations is far outside ordinary noise. The business test asks whether the absolute rise is large enough to matter in dollars or counts, with thresholds set per metric with operations partners. Both tests must pass, which keeps statistically odd but tiny segments out of the investigation queue.</p>
+<p>The flow of one day&#x27;s detection run looks like this.</p>
+<pre><code>Daily data lands in the warehouse
+  -&gt; Metrics aggregate across hundreds of millions of segments
+  -&gt; Each segment&#x27;s 28-day series is tested against its baseline
+  -&gt; Anomalous segments cluster by shared dimensions
+  -&gt; Investigators review 20 to 60 clusters with example deliveries
+  -&gt; Confirmed trends go to containment and root-cause fixes</code></pre>
+<p>The diagram shows the compression. Thousands of anomalous segments collapse into dozens of clusters because one real trend lights up many overlapping segments at once. Investigators start from one representative segment per cluster, chosen by a fitness score that favors large, concentrated anomalies in simple segments.</p>
+<p>A worked example shows the statistical test. Take a segment where refund claims average 100 a day with a standard deviation of 10. The flag threshold sits at 160 claims, which is 100 plus 6 times 10. A day at 165 claims passes the statistical test. It still needs the business test: the dollar value of the extra claims must clear the threshold for that metric. The numbers in this example are illustrative. The 6-standard-deviation rule and the dual test are DoorDash&#x27;s published design.</p>
+<p>The comparison is against outlier detection, which hunts single suspicious transactions. Outlier systems catch the loud case and miss the quiet trend, because each transaction in a growing scheme can look ordinary alone. Trend detection watches collections, which is where refund abuse, stolen-card rings, and Dasher fraud patterns first become visible. DoorDash tuned the system by backtesting on historical trends its fraud teams supplied, holding 100% recall on those test trends while minimizing daily false alarms.</p>
+<p>The hard question is false positives with innocent causes. A promotion can spike refunds inside a segment for legitimate reasons. The workflow handles this by investigation rather than automatic action: analysts review example deliveries, containment runs only on confirmed trends, and root-cause fixes land with product teams. Measures to watch are time-to-detect by fraud area, the share of trends found by the platform, cluster counts per day, and the planned move to cross-day clustering and agent-assisted review.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-04.html">April 2025 edition: anomaly detection over many small segments</a></p>
+<p>Source: <a href="https://careersatdoordash.com/blog/doordash-anomaly-detection-platform-to-catch-fraud-trends/">DoorDash Engineering, anomaly detection platform</a></p>
+<h3>2. DoorDash builds Dot, a robot for roads, bike lanes, and sidewalks</h3>
+<p>DoorDash published an engineering post on September 30, 2025 introducing Dot, its first in-house autonomous delivery robot, and the Autonomous Delivery Platform that matches orders to Dashers, robots, drones, and sidewalk robots. Dot carries up to 30 pounds, about 13.6 kilograms, fits six large pizza boxes, stands 4 feet 6 inches tall, about 137 centimeters, and travels up to 20 miles per hour, about 32 kilometers per hour (company figures). The platform keeps sub-100-millisecond response times for order evaluation (company figure).</p>
+<p>A Dasher is DoorDash&#x27;s word for a delivery driver. The Autonomous Delivery Platform is the orchestration layer that decides which delivery method serves each order. Orchestration here means matching orders to methods in real time against order type, customer preference, traffic, and fleet position. The robot is one supply type among several, which is the design center of the post.</p>
+<p>Dot&#x27;s perception stack is vision-primary: 8 external cameras for 360-degree coverage, 1 interior camera for delivery quality, 4 radar units, and 3 lidar sensors being replaced by cheaper automotive-grade lidar. Lidar measures distance with laser pulses. Driving software combines deep learning, which predicts how other road users behave, with search-based planning, which finds a safe path. Training uses behavior cloning, learning from recorded driving, and reinforcement learning on large datasets. Front and rear drive modules swap out for service, and cargo modules change by use case.</p>
+<p>The flow of one autonomous order looks like this.</p>
+<pre><code>Customer places an order
+  -&gt; Platform evaluates the order against available delivery methods
+  -&gt; Dot, drone, sidewalk robot, or Dasher is matched to the order
+  -&gt; Merchant loads the order at the pickup point
+  -&gt; Dot drives roads, bike lanes, and sidewalks to the door
+  -&gt; Customer retrieves the order; outcome data returns to training</code></pre>
+<p>The diagram shows the two hard problems. The first is the last ten feet: sidewalks, driveways, and merchant handoffs where pickup points differ by store. The second is matching, because a robot, a drone, and a Dasher have different speeds, capacities, and costs for the same order.</p>
+<p>A worked example shows the speed envelope. At its 20 mile per hour top speed, Dot covers one mile in 3 minutes. Real trips run slower with crossings, loading, and sidewalk segments. A sidewalk robot limited to walking pace covers the same mile far more slowly, and a car covers it faster while carrying far more weight. Dot weighs 350 pounds, about 159 kilograms, which DoorDash positions as a safety advantage over passenger vehicles for other road users (company figure).</p>
+<p>The comparison is against single-mode autonomy, where one vehicle type serves every order. Single-mode fleets simplify operations and strand orders the vehicle fits poorly: heavy orders for sidewalk robots, short dense trips for cars. Multi-mode matching treats each method as supply with its own cost curve. The cost is complexity in estimated arrival times, which must now span four vehicle dynamics instead of one.</p>
+<p>The hard question is the handoff. A robot cannot knock, carry bags up stairs, or improvise when a merchant loads late. Pickup points, loading responsibility, and customer retrieval decide whether the driving stack matters. DoorDash reports early rollout in cities where Dot, drone, and sidewalk deliveries scale alongside Dashers, with platform matching results not yet quantified. Measures to watch are delivery success rate by method, cost per delivery by method, merchant handoff time, and the share of orders the platform assigns away from Dashers.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/doordash-engineering-autonomy-for-local-commerce-dot-and-autonomous-delivery-platform/">DoorDash Engineering, Dot and the Autonomous Delivery Platform</a></p>
+<h3>3. India builds festive capacity in warehouses, hubs, and rider pay</h3>
+<p>India&#x27;s festive season runs from September into November, peaking around Diwali, and 2025 capacity building landed in August and September announcements. Amazon India announced over 150,000 seasonal work opportunities in more than 400 cities, with a majority already onboarded by August 18, 2025 (company announcement). Flipkart, an Indian e-commerce marketplace, announced over 2.2 lakh seasonal opportunities across 28 states with 650 new festive-only delivery hubs (company statement reported). One lakh is 100,000, so 2.2 lakh is 220,000. Blinkit, an Indian quick commerce company, introduced a 20% incentive on daily earnings for delivery partners from September 22, 2025 (reported).</p>
+<p>Festive capacity is a forecasting problem with three clocks. Warehouse and sortation hiring must finish weeks ahead, because training takes time. Delivery hubs must open before order volume peaks. Rider supply responds in days, so incentives can wait until demand is visible. The August announcements cover the slow clocks. The September incentives cover the fast one.</p>
+<p>Amazon&#x27;s 150,000 opportunities span fulfillment centers, sort centers, and last-mile delivery stations, including thousands of roles for women associates and over 2,000 for persons with disabilities (company figures). Flipkart&#x27;s program spans supply chain, logistics, and last-mile roles, with 15% of new hires entering the workforce for the first time (company statement reported). Its Supply Chain Operations Academy planned to upskill 10,000 additional associates by the end of 2025 (company statement reported). Opportunities are announced openings. They are not audited counts of filled jobs, and both companies use the word opportunities.</p>
+<p>The flow of one festive order shows where the capacity sits.</p>
+<pre><code>Customer orders during the festive sale
+  -&gt; Fulfillment center picks and packs with seasonal staff
+  -&gt; Sort center routes the parcel to the delivery hub
+  -&gt; Festive hub stages parcels for local delivery rounds
+  -&gt; Rider delivers, with festive incentives holding supply in place</code></pre>
+<p>The diagram shows the chain of capacity decisions. A shortage at any step queues every later step, which is why hiring, hubs, and incentives are announced as one program.</p>
+<p>A worked example shows the incentive arithmetic. A Blinkit delivery partner earning Rs 1,000 in a day receives a 20% incentive of Rs 200, for Rs 1,200 that day, at the reported rate. Zepto, an Indian quick commerce company, was reported offering daily bonuses up to Rs 282 for completing 30 deliveries in a day, about $3.20 at roughly Rs 88 to the dollar. Reported industry figures put average monthly delivery partner earnings near Rs 28,000 by mid-2025, about $320, rising toward Rs 50,000, about $570, in festive months (reported figures).</p>
+<p>The split reading matters here. Companies announced incentives and hiring at scale. Staffing-firm reporting in late October described quick commerce payouts as broadly flat at Rs 20 to 30 per order, with peak incentives of roughly Rs 8 to 15 in some cases, and traditional e-commerce delivery payouts down to Rs 12 to 15 per shipment from Rs 25 to 28 a year earlier (reported figures). Both readings can hold at once: incentive layers rose while base per-order pay stayed flat, so earnings depended on attendance and order targets.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-08.html">August 2025 edition: the August hiring announcements behind this build</a></p>
+<p>The hard question is retention after the peak. Seasonal hiring that ends in November leaves trained workers without income and platforms without supply for the next surge. Amazon states that many seasonal associates continue beyond the festive period and return year after year (company statement). Measures to watch are filled-role counts against announced opportunities, per-order payouts through the peak, rider incentive rates by week, and how many festive hubs stay open after Diwali.</p>
+<p>Source: <a href="https://press.aboutamazon.com/in/news/operations/2025/8/amazon-creates-over-150-000-seasonal-work-opportunities-nationwide-as-festive-season-approaches">Amazon India festive announcement, August 2025</a></p>
+<h2>Learn</h2>
+<h3>Rider supply forecasting: predicting how many riders a zone needs by hour</h3>
+<p>A delivery zone needs the right number of riders online before orders arrive. Too few riders means long waits, cancellations, and surge pricing. Too many means riders idle and earnings per hour fall, which pushes supply away tomorrow. Rider supply forecasting predicts demand and supply per zone per hour, then acts on the gap: summon riders, raise incentives, or tell riders to stay where they are.</p>
+<p>Three forecasts feed the decision. Demand forecasting predicts orders per zone per interval from history, day of week, weather, promotions, and events. Supply forecasting predicts how many riders will be online and where, from login patterns and current positions. The deficit forecast subtracts one from the other over the next intervals and converts the gap into an action: a notification, an incentive, or a matching change.</p>
+<p>Uber&#x27;s airport models, published August 19, 2025, show the pattern at full depth. Airports carry 15% of Uber&#x27;s global mobility gross bookings (company figure), and airport demand arrives in flight-driven surges. The estimated time to request model predicts how long a driver in the airport queue waits for a trip. Uber rebuilt it to train directly on actual wait times instead of combining separate demand and queue models, and reports 30% higher absolute precision on short waits of 0 to 15 minutes (company figure, starting precision not stated). The earnings per hour model predicts a distribution of earnings, not a single number, because some drivers draw few trips in a slow hour. The driver deficit model forecasts imbalance in 5-minute intervals over the next 30 minutes and summons nearby drivers before the shortage lands.</p>
+<p>The flow of one deficit decision looks like this.</p>
+<pre><code>Signals stream in: orders, rider positions, weather, events
+  -&gt; Demand forecast predicts orders per zone per interval
+  -&gt; Supply forecast predicts riders online per zone
+  -&gt; Deficit model compares the two over the next 30 minutes
+  -&gt; System summons riders or raises incentives in deficit zones
+  -&gt; Actual waits and earnings return as training data</code></pre>
+<p>The diagram shows the control loop. Forecasts become actions, and actions change the supply the next forecast reads. Training on outcomes keeps the loop honest.</p>
+<p>A worked example shows the arithmetic. Take one delivery zone at 7 in the evening. The demand forecast expects 120 orders in the next hour. A rider completes 3 deliveries an hour in this zone, counting pickup, travel, and handover. The zone needs 40 riders. The supply forecast sees 30 riders likely online. The deficit is 10 riders. The system can summon riders from a neighboring surplus zone, raise the zone incentive until 10 more riders log in, or accept longer waits. Each action has a price: incentives cost money per order, summoning costs rider travel time, and waiting costs cancellations. The numbers in this example are illustrative. The deficit structure is the published design.</p>
+<p>Forecasts fail in two directions with different costs. Over-forecasting demand strands riders and dilutes earnings, which teaches riders to ignore the next summons. Under-forecasting demand breaks the delivery promise in public. Mature systems therefore forecast distributions and act on the bad tail: summon for the hour that could surge, priced against the cost of riders waiting if it does not.</p>
+<p>The hard question is feedback. Incentives change rider behavior, so the supply forecast must model its own effect. A model trained on history without the incentive term will under-predict supply exactly when incentives run. Measures to watch are forecast error by zone and hour, deficit hit rate, rider wait time against prediction, earnings per hour spread, and cancellation rate in deficit intervals.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-07.html">July 2025 edition: Uber&#x27;s value function prices the state a trip ends in</a></p>
+<p>Sources: <a href="https://www.uber.com/cr/en/blog/forecasting-models-to-improve-availability-at-airports">Uber Engineering, forecasting models to improve driver availability at airports</a></p>
+<h2>Research queue</h2>
+<ul>
+<li>DoorDash and Dyneti card scanning (September 9, 2025): risk-flagged transactions ask for a physical card scan, and deep-learning checks confirm a real card in hand. Reported results are 97% of stolen-card fraud blocked and $15 million-plus in annual savings (vendor-reported figures, no baseline rates disclosed). The mechanism pairs with this month&#x27;s anomaly detection story as the transaction-level counterpart. <a href="https://www.marketplacerisk.com/post/using-smart-card-scanning-to-ease-consumer-frustration-at-checkout">Marketplace Risk, smart card scanning</a></li>
+<li>Two September agent systems sit off this blog&#x27;s delivery lane and stay in the audit: Grab&#x27;s user foundation models (September 26, 2025), with results in advertising, fraud, and churn, and Swiggy&#x27;s Hermes V3 analyst agent (September 3, 2025), an internal analytics tool. Both return to the queue when a dispatch, arrival-time, or delivery-operations result appears.</li>
+</ul>
+<h2>All sources</h2>
+<ul>
+<li><a href="https://careersatdoordash.com/blog/doordash-anomaly-detection-platform-to-catch-fraud-trends/">DoorDash Engineering, anomaly detection platform</a> — segment design, dual thresholds, clustering, detection results.</li>
+<li><a href="https://careersatdoordash.com/blog/doordash-engineering-autonomy-for-local-commerce-dot-and-autonomous-delivery-platform/">DoorDash Engineering, Dot and the Autonomous Delivery Platform</a> — robot specifications, sensor stack, platform matching, early rollout status.</li>
+<li><a href="https://press.aboutamazon.com/in/news/operations/2025/8/amazon-creates-over-150-000-seasonal-work-opportunities-nationwide-as-festive-season-approaches">Amazon India festive announcement</a> — 150,000-plus seasonal opportunities, 400-plus cities, onboarding status.</li>
+<li><a href="https://www.passionateinmarketing.com/flipkarts-enhanced-workforce-and-delivery-network-fuel-indias-festive-season-with-2-2-lakhnew-jobs-and-inclusive-hiring-initiatives/">Flipkart festive workforce release, August 25, 2025</a> — 2.2 lakh-plus opportunities, 650 festive hubs, first-time entrant share, as republished from the company release.</li>
+<li><a href="https://www.angelone.in/news/economy/quick-commerce-firms-offer-festive-bonuses-to-delivery-partners-during-navratri-payout-up-to-50-000">Angel One, quick commerce festive bonuses during Navratri</a> — Blinkit 20% daily incentive from September 22, Zepto daily bonus, reported earnings figures.</li>
+<li><a href="https://indiabusinesstrade.in/festive-rush-fails-to-lift-gig-jobs-pay-remains-flat.htm">India Business and Trade, festive rush and gig pay</a> — staffing-firm reporting on flat base payouts and incentive layers.</li>
+<li><a href="https://www.uber.com/cr/en/blog/forecasting-models-to-improve-availability-at-airports">Uber Engineering, airport forecasting models</a> — estimated time to request, earnings distribution, deficit forecasting for the Learn piece.</li>
+<li><a href="https://www.marketplacerisk.com/post/using-smart-card-scanning-to-ease-consumer-frustration-at-checkout">Marketplace Risk, smart card scanning</a> — research queue entry; vendor-reported fraud figures.</li>
+</ul>
+<hr>
+<p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
+<div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>
+</main>
+<!-- SITE-FOOTER -->
+<footer class="site-footer">
+<div class="wrap">
+<p>Back to the Basics by Iftikar. Engineering research on last-mile delivery, quick commerce, and fulfillment.</p>
+<p><a href="../feed.xml">RSS feed</a> · <a href="https://github.com/meiftikaralam/back-to-the-basics">Source on GitHub</a></p>
+</div>
+</footer>
+<!-- /SITE-FOOTER -->
+</body>
+</html>

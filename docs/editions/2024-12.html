@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Hero middle-mile routing | Back to the Basics</title>
+<meta name="description" content="December 2024 covers route planning between warehouses and dark stores, hexagonal delivery catchments at Walmart in the United States, and Amazon&#x27;s entry int">
+<link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-12.html">
+<meta property="og:title" content="Delivery Hero middle-mile routing | Back to the Basics">
+<meta property="og:description" content="December 2024 covers route planning between warehouses and dark stores, hexagonal delivery catchments at Walmart in the United States, and Amazon&#x27;s entry int">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-12.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Back to the Basics","description":"December 2024 covers route planning between warehouses and dark stores, hexagonal delivery catchments at Walmart in the United States, and Amazon&#x27;s entry int","url":"https://meiftikaralam.github.io/back-to-the-basics/editions/2024-12.html","author":{"@type":"Person","name":"Iftikar"}}</script>
+</head>
+<body>
+<!-- SITE-HEADER -->
+<header class="site-header">
+<div class="wrap">
+<p class="brand"><a href="../index.html">Back to the Basics</a></p>
+<p class="tagline">Payments, agents, and delivery systems, explained in simple words.</p>
+<nav class="site-nav" aria-label="Main">
+<a href="../index.html">Home</a>
+<a href="../editions.html" class="active">Daily Editions</a>
+<a href="../posts.html">Posts</a>
+<a href="../research-map.html">Research Map</a>
+<a href="../sources.html">Sources</a>
+<a href="../about.html">About</a>
+</nav>
+</div>
+</header>
+<!-- /SITE-HEADER -->
+<main class="wrap">
+<h1>Delivery Hero middle-mile routing, Walmart delivery catchments, and Amazon&#x27;s India pilot — December 2024</h1>
+<p>December 2024 covers route planning between warehouses and dark stores, hexagonal delivery catchments at Walmart in the United States, and Amazon&#x27;s entry into quick commerce in India.</p>
+<p>This is a backfill edition, researched in December 2026 from primary sources published in December 2024.</p>
+<h2>In Short</h2>
+<p><em>Quick updates on stories covered in earlier editions.</em></p>
+<p><strong>Blinkit crosses 1,000 dark stores.</strong> Blinkit ended December 2024 with 1,007 dark stores, adding 216 stores. Gross order value reached ₹7,798 crore, about $930 million at ₹84 to the dollar, up 120% year over year, while contribution margin eased from 3.8% to 3.0% of gross order value as young stores diluted the average (company figures, reported in January 2025). Capital expenditure in July to December 2024 reached ₹370 crore for 368 new stores and 1.3 million square feet of warehousing, and the adjusted EBITDA loss widened to ₹103 crore. The pattern matches the ramp economics from October: growth first, margin as stores mature. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-10.html">October 2024 edition: Blinkit store-ramp economics</a> Source: <a href="https://www.outlookbusiness.com/corporate/blinkit-crosses-1000-dark-store-milestone-as-quick-commerce-race-heats-up">Zomato Q3FY25 results reporting</a></p>
+<p><strong>EU Platform Work Directive enters into force.</strong> The directive entered into force on December 1, 2024, after adoption in October. No platform had to comply in 2024. Member states now have until December 2, 2026 to transpose the employment presumption and algorithmic-management rules into national law. The presumption has no retroactive effect, so it applies only from each national start date. National control tests will decide how dispatch, pay, and deactivation systems must change in each country, and platforms will owe worker representatives information on their automated systems, human review of account decisions, and impact evaluations at least every two years. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-10.html">October 2024 edition: the EU writes the design rules for delivery algorithms</a> Source: <a href="https://publications.europa.eu/resource/cellar/564844cf-9fd2-11ef-85f0-01aa75ed71a1.0006.01/DOC_1">Directive (EU) 2024/2831, Official Journal text</a></p>
+<h2>This month&#x27;s stories</h2>
+<h3>1. Delivery Hero plans warehouse-to-store routes with a modular solver</h3>
+<p>Delivery Hero, a food delivery and quick commerce company operating in around 70 countries, launched a middle-mile route optimization system with Amazon Web Services in December 2024. The system plans daily truck routes from distribution centres to dark stores. In back-testing on historical data from the launch market, it cut total cost by 24% and mileage by 22%, and lifted vehicle utilisation from 81% to 96% (company and AWS figures). Daily planning that took 1 to 2.5 hours per distribution centre by hand now takes 5 to 10 minutes.</p>
+<p>The middle mile is the movement of goods between facilities, here from a distribution centre to the dark stores it supplies. A milk run is one vehicle trip that delivers to several stores in sequence. The planning problem is a vehicle routing problem, or VRP: assign deliveries to vehicles and order the stops so cost stays low while every constraint holds. Constraints include vehicle capacity, store opening and cut-off times, driver shift length, loading time, and which vehicle types each store can accept.</p>
+<p>The difficulty is variation. Delivery Hero runs the same two-tier network shape, distribution centres feeding dark stores, in market after market. The constraints differ by market because third-party logistics contracts and local law differ. A solver tuned for one market&#x27;s rules fails in the next. The system therefore implements constraints as modules. A market with no store time windows removes that module. A market with refrigerated orders adds an order-specific module. The objective, fixed vehicle rental cost plus variable route cost, can also be swapped, for example for driver working hours.</p>
+<p>Daily inputs move as well. Store orders change with sales and replenishment policy, so routes are replanned every day from the confirmed order set. Orders are prepared and staged overnight, vehicles load at the start of the day, and the plan must respect each store&#x27;s receiving window. In the launch market, four distribution centres supply over 150 stores, with fleets of 10 to 18 vehicles per centre and daily volume swinging from 50 to 60 pallets to nearly 150.</p>
+<p>The flow of one day&#x27;s planning looks like this.</p>
+<pre><code>Stores confirm next-day orders at close of business
+  -&gt; Solver groups deliveries into vehicle loads under all constraints
+  -&gt; Solver sequences stops into milk runs for each vehicle
+  -&gt; Warehouse stages pallets overnight against the plan
+  -&gt; Vehicles load at day start and run the routes</code></pre>
+<p>The diagram shows where the solver sits. It replaces the manual grouping and sequencing step, and everything downstream, staging, loading, and driving, runs on its output.</p>
+<p>A worked example shows the saving. A planner working by hand builds routes store by store and tends to send vehicles out partly full, because checking every combination is slow. The solver evaluates the combinations and packs vehicles fuller, which is where the utilisation gain from 81% to 96% comes from. Fuller vehicles mean fewer trips, and fewer trips mean the 22% mileage reduction. The remaining cost saving comes from choosing the right vehicle size for each run, since a smaller vehicle on a light run costs less to rent for the day.</p>
+<p>Compare the alternatives. Fixed routes on a fixed schedule are simple and fail when order volume swings by a factor of three between quiet and peak days. Off-the-shelf routing software handles standard constraints and struggles where contracts and law create market-specific rules. Delivery Hero and AWS chose a built solver with modular constraints, and the post reports that adapting the model to two further markets took reasonable effort because of that structure. These are proof-of-concept and back-test results from one launch market, with production rollout following. The savings come from back-tests on historical data. A full year of live operation will test them.</p>
+<p>The hard question is how the solver behaves when the day breaks: a vehicle fails, a store order doubles, a road closes. A plan built at close of business needs a repair path during the day, and the post describes the daily planning step. Intraday replanning sits outside its scope. The measures to watch are live cost per pallet against the back-test, vehicle utilisation in production, on-time store replenishment, and planning time per centre as markets are added.</p>
+<p>Source: <a href="https://aws.amazon.com/blogs/supply-chain/delivery-hero-reduces-middle-mile-costs-with-aws-powered-route-optimization/">AWS Supply Chain and Logistics blog, Delivery Hero route optimization</a></p>
+<h3>2. Walmart redraws delivery areas as hexagonal tiles</h3>
+<p>Walmart, a United States retailer, published its pixel-perfect delivery catchment system on December 19, 2024. Delivery areas that used to follow ZIP codes and fixed-mile radii are now built from hexagonal tiles. Each tile carries live data: delivery slot availability, drive time, store capacity, and customer demand (company figures). Walmart reported that the system expanded delivery reach to 12 million more households in the United States.</p>
+<p>A catchment is the area one store serves. A ZIP code is a postal area drawn for mail delivery, and its shape has nothing to do with drive time, traffic, or store capacity. A fixed-mile radius has the same flaw in the other direction: it treats a household across a river and a household down a clear highway as equally reachable. Tiles fix the unit of decision. Each hexagon is small enough that drive time and demand inside it are roughly uniform, and the catchment becomes a set of tiles chosen per store from current data.</p>
+<p>The system runs on open-source geospatial software customised by Walmart, combining internal data such as store order history with external data such as census figures. A visualisation layer lets operators adjust parameters and see how the served population changes as catchments redraw. The same tile data feeds slot planning: a slot model weighs picker counts and store constraints to set how many orders a store can fulfil in a day. When one store lacks an item, a nearby store can supply it, so a single order can draw on more than one store.</p>
+<p>The flow of one catchment decision looks like this.</p>
+<pre><code>Household address maps to one hexagonal tile
+  -&gt; Tile data loads: slots, drive time, capacity, demand
+  -&gt; System scores nearby stores for that tile
+  -&gt; Best store catchment includes the tile
+  -&gt; Customer sees delivery slots from that store</code></pre>
+<p>The diagram shows the change in the unit of planning. The decision moved from postal geography to measured delivery conditions, tile by tile.</p>
+<p>A worked example shows the gain. A household sits just outside a store&#x27;s old fixed-mile boundary, across the street from a served neighbour. Under the radius rule, the household gets no delivery. Under the tile system, its tile shows short drive time, open slots, and spare store capacity, so the tile joins the catchment and the household is served. Multiply that edge case across thousands of stores and the 12 million household figure becomes plausible as reach. Reach is eligibility: households able to order. Walmart does not disclose how many of those households order, so the figure measures coverage.</p>
+<p>Compare the alternatives. ZIP-code zones are stable and easy to communicate, and they misdraw every boundary that matters. Fixed radii are simple to compute and blind to roads and capacity. Tile-based catchments cost more to build and maintain, since tile data must stay current, and they repay that cost at the boundary, where coverage decisions are won or lost. The October Learn piece covered how hexagonal grids index a city, and this system is that mechanism in production.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-10.html">October 2024 edition: hexagonal grids and spatial indexing</a></p>
+<p>The hard question is stability. A catchment that redraws with live data can move a household between stores from day to day, which changes the assortment and slots the household sees. The system needs damping so coverage improves without flickering. The measures to watch are households served against households eligible, slot availability by tile at peak, multi-store order share, and delivery time accuracy as catchments move.</p>
+<p>Source: <a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/walmarts-pixel-perfect-approach-to-optimize-and-predict-deliveries.html">Walmart Global Tech, pixel-perfect delivery catchments</a></p>
+<h3>3. Amazon pilots 15-minute delivery in India</h3>
+<p>Amazon announced on December 10, 2024 that it will pilot quick commerce in Bengaluru, India, delivering everyday essentials in 15 minutes or less. The pilot assortment runs to 5,000 to 6,000 items (company statement). Amazon is the sixth major entrant in India&#x27;s quick commerce market, which TechCrunch reported at over $6 billion in annual sales, with Blinkit, Swiggy Instamart, and Zepto holding the leading positions across roughly two dozen cities.</p>
+<p>The mechanism on display is assortment curation under a time promise. Amazon&#x27;s main store carries millions of items with delivery measured in days. A 15-minute promise cannot run on that catalogue or that network. It needs stock held close to the customer, picked in minutes, and carried by a rider over a short distance. The pilot therefore starts from a narrow list of high-frequency essentials, the items households reorder weekly, and holds them in small fulfilment points inside the city. Amazon did not disclose a dark store count or locations for the pilot, so the network behind the promise stays unmeasured in public sources.</p>
+<p>The 15-minute promise itself is a design choice worth reading. Blinkit and Instamart built their brands on 10 minutes. Amazon chose 15, which buys picking and riding slack in exchange for a weaker headline. The November edition covered Instamart splitting its promise by category for the same reason: minutes are a budget, and spending them on assortment width is a legitimate trade.</p>
+<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-11.html">November 2024 edition: Instamart megapods and staggered promises</a></p>
+<p>A worked example shows the constraint. A customer orders milk, eggs, and a phone charger. All three sit in the pilot&#x27;s essentials list, so one nearby fulfilment point can pick the basket and one rider can deliver it inside 15 minutes. Add a niche item outside the 5,000 to 6,000 list and the basket leaves the pilot&#x27;s scope entirely, back to the main store&#x27;s slower delivery. The assortment boundary is the product boundary.</p>
+<p>Compare the alternatives. Amazon could have bought speed by partnering with an existing quick commerce operator, gaining stores and riders at once and giving up control of the customer relationship and the data. It could have extended its Fresh grocery service, which runs on scheduled slots rather than minutes. The pilot path keeps control and starts small, at the cost of building density store by store against rivals who already run hundreds of stores in the same city.</p>
+<p>The hard question is density. Quick commerce economics improve as orders per store per day rise, and a new entrant starts with the thinnest order flow in every neighbourhood it enters. Projections from investment firm CLSA, cited at the announcement, put India&#x27;s quick commerce market at $27 billion by the 2027 financial year, a sixfold rise from the 2024 financial year (reported). Projections are not orders. The measures to watch are pilot city expansion beyond Bengaluru, assortment growth past 6,000 items, any disclosed store count, and whether the promise tightens toward 10 minutes or holds at 15.</p>
+<p>Source: <a href="https://techcrunch.com/2024/12/10/amazon-pilots-quick-commerce-service-in-india/">TechCrunch, Amazon pilots 15-minute delivery in India</a></p>
+<h2>Learn</h2>
+<h3>Middle-mile network design: planning for the day that goes wrong</h3>
+<p>The middle mile moves goods between facilities: warehouses to dark stores, fulfilment centres to sort centres to delivery stations. Network design is the set of decisions made months ahead about that movement: which routes trucks take, when they depart, and where inventory sits before any customer orders. The December story above covers daily route planning. This piece covers the slower, larger decision underneath it: designing a network that still works when conditions break.</p>
+<p>The core difficulty is uncertainty in two forms. Daily fluctuation covers demand swings and travel-time variation. Structural shocks cover road closures, facility outages, and demand spikes for a single product. A plan optimised for one forecast handles the forecast day well and the shock day badly. Amazon Science described its approach in a May 2026 post, published after the period this edition covers: design for optionality. The network carries enough alternative routes and spare paths that a shock triggers adaptation instead of failure, and candidate designs are stress-tested against hundreds of simulated futures before one is chosen.</p>
+<p>Three techniques make that practical. First, candidate routes are pruned to sensible consolidation points, places where goods from several origins share trucks to common destinations, instead of evaluating every possible route. Second, timing is handled with precomputed bounds: each candidate route carries its latest feasible departure and earliest feasible arrival at 15-minute precision, so a coarse planning model still respects real facility schedules. Third, demand scenarios are generated with models that respect spatial correlation, the fact that nearby facilities share demand, so a spike at one site correctly implies pressure at its neighbours.</p>
+<p>The flow of one network design cycle looks like this.</p>
+<pre><code>Demand scenarios are generated, including shock cases
+  -&gt; Candidate networks are built from consolidation points and timing bounds
+  -&gt; Each candidate is stress-tested across the scenarios
+  -&gt; Planners keep the design that stays workable under stress
+  -&gt; Daily route planning runs inside the chosen design</code></pre>
+<p>The diagram shows the two planning layers. Network design chooses the structure and its spare options. Daily planning, the Delivery Hero system in this edition, runs routes inside that structure.</p>
+<p>A worked example shows the trade. Two network designs serve the same city. The first routes every store through one distribution centre at the lowest steady-state cost. The second keeps a second centre able to take over part of the load at slightly higher daily cost. On a normal day the first design wins. On the day the main centre loses power, the first design stops replenishment and stores sell out by evening, while the second design reroutes and delivers late. Amazon reported that optimising for demand variability alone promised potential savings of 0.5% in its network, a small percentage that matters at its scale. The figure is a company estimate for Amazon&#x27;s network. The method transfers to other networks: evaluate designs across scenarios, and price the spare options openly.</p>
+<p>The limits are computational. Network design mixes continuous decisions, such as how much volume flows on a route, with yes-or-no decisions, such as whether a lane opens at all. That mix is a mixed-integer program, and solution cost grows explosively with size. Pruning and timing bounds exist to keep the problem solvable. The measures to watch are cost per unit shipped in steady state, service level during disruptions, spare capacity carried, and how often daily plans need emergency repair.</p>
+<p>Source: <a href="https://www.amazon.science/blog/navigating-uncertainty-in-amazons-middle-mile-network">Amazon Science, navigating uncertainty in the middle-mile network</a></p>
+<h2>Research queue</h2>
+<ul>
+<li><a href="https://aws.amazon.com/blogs/supply-chain/delivery-hero-reduces-middle-mile-costs-with-aws-powered-route-optimization/">Delivery Hero route optimization, AWS blog</a> — the modular constraint design, and the productionising architecture behind the daily solver.</li>
+<li><a href="https://www.fastcompany.com/91249519/walmart-is-turning-to-data-science-to-improve-its-delivery-game">Fast Company on Walmart&#x27;s catchment model</a> — the operator view of redrawn catchments, parameter tuning, and privacy handling.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-11.html">November 2024 edition: serviceability</a> — the address-level decision that tile catchments feed.</li>
+</ul>
+<h2>All sources</h2>
+<ul>
+<li><a href="https://aws.amazon.com/blogs/supply-chain/delivery-hero-reduces-middle-mile-costs-with-aws-powered-route-optimization/">AWS Supply Chain and Logistics blog, Delivery Hero route optimization</a> — solver design, back-test cost and mileage results, utilisation and planning-time figures.</li>
+<li><a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/walmarts-pixel-perfect-approach-to-optimize-and-predict-deliveries.html">Walmart Global Tech, pixel-perfect delivery catchments</a> — hexagonal grid approach and the 12 million household expansion.</li>
+<li><a href="https://corporate.walmart.com/news/2024/10/30/transforming-holiday-shopping-with-ai-at-walmart">Walmart corporate, holiday shopping with AI</a> — tile data contents: slot availability, drive time, store capacity, demand.</li>
+<li><a href="https://techcrunch.com/2024/12/10/amazon-pilots-quick-commerce-service-in-india/">TechCrunch, Amazon pilots 15-minute delivery in India</a> — pilot announcement, Bengaluru start, market context.</li>
+<li><a href="https://www.thehindubusinessline.com/companies/amazon-india-to-foray-in-quick-commerce-space-to-pilot-delivery-of-everyday-essentials-in-15-mins/article68969854.ece">The Hindu BusinessLine, Amazon India quick commerce pilot</a> — the 5,000 to 6,000 item assortment from the country manager&#x27;s statement.</li>
+<li><a href="https://www.amazon.science/blog/navigating-uncertainty-in-amazons-middle-mile-network">Amazon Science, navigating uncertainty in the middle-mile network</a> — optionality, timing bounds, and scenario stress-testing for network design.</li>
+<li><a href="https://www.outlookbusiness.com/corporate/blinkit-crosses-1000-dark-store-milestone-as-quick-commerce-race-heats-up">Blinkit crosses 1,000 dark stores, Outlook Business</a> — 1,007 stores at December 31, 2024 from company filings.</li>
+</ul>
+<hr>
+<p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
+<div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>
+</main>
+<!-- SITE-FOOTER -->
+<footer class="site-footer">
+<div class="wrap">
+<p>Back to the Basics by Iftikar. Engineering research on last-mile delivery, quick commerce, and fulfillment.</p>
+<p><a href="../feed.xml">RSS feed</a> · <a href="https://github.com/meiftikaralam/back-to-the-basics">Source on GitHub</a></p>
+</div>
+</footer>
+<!-- /SITE-FOOTER -->
+</body>
+</html>
