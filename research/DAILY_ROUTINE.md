@@ -13,7 +13,7 @@ Daily, morning Pacific Time. The run produces a draft edition and an audit repor
 3. Scan regulation and hiring sources: classification and minimum pay developments, dark store licensing, company hiring announcements, store network changes.
 3a. Run the LinkedIn lane from `research/LINKEDIN_LANE.md`: public posts, Pulse articles, and company pages through the public web index. Label each item by source type. Cross-check numbers before use. Login-walled items use the public snippet with the limit named.
 4. Build the candidate list. Record every candidate, including marginal ones.
-5. Apply the five gates. Score survivors on the 100-point scorecard. Select stories at 40 and above, up to three. Below the cutoff, the slot goes to a Learn piece from the mechanism queue.
+5. Apply the five gates. Score survivors on the 90-point scorecard. Select stories at 40 and above, up to three. Below the cutoff, the slot goes to a Learn piece from the mechanism queue.
 6. Check each selected story against the company's own blog and releases. Upgrade to the primary source where one exists. Label company figures.
 7. Foot every figure. Recompute derived numbers. State percentage bases. Give non-USD amounts a USD anchor at one stated rate per story.
 8. Draft in the template narrative: 10-second highlight, terms explained, so what and how and impact, worked example, flow diagram where an order moves, plain conclusion, measures to watch.

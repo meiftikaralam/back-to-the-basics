@@ -54,7 +54,7 @@ Five gates before scoring.
 4. Fresh event within about seven days for news, or a primary engineering post the blog has not covered for the Learn lane. Engineering posts age slower than news, so the Learn lane accepts older primary posts with real mechanics.
 5. Numbers with terms. Delivery times with distance and cost context. Store counts with city counts. Pay figures with engaged-time or logged-in-time bases.
 
-Scorecard for gate survivors, 100 points: teaches a mechanism ×4, engineering depth ×4, real numbers ×4, reader relevance for builders ×4, freshness ×2, each scored 1 to 5. Only 40 and above runs as a story. Below 40, the slot goes to a Learn piece.
+Scorecard for gate survivors, 90 points: teaches a mechanism ×4, engineering depth ×4, real numbers ×4, reader relevance for builders ×4, freshness ×2, each scored 1 to 5. Only 40 and above runs as a story. Below 40, the slot goes to a Learn piece.
 
 Every candidate appears in the audit report with its decision visible. The edition carries only stories at or above the cutoff. Three stories is a ceiling, not a target.
 
