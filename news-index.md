@@ -2,6 +2,19 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-11, daily brief, draft for review
+
+- BigBasket discontinues bbDaily subscription service in 18 cities from December 11, 2026; customers move to BB Now quick commerce and scheduled slots; staff shifted to quick commerce (Inc42, company statement). Draft story 1.
+- Amazon small-scale field test of RIVR van-to-doorstep delivery robots in Austin, Texas, announced December 7 to 8, 2026; Safety Ambassador supervision, customer opt-out, no performance numbers published (Amazon newsroom, GeekWire). Draft story 2.
+- Swiggy Instamart smaller-city recalibration confirmed by company statement; Elara Capital estimates 70 to 80 store closures and up to Rs 100 crore annualised loss reduction (analyst estimates). Draft In Short follow-up to Dec 10.
+- Uber Tarot incentive allocation as a multiple knapsack problem: uplift models, budget pacer, CP-SAT solver; utilization about 68 percent to 99.99 percent in simulations (Uber Engineering, company figures). Draft Learn piece.
+- Instacart ExtraCart nationwide launch December 2, 2026: 30-minute second-store window, no delivery fee or minimum; about 25 percent of active customers multi-retailer weekly (company figures). Filtered on freshness and format novelty; Research queue.
+- Instacart Clementine sponsored products test December 3, 2026; no ad performance results published. Filtered; Research queue.
+- Blinkit, Zepto, BigBasket dark stores reported shut in Ghatkopar, Mumbai, December 11, 2026 after BMC, FDA, MHADA action; violations and duration awaited (DCN News Network, single source). Watch item.
+- Chowdeck $21 million Series B for Chowstore dark stores, Nigeria and Ghana; 3.5 million users, 20 cities, about 100,000 orders a day (company claims via LinkedIn summary). LinkedIn lane item.
+- CII FACE dark store and urban cold chain roundtable, New Delhi, December 2, 2026. LinkedIn lane event item.
+- Learn concept: incentive allocation as a multiple knapsack problem, with uplift prediction and a budget pacer. Logged in concepts-log.md.
+
 ## 2026-12-10, first research brief, draft reviewed in chat
 
 - DoorDash reinforcement learning objective-weight adaptation for dispatch (DoorDash Engineering, Oct 21, 2026). Draft story 1.
