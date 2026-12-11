@@ -289,6 +289,7 @@ def main():
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, "assets"))
+    open(os.path.join(DIST, ".nojekyll"), "w").close()
     shutil.copy(
         os.path.join(ROOT, "site", "assets", "style.css"),
         os.path.join(DIST, "assets", "style.css"),
