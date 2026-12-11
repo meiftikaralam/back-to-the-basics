@@ -1,11 +1,15 @@
-# Quick Commerce Engineering
+# Back to the Basics
 
-Engineering research on last-mile delivery, quick commerce, and fulfillment systems. How orders are assigned, routed, picked, packed, and delivered in minutes, and what the systems cost to run.
+Payments, agents, and delivery systems, explained in simple words. How an order is paid for, how software decides who carries it, how it is assigned, routed, picked, packed, and delivered in minutes, and what the systems cost to run.
 
-By Iftikar. A senior software engineer writing in simple words about delivery technology, marketplace systems, and the operations behind them.
+Back to the Basics began on Medium with open banking and system design: https://medium.com/@backtothebasics. The same approach now covers payments, agents, and delivery systems.
+
+By Iftikar. A senior software engineer with over 15 years in software, including seven years in big tech payments, writing in simple words about payment technology, delivery systems, and the operations behind them.
 
 ## What this blog covers
 
+- Payments and checkout: card and account-to-account flows, authorization, settlement, and fraud checks.
+- Agents in operations: software agents that decide, route, forecast, and check, with humans signing off.
 - Dispatch and assignment: matching riders, drivers, and shoppers to orders in real time.
 - Routing and arrival-time prediction: road graphs, traffic, and machine learning corrections.
 - Dark stores and micro-fulfillment: store placement, picking, packing, and inventory locks.

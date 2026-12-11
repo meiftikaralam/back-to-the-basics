@@ -1,4 +1,4 @@
-# Writing rules for Quick Commerce Engineering
+# Writing rules for Back to the Basics
 
 Adapted from Iftikar's islamicfintech.org writing rules on December 10, 2026. The discipline is the same. The subject is engineering, so the examples, terms, and diagrams change.
 
@@ -76,7 +76,7 @@ Every past-edition reference carries an inline link in bracket form at the point
 
 ## Title check before humanizer
 
-Title leads with "Quick Commerce Engineering News", names the day's searchable topics in reader words, about 60 characters. Description keeps the "Mon D:" format and names each story and Learn piece in searchable terms, about 150 characters.
+Title leads with the day's searchable topics in reader words and carries the brand after them (for example "DoorDash dispatch reinforcement learning — Back to the Basics"), about 60 characters. The brand is a generic phrase, so the topic ranks and the brand compounds. Description keeps the "Mon D:" format and names each story and Learn piece in searchable terms, about 150 characters.
 
 ## Humanizer pass
 

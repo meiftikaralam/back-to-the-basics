@@ -1,6 +1,6 @@
 # Daily routine
 
-The daily research and drafting routine for Quick Commerce Engineering. It mirrors the islamicfintech.org daily job, adapted for engineering sources.
+The daily research and drafting routine for Back to the Basics. It mirrors the islamicfintech.org daily job, adapted for engineering sources.
 
 ## Schedule
 
@@ -17,7 +17,7 @@ Daily, morning Pacific Time. The run produces a draft edition and an audit repor
 6. Check each selected story against the company's own blog and releases. Upgrade to the primary source where one exists. Label company figures.
 7. Foot every figure. Recompute derived numbers. State percentage bases. Give non-USD amounts a USD anchor at one stated rate per story.
 8. Draft in the template narrative: 10-second highlight, terms explained, so what and how and impact, worked example, flow diagram where an order moves, plain conclusion, measures to watch.
-9. Title check before the humanizer pass. Title leads with "Quick Commerce Engineering News" and names the day's topics. Description keeps the "Mon D:" format.
+9. Title check before the humanizer pass. Title leads with the day's searchable topics and carries "Back to the Basics" after them. Description keeps the "Mon D:" format.
 10. Run the reader test as an engineer new to delivery systems. Spell out acronyms. Identify every company and place. Fix every gap.
 11. Run the humanizer 26-pattern check. Apply fixes.
 12. Second re-read. Record it in the audit report.

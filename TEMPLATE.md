@@ -7,7 +7,7 @@
 > NARRATIVE: each story and Learn piece opens with a 10-second highlight in plain sentences, with no bold label heading. Terms from the highlight are explained in flowing prose. Then so what, how it works, impact, and a worked example in short sentences with bridge sentences, in the reader's question order. Where an order, goods, or money moves, the steps live in a flow diagram showing who hands what to whom. Simple division steps stay out of the text. No named-person opening example. Each piece ends with a plain conclusion and the measures to watch.
 
 ```markdown
-# Quick Commerce Engineering — <Day, Month D, YYYY>
+# Back to the Basics — <Day, Month D, YYYY>
 
 Today's edition covers <one plain sentence naming the day's topics>.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Quick Commerce Engineering static site.
+"""Build the Back to the Basics static site.
 
 Single source of truth for chrome: header and footer live in this file.
 Reads only approved markdown in content/editions/ and content/posts/,
@@ -14,9 +14,9 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "docs")
-BASE = "https://meiftikaralam.github.io/quick-commerce-engineering"
-SITE_NAME = "Quick Commerce Engineering"
-TAGLINE = "Last-mile delivery and fulfillment systems, explained in simple words."
+BASE = "https://meiftikaralam.github.io/back-to-the-basics"
+SITE_NAME = "Back to the Basics"
+TAGLINE = "Payments, agents, and delivery systems, explained in simple words."
 DISCLAIMER = (
     "For educational purposes only. Nothing here is investment, legal, or "
     "employment advice. Company figures are labelled as company figures where "
@@ -220,7 +220,7 @@ def chrome(title, description, canonical_path, body_html, active=""):
 <footer class="site-footer">
 <div class="wrap">
 <p>{SITE_NAME} by Iftikar. Engineering research on last-mile delivery, quick commerce, and fulfillment.</p>
-<p><a href="{prefix}feed.xml">RSS feed</a> · <a href="https://github.com/meiftikaralam/quick-commerce-engineering">Source on GitHub</a></p>
+<p><a href="{prefix}feed.xml">RSS feed</a> · <a href="https://github.com/meiftikaralam/back-to-the-basics">Source on GitHub</a></p>
 </div>
 </footer>
 <!-- /SITE-FOOTER -->
@@ -298,7 +298,7 @@ def main():
     write_page(
         "index.html",
         chrome(
-            "Quick Commerce Engineering | Last-Mile Delivery Systems",
+            "Payments, Agents and Delivery Systems | Back to the Basics",
             "Daily engineering research on last-mile delivery, quick commerce, dark stores, dispatch, routing, and fulfillment, explained in simple words.",
             "index.html",
             home_body,
@@ -310,7 +310,7 @@ def main():
     write_page(
         "editions.html",
         chrome(
-            "Daily Editions | Quick Commerce Engineering",
+            "Daily Editions | Back to the Basics",
             "Daily editions on dispatch, routing, dark stores, fulfillment, regulation, and hiring in last-mile delivery and quick commerce.",
             "editions.html",
             "<h1>Daily editions</h1>\n" + listing_html(editions, "editions"),
@@ -322,7 +322,7 @@ def main():
     write_page(
         "posts.html",
         chrome(
-            "Engineering Posts | Quick Commerce Engineering",
+            "Engineering Posts | Back to the Basics",
             "Long-form engineering posts on delivery systems: assignment, routing, arrival-time prediction, dark store fulfillment, and marketplace balance.",
             "posts.html",
             "<h1>Engineering posts</h1>\n" + listing_html(posts, "posts"),
@@ -347,7 +347,7 @@ def main():
     write_page(
         "sources.html",
         chrome(
-            "Sources Scanned Daily | Quick Commerce Engineering",
+            "Sources Scanned Daily | Back to the Basics",
             "The engineering blogs and provider sources scanned daily: Uber, DoorDash, Swiggy Bytes, Instacart, Amazon Science, Walmart, Locus, FarEye, and more.",
             "sources.html",
             md_to_html(sources_md),
@@ -360,7 +360,7 @@ def main():
     write_page(
         "research-map.html",
         chrome(
-            "Research Map | Quick Commerce Engineering",
+            "Research Map | Back to the Basics",
             "Five research lanes for last-mile delivery engineering: dispatch and routing, dark store fulfillment, networks and providers, people and rules, and the Learn library.",
             "research-map.html",
             md_to_html(map_md),
@@ -370,18 +370,26 @@ def main():
     pages.append("research-map.html")
 
     about_body = """<h1>About this blog</h1>
-<p>Quick Commerce Engineering is an engineering research blog on last-mile delivery, quick commerce, and fulfillment. It explains how delivery systems work: how riders and orders are matched, how routes and arrival times are computed, how dark stores pick and pack in minutes, how demand is forecast for one small store, and how worker rules and hiring change what the software must do.</p>
+<p>Back to the Basics is an engineering research blog by Iftikar. It covers payments, agents, and delivery systems: how an order is paid for, how software decides who carries it, how routes and arrival times are computed, how dark stores pick and pack in minutes, how demand is forecast for one small store, and how worker rules and hiring change what the software must do.</p>
 <p>The blog reads primary sources first: the engineering blogs of Uber, DoorDash, Swiggy, Instacart, Amazon, and Walmart, company reporting from Blinkit, Zepto, and Swiggy Instamart, and the provider platforms that sell dispatch and fulfillment systems. Every edition teaches a mechanism with real numbers, shows the flow of an order step by step, and ends with the measures to watch.</p>
+<h2>Earlier writing</h2>
+<p>Back to the Basics began on Medium with open banking and system design. The same approach now covers payments, agents, and delivery systems. The earlier posts:</p>
+<ul>
+<li><a href="https://medium.com/@backtothebasics/what-exactly-is-a-tpp-in-open-banking-explained-with-real-world-examples-57d143e7e47a">What Exactly is a TPP in Open Banking?</a> (Jun 8, 2025)</li>
+<li><a href="https://medium.com/@backtothebasics/credit-card-vs-open-banking-payments-dive-deep-8c1848aa2e20">Credit Card vs. Open Banking Payments</a> (Jun 2, 2025)</li>
+<li><a href="https://medium.com/@backtothebasics/understanding-open-banking-what-it-is-and-how-it-benefits-consumers-and-businesses-9fa574282db2">Understanding Open Banking</a> (Oct 5, 2024)</li>
+<li><a href="https://medium.com/@backtothebasics/how-to-start-with-system-design-fc87f6a86897">How to start with system design?</a> (Sep 28, 2024)</li>
+</ul>
 <h2>About the author</h2>
-<p>By Iftikar, a senior software engineer with over 15 years in software, including seven years in big tech payments. He writes about delivery technology, marketplace systems, and the operations behind them in simple words, and advises engineering leadership on last-mile delivery and quick commerce systems.</p>
+<p>By Iftikar, a senior software engineer with over 15 years in software, including seven years in big tech payments, where he helped launch a co-branded credit card used by 1.6 million cardholders and built payment capabilities for checkout-free stores. He advises engineering leadership on last-mile delivery and quick commerce systems, and writes about the systems behind them in simple words.</p>
 <h2>How it is made</h2>
 <p>Every edition is researched, drafted, and checked before review: figures footed against their sources, terms explained at first mention, a humanizer pass, and a second re-read. Nothing publishes without the author's approval. Company figures are labelled as company figures. Where only secondary sources are reachable, the edition names that limit.</p>
 """
     write_page(
         "about.html",
         chrome(
-            "About | Quick Commerce Engineering",
-            "About Quick Commerce Engineering: an engineering research blog on last-mile delivery and fulfillment systems by Iftikar, senior software engineer.",
+            "About | Back to the Basics",
+            "About Back to the Basics: payments, agents, and delivery systems explained in simple words by Iftikar, senior software engineer.",
             "about.html",
             about_body,
             "about",
