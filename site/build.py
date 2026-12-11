@@ -165,6 +165,8 @@ def page_title(title):
     if len(candidate) > 60:
         candidate = f"{base.split(' and ')[0]} | {SITE_NAME}"
     if len(candidate) > 60:
+        candidate = f"{base.split(', ')[0]} | {SITE_NAME}"
+    if len(candidate) > 60:
         candidate = candidate[:60].rsplit(" ", 1)[0]
     return candidate
 
