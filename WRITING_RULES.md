@@ -76,7 +76,7 @@ Every past-edition reference carries an inline link in bracket form at the point
 
 ## Title check before humanizer
 
-Title leads with the day's searchable topics in reader words and carries the brand after them (for example "DoorDash dispatch reinforcement learning — Back to the Basics"), about 60 characters. The brand is a generic phrase, so the topic ranks and the brand compounds. Description keeps the "Mon D:" format and names each story and Learn piece in searchable terms, about 150 characters.
+Title leads with the day's searchable topics in reader words and carries the brand after them (for example "DoorDash dispatch reinforcement learning — Back to the Basics"), about 60 characters. The brand is a generic phrase, so the topic ranks and the brand compounds. Description keeps the "Mon D:" format and names each story and Learn piece in searchable terms, about 150 characters. The build enforces whole-word search titles at 60 characters or under and descriptions at 160 or under, ending at a word boundary; check the built title keeps the day's numbers (a pay rate, a store count) before handover, and add a hand-checked title to TITLE_OVERRIDES in site/build.py when the automatic title drops one.
 
 ## Humanizer pass
 

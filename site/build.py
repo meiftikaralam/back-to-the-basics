@@ -7,10 +7,12 @@ plus SOURCES.md and research/RESEARCH_MAP.md for reference pages.
 Drafts in drafts/ are never read.
 """
 import html
+import json
 import os
 import re
 import shutil
 from datetime import datetime, timezone
+from email.utils import format_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "docs")
@@ -147,31 +149,118 @@ def first_heading(md, fallback):
     return fallback
 
 
+STOPWORDS = {
+    "a", "an", "the", "to", "in", "on", "of", "for", "and", "with",
+    "into", "by", "at", "from", "over", "under", "per", "its", "their",
+}
+
+
+def clean_description(text, limit=160):
+    """A search snippet that ends at a word boundary, never mid-word."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(",;:—-")
+    dangling = STOPWORDS | {"dark", "single", "indian", "residential"}
+    while cut:
+        last = cut.rsplit(" ", 1)[-1].lower().strip(",;:")
+        if last in dangling or last.endswith(("ing", "ed")):
+            cut = cut.rsplit(" ", 1)[0].rstrip(",;:—-")
+        else:
+            break
+    return cut + "…"
+
+
 def first_paragraph(md):
     for block in re.split(r"\n\s*\n", md):
         text = block.strip()
         if text and not text.startswith("#") and not text.startswith(">"):
             plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
             plain = re.sub(r"[*`#]", "", plain).replace("\n", " ")
-            return plain[:157].strip()
+            return clean_description(plain)
     return TAGLINE
 
 
+# Hand-checked search titles for the published archive: topic first,
+# numbers kept, whole title at most 60 characters with the brand.
+# The page H1 is unchanged; only the <title> tag uses these.
+TITLE_OVERRIDES = {
+    "2024-01": "Seattle per-offer pay, Walmart drones",
+    "2024-02": "Shadowfax funds delivery network",
+    "2024-03": "Walmart routing, Blinkit breaks even",
+    "2024-04": "NYC delivery pay rises to $19.56",
+    "2024-05": "Uber machine learning platform",
+    "2024-06": "Colorado: 60 seconds to decide",
+    "2024-07": "Proposition 22 upheld, picker batching",
+    "2024-08": "Electric van routes by energy",
+    "2024-09": "ShipBob builds regional hubs",
+    "2024-10": "Blinkit store economics, EU rules",
+    "2024-11": "Instamart megapods, staggered promises",
+    "2024-12": "Delivery Hero middle-mile routing",
+    "2025-01": "Seattle deactivation rights",
+    "2025-02": "India registers its gig workers",
+    "2025-03": "DoorDash precomputes travel times",
+    "2025-04": "NYC pay floor rises to $21.44",
+    "2025-05": "Karnataka gig law, 316 dark stores",
+    "2025-06": "Amazon maps 2.8 million addresses",
+    "2025-07": "Uber value functions, Bmart timing",
+    "2025-08": "Fresh groceries, robot traffic models",
+    "2025-09": "Fraud found in days, delivery robot",
+    "2025-10": "Blinkit owns stock, IKEA buys Locus",
+    "2025-11": "India gig-worker social security law",
+    "2025-12": "Instacart checkout inside ChatGPT",
+    "2026-01": "NYC pay floor reaches grocery apps",
+    "2026-02": "Energy-aware routing for EV fleets",
+    "2026-03": "DoorDash real-time fraud rules engine",
+    "2026-04": "NYC delivery pay rises to $22.13",
+    "2026-05": "Instamart foundation-model forecasting",
+    "2026-06": "DoorDash Assistant grounds agents",
+    "2026-07": "Blinkit profit, Instamart break-even",
+    "2026-08": "Bengaluru consent win, Trimble agent",
+    "2026-09": "NYC recovers $131.5M from DoorDash",
+    "2026-10": "DoorDash dispatch rebuild, Swiggy ETA",
+    "2026-11": "Walmart reaches 60% in 30 minutes",
+    "2026-12-10": "DoorDash dispatch learning, Instamart",
+}
 
-def page_title(title):
-    """Topic first, brand after, at most 60 characters."""
+
+def slug_date(slug):
+    """Edition date from its slug: YYYY-MM-DD, or the first of YYYY-MM."""
+    m = re.match(r"^(\d{4})-(\d{2})(?:-(\d{2}))?$", slug)
+    if not m:
+        return None
+    return datetime(int(m.group(1)), int(m.group(2)), int(m.group(3) or 1),
+                    tzinfo=timezone.utc)
+
+
+def page_title(title, slug=""):
+    """Topic first, brand after, at most 60 characters, whole words only."""
+    suffix = f" | {SITE_NAME}"
+    if slug in TITLE_OVERRIDES:
+        return TITLE_OVERRIDES[slug] + suffix
     base = title.split(" — ")[0].strip()
-    candidate = f"{base} | {SITE_NAME}"
-    if len(candidate) > 60:
-        candidate = f"{base.split(' and ')[0]} | {SITE_NAME}"
-    if len(candidate) > 60:
-        candidate = f"{base.split(', ')[0]} | {SITE_NAME}"
-    while len(candidate) > 60 and " " in base:
-        base = base.rsplit(" ", 1)[0]
-        candidate = f"{base} | {SITE_NAME}"
-    return candidate
+    if len(base + suffix) <= 60:
+        return base + suffix
+    budget = 60 - len(suffix)
+    for sep in (", and ", " and ", ", "):
+        clause = base.split(sep)[0].strip()
+        if 20 <= len(clause) <= budget:
+            return clause + suffix
+    words, out = base.split(), ""
+    for word in words:
+        nxt = f"{out} {word}".strip()
+        if len(nxt) > budget:
+            # Keep a number that completes the phrase, up to 65 total.
+            if re.search(r"\d", word) and len(nxt + suffix) <= 65:
+                out = nxt
+            break
+        out = nxt
+    while out and out.rsplit(" ", 1)[-1].lower().strip(",;:") in STOPWORDS:
+        out = out.rsplit(" ", 1)[0]
+    return out.rstrip(",;:") + suffix
 
-def chrome(title, description, canonical_path, body_html, active=""):
+def chrome(title, description, canonical_path, body_html, active="",
+           article_date=None, headline=None):
     nav = [
         ("index.html", "Home", "home"),
         ("editions.html", "Daily Editions", "editions"),
@@ -188,15 +277,37 @@ def chrome(title, description, canonical_path, body_html, active=""):
         links.append(f'<a href="{prefix}{href}"{cls}>{label}</a>')
     nav_html = "\n".join(links)
     canonical = f"{BASE}/{canonical_path}"
-    json_ld = (
-        '{"@context":"https://schema.org","@type":"Blog","name":"'
-        + SITE_NAME
-        + '","description":"'
-        + esc(description)
-        + '","url":"'
-        + canonical
-        + '","author":{"@type":"Person","name":"Iftikar"}}'
-    )
+    author = {"@type": "Person", "name": "Iftikar", "url": f"{BASE}/about.html"}
+    if article_date is not None:
+        og_type = "article"
+        published_meta = (
+            f'<meta property="article:published_time" '
+            f'content="{article_date.strftime("%Y-%m-%d")}">\n'
+            f'<meta property="article:author" content="Iftikar">'
+        )
+        ld = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": headline or title,
+            "description": description,
+            "url": canonical,
+            "mainEntityOfPage": canonical,
+            "datePublished": article_date.strftime("%Y-%m-%d"),
+            "author": author,
+            "isPartOf": {"@type": "Blog", "name": SITE_NAME, "url": f"{BASE}/"},
+        }
+    else:
+        og_type = "website"
+        published_meta = ""
+        ld = {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": SITE_NAME,
+            "description": description,
+            "url": canonical,
+            "author": author,
+        }
+    json_ld = json.dumps(ld, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -207,8 +318,10 @@ def chrome(title, description, canonical_path, body_html, active=""):
 <link rel="canonical" href="{canonical}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:url" content="{canonical}">
+{published_meta}
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="{prefix}feed.xml">
@@ -354,7 +467,15 @@ def main():
             rel = f"{kind}/{item['slug']}.html"
             write_page(
                 rel,
-                chrome(page_title(item["title"]), item["description"], rel, item["html"], active),
+                chrome(
+                    page_title(item["title"], item["slug"]),
+                    item["description"],
+                    rel,
+                    item["html"],
+                    active,
+                    article_date=slug_date(item["slug"]),
+                    headline=item["title"],
+                ),
             )
             pages.append(rel)
 
@@ -376,7 +497,7 @@ def main():
         "research-map.html",
         chrome(
             "Research Map | Back to the Basics",
-            "Five research lanes for last-mile delivery engineering: dispatch and routing, dark store fulfillment, networks and providers, people and rules, and the Learn library.",
+            "Five research lanes for last-mile delivery engineering: dispatch and routing, dark store fulfillment, networks, people and rules, and the Learn library.",
             "research-map.html",
             md_to_html(map_md),
             "research",
@@ -413,8 +534,15 @@ def main():
     pages.append("about.html")
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    def lastmod_for(path):
+        m = re.match(r"^(?:editions|posts)/(.+)\.html$", path)
+        d = slug_date(m.group(1)) if m else None
+        return d.strftime("%Y-%m-%d") if d else today
+
     sitemap_urls = "\n".join(
-        f"<url><loc>{BASE}/{p}</loc><lastmod>{today}</lastmod></url>" for p in pages
+        f"<url><loc>{BASE}/{p}</loc><lastmod>{lastmod_for(p)}</lastmod></url>"
+        for p in pages
     )
     write_page(
         "sitemap.xml",
@@ -428,18 +556,23 @@ def main():
     feed_items = []
     for item in editions + posts:
         kind = "editions" if item in editions else "posts"
+        d = slug_date(item["slug"])
+        pub = f"<pubDate>{format_datetime(d)}</pubDate>" if d else ""
         feed_items.append(
             f"<item><title>{esc(item['title'])}</title>"
             f"<link>{BASE}/{kind}/{item['slug']}.html</link>"
             f"<description>{esc(item['description'])}</description>"
-            f"<guid>{BASE}/{kind}/{item['slug']}.html</guid></item>"
+            f"{pub}"
+            f'<guid isPermaLink="true">{BASE}/{kind}/{item["slug"]}.html</guid></item>'
         )
     write_page(
         "feed.xml",
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0"><channel>'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
         f"<title>{SITE_NAME}</title><link>{BASE}/</link>"
         f"<description>{TAGLINE}</description>"
+        f'<atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/>'
+        f"<lastBuildDate>{format_datetime(datetime.now(timezone.utc))}</lastBuildDate>"
         + "\n".join(feed_items)
         + "</channel></rss>\n",
     )
