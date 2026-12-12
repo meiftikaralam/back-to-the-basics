@@ -2,6 +2,17 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-12, daily brief, draft for review
+
+- Amazon Now past 300 cities in India, assortment up to 10 times, Samir Kumar interview December 10, 2026; current count 170 in Moneycontrol reporting against 150 in other reports. Draft item.
+- Swiggy shares up more than 22 percent in three sessions to December 11, 2026 after Instamart smaller-city recalibration. Draft update item, bracket link to Dec 11.
+- Wing and DoorDash drone delivery to 50 communities across 10 United States metros in 2027, announced December 7, 2026; DashMart included; average flight under four minutes, company figures. Draft item with engineering detail.
+- Wing and Walmart drone delivery live from three Tampa Bay, Florida stores December 9, 2026, 2.75 pounds, 30 minutes; Tarpon Springs fourth. Draft item.
+- FRAI asks India for Rs 1,000 minimum quick commerce order, December 9, 2026 white paper; average baskets Rs 525 Blinkit and Rs 506 Instamart. Draft regulation item.
+- Maharashtra FDA suspends 18 food licences December 7 to 8, 2026, including Zepto Ghatkopar (77 of 186), BigBasket Talegaon Dabhade, Instamart Thane; closes Dec 11 Ghatkopar watch item. Draft regulation item.
+- Locus December 2, 2026 provider comparison, baselined vendor results 75 to 92 percent weekly execution. Draft provider item.
+- Lazy Turtel first physical store Pune December 5, 2026; Pico Xpress client dark store growth claim; Carriyo store-as-dark-store post. LinkedIn lane items, company pages.
+
 ## 2026-12-11, daily brief, draft for review
 
 - BigBasket discontinues bbDaily subscription service in 18 cities from December 11, 2026; customers move to BB Now quick commerce and scheduled slots; staff shifted to quick commerce (Inc42, company statement). Draft story 1.
