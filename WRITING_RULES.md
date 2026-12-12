@@ -5,8 +5,8 @@
 Purpose: keep Iftikar up to date with the news. Very simple TLDR executive summary. Crisp and short.
 
 - No filtering. The five gates and the 90-point scorecard no longer decide what runs. Everything relevant found in the daily scan runs, grouped by topic. Duplicates and already-covered items with nothing new stay out; a material update on a covered story runs as a short item with a bracket link to the earlier edition.
-- Each item: a plain headline, then 2 to 4 short sentences. What happened, the key numbers, why it matters. Source link at the end. That is the whole item.
-- Engineering detail exception: when a source carries good engineering detail (a real mechanism, architecture, algorithm, or measured result), explain it in simple words in a few extra short sentences. A small flow diagram only when it makes the mechanism clearer. Depth lives here, nowhere else.
+- Each item: a plain headline, then 3 to 5 bullets. One short sentence per bullet: what happened, the key numbers, why it matters, source link as the last bullet. Bullet points, not paragraphs (Iftikar, Dec 12, 2026). That is the whole item.
+- Engineering detail exception: when a source carries good engineering detail (a real mechanism, architecture, algorithm, or measured result), explain it in simple words in 2 to 4 extra bullets under an **Engineering detail:** line. Depth lives here, nowhere else.
 - No mandatory Learn piece, no worked example, no measures-to-watch section, no long narrative. A Learn explainer runs only when the engineering detail deserves it, and stays short.
 - Whole edition reads in about 3 to 5 minutes. Simple words, short sentences, acronyms spelled out, companies and places identified, non-USD amounts with a USD anchor, company figures labelled, figures footed. Those basics below still apply.
 - Title leads with the day's searchable topics, brand after, 60 characters or under with numbers kept.

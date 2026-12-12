@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NYC pay floor reaches grocery apps | Back to the Basics</title>
-<meta name="description" content="January 2026 covers a pay floor reaching grocery delivery in New York City, quick commerce platforms in India removing the 10-minute claim…">
+<meta name="description" content="January 2026: New York City grocery pay floor, India dropping the 10-minute claim, governed Locus agents.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-01.html">
 <meta property="og:title" content="NYC pay floor reaches grocery apps | Back to the Basics">
-<meta property="og:description" content="January 2026 covers a pay floor reaching grocery delivery in New York City, quick commerce platforms in India removing the 10-minute claim…">
+<meta property="og:description" content="January 2026: New York City grocery pay floor, India dropping the 10-minute claim, governed Locus agents.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-01.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "New York City extends its pay floor to grocery apps, India drops the 10-minute claim, and Locus ships governed agents — January 2026", "description": "January 2026 covers a pay floor reaching grocery delivery in New York City, quick commerce platforms in India removing the 10-minute claim…", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-01.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-01.html", "datePublished": "2026-01-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "New York City extends its pay floor to grocery apps, India drops the 10-minute claim, and Locus ships governed agents — January 2026", "description": "January 2026: New York City grocery pay floor, India dropping the 10-minute claim, governed Locus agents.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-01.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-01.html", "datePublished": "2026-01-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,94 +37,60 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>New York City extends its pay floor to grocery apps, India drops the 10-minute claim, and Locus ships governed agents — January 2026</h1>
-<p>January 2026 covers a pay floor reaching grocery delivery in New York City, quick commerce platforms in India removing the 10-minute claim from their branding, and a delivery software vendor publishing graded autonomy levels for its agents.</p>
-<p>This is a backfill edition, researched in December 2026.</p>
-<h2>This month&#x27;s stories</h2>
+<p>January 2026: New York City grocery pay floor, India dropping the 10-minute claim, governed Locus agents.</p>
+<p><em>This is a backfill edition, researched in December 2026.</em></p>
+<h2>This month</h2>
 <h3>1. New York City extends minimum pay to grocery apps, and the pay engine becomes the product</h3>
-<p>On January 26, 2026, New York City, in the United States, extended its delivery worker minimum pay rate to third-party grocery delivery apps. Grocery apps including Instacart, the grocery delivery marketplace, must now pay at least $21.44 per hour before tips, matching the rate restaurant apps already paid. The same laws require a tip option before or at checkout, weekly payment within seven calendar days after the pay period ends, and itemized written pay statements.</p>
-<p>The city Department of Consumer and Worker Protection (DCWP) enforces the rate. The April 2024 edition covered the rate rising to $19.56 and the two pay methods behind it. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: New York City minimum pay rises to $19.56 an hour</a></p>
-<p>Two terms carry the story. The minimum pay rate is a floor on hourly pay for delivery work, with tips counted separately. Trip time runs from the start of a trip to the final drop-off or cancellation. On-call time is connected time outside trips, when a worker can receive offers. The floor applies to compensable time, and which minutes count as compensable decides what the floor costs.</p>
-<p>The January laws changed three things in app design at once. Coverage widened from restaurant apps to grocery apps, so a second class of platforms had to build the pay calculation. The tip option moved to before or at checkout, with a suggested tip of at least 10% of the purchase price or a custom amount. DCWP reported that interface design choices by DoorDash and Uber had lowered tip earnings by $550 million, and the new laws make those designs illegal. Pay statements became a data product: every pay period needs an itemized statement showing gross pay, net pay, and deductions, delivered within seven days.</p>
-<p>The engineering weight sits in the pay engine. A grocery order differs from a restaurant order. One trip can hold a shopping phase inside a store, a multi-stop route, and a cancellation after picking has started. Each phase needs a time classification, and each classification feeds the floor calculation. A boundary error in one category moves money across thousands of workers before anyone notices.</p>
-<p>The flow of one grocery pay period looks like this.</p>
-<pre><code>Worker connects and waits for offers (on-call time)
-  -&gt; Worker accepts a grocery order and shops in the store (trip time)
-  -&gt; Worker delivers to the customer&#x27;s door (trip time ends)
-  -&gt; App sums trip time and on-call time for the pay period
-  -&gt; App compares pay against the floor and tops up any shortfall
-  -&gt; Worker receives an itemized statement within seven days</code></pre>
-<p>The diagram shows where the law enters the software. Time classification happens at every step, and the floor check happens once per pay period over the summed minutes. A classification mistake repeats on every trip until someone audits the totals.</p>
-<p>A worked example shows the floor at grocery scale. One grocery app logs 1,000 trip hours and 500 on-call hours in a pay period. The floor obligation under the standard approach is $21.44 applied to all 1,500 hours, which gives $32,160. If the app paid $28,000 in base pay for that period, it owes a $4,160 top-up, split across workers by their time. Tips sit outside this calculation and add on top.</p>
-<p>The rate rises again on April 1, 2026, to $22.13 per hour. DCWP set the increase as a 3.2% inflation adjustment for December 2024 to December 2025. Apps challenged the laws in federal court, and judges denied preliminary injunctions on January 23, 2026, so the laws took effect on schedule.</p>
-<p>The hard question is what happens when the time classification is wrong. Later in 2026, DCWP found that DoorDash had excluded categories of trip time and on-call time from compensable time, and the city secured a $131.5 million settlement covering more than 260,000 workers. That enforcement story belongs to the September 2026 edition. The January lesson stands on its own: a pay floor turns time accounting into a regulated computation, and the audit trail matters as much as the rate.</p>
-<p>The conclusion is plain. January 2026 moved New York City delivery pay from a restaurant-only rule to a grocery and restaurant rule, and moved tipping and pay statements into required interface design. Measures to watch: grocery app hours and earnings in DCWP quarterly data, tip rates after the checkout change, and how apps classify shopping time inside stores.</p>
-<p>Source: <a href="https://www.nyc.gov/site/dca/news/009-26/major-victory-nyc-delivery-workers-landmark-protections-take-effect-today?link_id=10&amp;can_id=1b7947c6f82701013810b3be4fbc082b&amp;source=email-union-matters-january-23-2026&amp;email_referrer=email_3070864&amp;email_subject=union-matters-january-30-2026&amp;&amp;">New York City DCWP, landmark protections take effect</a></p>
+<ul>
+<li>January 26, 2026: New York City, United States, extended the $21.44 hourly pre-tip floor to grocery apps including Instacart, the grocery delivery marketplace.</li>
+<li>Department of Consumer and Worker Protection (DCWP) enforces it; checkout tipping suggesting at least 10% is required; DoorDash and Uber designs cutting tips by $550 million are illegal.</li>
+<li>Pay is due within seven calendar days, with itemized gross, net, and deductions.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: New York City minimum pay rises to $19.56 an hour</a></li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Trip time covers shopping, multi-stop delivery, cancellation; on-call time is connected time outside trips; 1,000 plus 500 hours means a $32,160 floor, so $28,000 paid needs $4,160 topped up.</li>
+<li>Rate rises to $22.13 on April 1, 2026, up 3.2% for December 2024–December 2025 inflation; judges denied injunctions January 23, 2026; later DCWP secured $131.5 million from DoorDash for over 260,000 workers over excluded time, covered September 2026.</li>
+<li>Source: <a href="https://www.nyc.gov/site/dca/news/009-26/major-victory-nyc-delivery-workers-landmark-protections-take-effect-today?link_id=10&amp;can_id=1b7947c6f82701013810b3be4fbc082b&amp;source=email-union-matters-january-23-2026&amp;email_referrer=email_3070864&amp;email_subject=union-matters-january-30-2026&amp;&amp;">DCWP</a></li>
+<li>Source: <a href="https://www.nyc.gov/site/dca/workers/Delivery-Worker-Public-Hearing-Minimum-Pay-Rate.page?utm_medium=email&amp;utm_name&amp;utm_source=govdelivery">DCWP</a></li>
+</ul>
 <h3>2. India removes the 10-minute delivery claim from quick commerce branding</h3>
-<p>On January 13, 2026, India&#x27;s quick commerce platforms began removing 10-minute delivery claims from their branding. Blinkit, a quick commerce company in India owned by Eternal, changed its tagline from &quot;10,000+ products delivered in 10 minutes&quot; to &quot;30,000+ products delivered at your doorstep.&quot; Zepto, another Indian quick commerce company, agreed to drop the claim from its brand communication. Swiggy and Zomato, the two large Indian food delivery platforms, were part of the same discussions.</p>
-<p>The change followed meetings between India&#x27;s Labour Minister, Mansukh Mandaviya, and platform executives. The minister pressed the platforms on rider safety, arguing that time-bound promises push delivery partners to rush through traffic. The meetings came after delivery workers struck on December 31, 2025, a high-demand day, over earnings, safety, and social coverage.</p>
-<p>Two terms matter here. A delivery promise is the time shown to the customer before ordering. An incentive is the pay structure that rewards a rider for completing deliveries, sometimes with bonuses tied to speed or order counts. The January change targets the promise in marketing. The incentive structure inside the app is a separate lever, and reporting at the time noted the directive was delivered in meetings, with no written notification published. Unions flagged that an oral directive is hard to enforce. This edition names that limit plainly: the branding change is confirmed in market, and the legal form of the instruction rests on reporting.</p>
-<p>The December 10, 2026 edition covered the time budget inside a 10-minute promise: picking minutes, handover minutes, and riding minutes. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: the dark store time budget</a></p>
-<p>The engineering question is what a promise does to a dispatch system. A 10-minute promise compresses every stage. The app assigns a rider earlier, the store picks against a tighter clock, and the rider&#x27;s route gets less slack for traffic. Removing the claim from branding changes customer expectation. It changes rider pressure only if the internal targets move with it: assignment timing, batching rules, late-delivery penalties in rider ratings, and speed-linked bonuses.</p>
-<p>The flow of pressure in a quick commerce order looks like this.</p>
-<pre><code>Customer sees a 10-minute promise and places an order
-  -&gt; System assigns a rider against the promise clock
-  -&gt; Store picks and packs inside the same clock
-  -&gt; Rider rides with the remaining minutes as the budget
-  -&gt; Late arrival feeds ratings and incentive calculations</code></pre>
-<p>The diagram shows why the promise is an engineering input. The number shown to the customer becomes the deadline every subsystem plans against. Changing the displayed number without changing the internal deadlines leaves the pressure in place.</p>
-<p>A worked example shows the union demands in money terms. The Gig and Platform Services Workers Union asked for a minimum rate of Rs 20 per kilometre across the large platforms, about $0.22 at roughly Rs 90 per dollar, and a guaranteed minimum monthly earning of Rs 40,000, about $444 at the same rate. A rider covering 100 kilometres in a day at the demanded rate earns Rs 2,000 in distance pay, about $22. These are union demands reported in January, and this edition labels them as demands.</p>
-<p>Consumer demand for the promise looks softer than the branding suggested. A Forbes India survey reported that 58% of consumers called 10-minute delivery nice to have and not essential, and 75% said they would order at the same frequency with 20 to 30 minute deliveries. The survey is a publication survey, and this edition labels it so.</p>
-<p>The hard question is whether removing the claim changes rider outcomes. The honest answer from January evidence is partial. Branding changed within days. Incentive designs, batch targets, and rating penalties decide daily pressure, and January reporting found those levers still in place. Zomato&#x27;s chief executive had earlier defended the model, pointing to short delivery radii, modest speeds, and company-paid insurance premiums. Both readings sit side by side here: short radii reduce distance, and tight clocks still compress the riding minutes inside that distance.</p>
-<p>The conclusion is plain. January 2026 ended the 10-minute claim as a marketing line in India, and the operational question moved to internal targets. Measures to watch: advertised delivery times in the apps, rider incentive structures, per-kilometre pay floors in any written order, and accident and earnings data from platform reports.</p>
-<p>Source: <a href="https://www.forbesindia.com/amp/article/news/drop-10-minute-delivery-promise-govt-tells-quick-commerce-platforms/2990314/1">Forbes India, drop the 10-minute delivery promise</a></p>
+<ul>
+<li>January 13, 2026: India&#x27;s quick commerce platforms began removing 10-minute claims after Labour Minister Mansukh Mandaviya raised rider safety, following a December 31, 2025 strike.</li>
+<li>Blinkit, owned by Eternal, swapped &quot;10,000+ products delivered in 10 minutes&quot; for &quot;30,000+ products delivered at your doorstep&quot;; Zepto agreed to drop the claim; Swiggy and Zomato joined discussions.</li>
+<li>No written notification was reported, so unions called the oral directive hard to enforce.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: the dark store time budget</a></li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>The promise sets assignment, picking, and riding deadlines, so batching, rating penalties, and speed bonuses must change too.</li>
+<li>Union demands: Rs 20 per kilometre, about $0.22 at roughly Rs 90 per dollar, and Rs 40,000 monthly, about $444; 100 kilometres daily pays Rs 2,000, about $22.</li>
+<li>Forbes India publication survey: 58% called 10-minute delivery nice to have; 75% would order as often at 20–30 minutes.</li>
+<li>Source: <a href="https://www.forbesindia.com/amp/article/news/drop-10-minute-delivery-promise-govt-tells-quick-commerce-platforms/2990314/1">Forbes India</a></li>
+<li>Source: <a href="https://www.peoplematters.in/news/business/blinkit-zepto-pull-back-10-minute-delivery-claims-after-govt-intervention-48019">People Matters</a></li>
+</ul>
 <h3>3. Locus publishes graded autonomy levels for logistics agents</h3>
-<p>In January 2026, Locus, a logistics software company selling route planning and dispatch systems, announced availability of its agentic transportation management system on a cloud marketplace. A transportation management system (TMS) is software that plans and executes freight and delivery movements. An agent in this context is software that takes actions in a workflow, such as assigning a carrier or rescheduling a shipment, under rules set by the customer.</p>
-<p>The mechanism worth studying is graded autonomy. Locus publishes three autonomy levels. At the first level, a human approves each action. At the second, the agent acts inside guardrails the customer sets. At the third, the agent acts autonomously, with the level set by confidence, domain, and policy. Six governance mechanisms sit around the levels: explainability, traceability, evaluation, autonomy levels, an execution sandbox, and human review. The product page also publishes simulation mode, shadow mode, staged rollout per lane or carrier, an instant kill switch with rollback, and audit trails from trigger to result. These are vendor-published facts about the product design, and this edition labels them so.</p>
-<p>The context is a market full of agent claims. Locus&#x27;s own release log, read in November 2026, records vendor announcements through the year and separates dated availability from announcements. The log cites a Gartner estimate that about 130 of the thousands of agentic AI vendors are real, and a Gartner prediction that 40% of enterprises will demote or decommission autonomous agents by 2027 over governance gaps. Both figures are analyst estimates carried on a vendor page, and this edition labels them so.</p>
-<p>The flow of one governed agent action looks like this.</p>
-<pre><code>Shipment event arrives: a carrier delay on one lane
-  -&gt; Agent proposes a new carrier assignment with its reasoning
-  -&gt; Autonomy level decides: human approval, guardrail check, or direct action
-  -&gt; Action executes in the TMS and writes an audit record
-  -&gt; Outcome feeds evaluation against the human baseline
-  -&gt; Kill switch can pause the agent and roll back its actions</code></pre>
-<p>The diagram shows the control points. The agent proposes and acts inside one system, and every action leaves a record a person can inspect and reverse. The autonomy level is a configuration choice per customer, per domain.</p>
-<p>A worked example shows the levels in practice. A retailer runs the dispatch agent at the first level for one month. Every reassignment waits for a planner&#x27;s approval, and the audit trail shows how often the agent&#x27;s proposal matched the planner&#x27;s final choice. The retailer then moves routine lanes to the second level, where the agent acts inside cost and service guardrails, and keeps high-value lanes at the first level. The rollout is staged by lane, so a bad week on one lane rolls back without touching the rest.</p>
-<p>The comparison that matters is building against buying. A company building its own agent layer owns the guardrails, the audit trail, and the evaluation loop, and carries the maintenance. A company buying a platform gets those mechanisms as product features and gives up some control over how they evolve. The January release is useful either way, because it publishes the governance checklist in the open: dated availability, actions that execute, graded autonomy, a stop and undo path, and a safe trial mode.</p>
-<p>The hard question is whether the agent acts or only recommends. Locus states that each agent starts by recommending and the team can override any of them, with higher levels acting inside guardrails. No independent production reference with outcome numbers was reached for this edition, and the story names that limit. Vendor figures for savings and delivery counts appear on Locus pages without published bases, so this edition leaves them out.</p>
-<p>The conclusion is plain. January 2026 put a dated, governed agent release into the logistics market, and the governance design is the teachable part. Measures to watch: production references with outcome numbers, autonomy levels customers actually run, and whether the kill switch and rollback get used in public incident reports.</p>
-<p>Source: <a href="https://locus.sh/blogs/agentic-logistics-software-release-log-2026/">Locus, agentic logistics software release log 2026</a></p>
+<ul>
+<li>January 2026: Locus, a logistics software company, announced its agentic transportation management system (TMS) on a cloud marketplace; agents assign carriers or reschedule shipments.</li>
+<li>Vendor-published levels: human approval; acting inside guardrails; autonomous action by confidence, domain, and policy.</li>
+<li>Vendor-page analyst estimates: about 130 real agentic artificial intelligence vendors; 40% of enterprises demoting or decommissioning autonomous agents by 2027; no independent production reference was reached.</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Governance covers explainability, traceability, evaluation, autonomy levels, execution sandbox, and human review, plus simulation, shadow mode, staged rollout per lane or carrier, kill switch with rollback, and audit trails.</li>
+<li>Agents start by recommending, teams can override them, and routine lanes can advance while high-value lanes stay human-approved.</li>
+<li>Source: <a href="https://locus.sh/blogs/agentic-logistics-software-release-log-2026/">Locus</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>Percentile promises: a delivery promise is one point on a distribution</h3>
-<p>A delivery promise looks like a single number. The system behind it holds a distribution: a spread of possible arrival times for one order, with some times more likely than others. The January 2024 Learn piece covered arrival-time prediction as a routing baseline plus a learned correction, which produces one estimate per order. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: arrival-time prediction</a> This piece covers the next step: predicting the whole distribution, then choosing which percentile to promise.</p>
-<p>A percentile states the share of outcomes at or below a value. A p80 promise of 38 minutes means the model expects 80 of 100 similar orders to arrive within 38 minutes, and 20 to arrive later. The promise is a choice of risk. A higher percentile promises later and breaks less often. A lower percentile promises earlier and breaks more often.</p>
-<p>Swiggy, the Indian food delivery platform, published this design in October 2026. The legacy system predicted one point estimate per order, trained on a custom mean absolute error loss, and managed regional consistency with static city buffers added on top. A blanket buffer penalizes every order in a city to protect the small share of long-tail delays. The new model predicts two parameters of a lognormal distribution for every order. A lognormal distribution fits delivery times because delays compound: a slow kitchen delays pickup, and the delayed pickup makes the ride less predictable. The model trains with negative log-likelihood, a loss that rewards assigning high probability to the arrival time that actually happened.</p>
-<p>The flow from model to promise looks like this.</p>
-<pre><code>Order placed: distance, traffic, weather, kitchen load enter the model
-  -&gt; Model outputs a distribution: most likely time and spread
-  -&gt; Operations picks a percentile per city and time slot
-  -&gt; The percentile value becomes the promise shown to the customer
-  -&gt; Actual arrival feeds calibration checks against the distribution</code></pre>
-<p>The diagram shows the separation that matters. Training learns the distribution once. The percentile choice happens later, per city or cohort, without retraining. Swiggy reports extracting p54, p77, or p89 at inference time for different segments.</p>
-<p>A worked example shows the trade-off in one city zone. One hundred similar orders have a median arrival of 30 minutes. The p80 value is 38 minutes, and the p95 value is 52 minutes. Promising p80 tells customers 38 minutes, and about 20 of the 100 orders arrive late against that promise. Promising p95 tells customers 52 minutes, and about 5 arrive late, while more customers see a long promise and order elsewhere. The distribution stays the same. The business choice moves.</p>
-<p>Two measures keep the system honest. Compliance is the share of orders where actual arrival beats the promise plus a buffer. Difference of means is the average gap between promised and actual times, which catches systematic over-promising. Swiggy reports a 13% relative increase in micro-segments meeting their compliance targets within a half-point margin, a company figure from the post. Calibration curves check that a predicted p80 really contains about 80% of arrivals.</p>
-<p>Training a distribution has one sharp edge. Early in training, the model can lower its loss by inflating the spread instead of learning the typical time. Swiggy calls this variance inflation, and production uses caps on the spread parameter, set from data analysis, to close that shortcut.</p>
-<p>The conclusion is plain. A point estimate hides uncertainty inside a buffer. A distribution exposes the uncertainty and turns the promise into a dial with a known break rate. Measures to watch: compliance by city and time slot, difference of means, and calibration of the promised percentile against actual arrivals.</p>
-<p>Source: <a href="https://medium.com/swiggy-bytes/solving-regional-consistency-of-delivery-eta-with-a-deep-probabilistic-framework-8d82d6abdf41">Swiggy Bytes, solving regional consistency of delivery ETA</a></p>
-<h2>Research queue</h2>
 <ul>
-<li><a href="https://www.nyc.gov/site/dca/news/009-26/major-victory-nyc-delivery-workers-landmark-protections-take-effect-today?link_id=10&amp;can_id=1b7947c6f82701013810b3be4fbc082b&amp;source=email-union-matters-january-23-2026&amp;email_referrer=email_3070864&amp;email_subject=union-matters-january-30-2026&amp;&amp;">New York City DCWP, landmark protections take effect, January 26, 2026</a> — the primary release for the grocery extension, tipping rules, and the April rate.</li>
-<li><a href="https://medium.com/swiggy-bytes/solving-regional-consistency-of-delivery-eta-with-a-deep-probabilistic-framework-8d82d6abdf41">Swiggy Bytes, deep probabilistic ETA framework</a> — distribution prediction, percentile extraction, and calibration in production.</li>
-<li><a href="https://locus.sh/blogs/agentic-logistics-software-release-log-2026/">Locus, agentic logistics release log 2026</a> — a dated vendor-by-vendor log separating availability from announcements.</li>
-</ul>
-<h2>All sources</h2>
-<ul>
-<li><a href="https://www.nyc.gov/site/dca/news/009-26/major-victory-nyc-delivery-workers-landmark-protections-take-effect-today?link_id=10&amp;can_id=1b7947c6f82701013810b3be4fbc082b&amp;source=email-union-matters-january-23-2026&amp;email_referrer=email_3070864&amp;email_subject=union-matters-january-30-2026&amp;&amp;">New York City DCWP, landmark protections take effect</a> — January 26, 2026 effective date, grocery coverage at $21.44, tipping at checkout, seven-day payment, itemized statements, the $550 million tip design finding, and the April 1, 2026 rate of $22.13.</li>
-<li><a href="https://www.nyc.gov/site/dca/workers/Delivery-Worker-Public-Hearing-Minimum-Pay-Rate.page?utm_medium=email&amp;utm_name&amp;utm_source=govdelivery">New York City DCWP, minimum pay rate page</a> — the 3.2% inflation adjustment base and the December 26, 2025 final rule covering restaurant and grocery apps.</li>
-<li><a href="https://www.forbesindia.com/amp/article/news/drop-10-minute-delivery-promise-govt-tells-quick-commerce-platforms/2990314/1">Forbes India, drop the 10-minute delivery promise</a> — the minister&#x27;s meetings, Blinkit&#x27;s tagline change, union demands of Rs 20 per kilometre and Rs 40,000 monthly minimum, and the consumer survey.</li>
-<li><a href="https://www.peoplematters.in/news/business/blinkit-zepto-pull-back-10-minute-delivery-claims-after-govt-intervention-48019">People Matters, Blinkit and Zepto pull back 10-minute claims</a> — Zepto&#x27;s agreement to drop the claim and the December 31 strike context.</li>
-<li><a href="https://locus.sh/blogs/agentic-logistics-software-release-log-2026/">Locus, agentic logistics software release log 2026</a> — the January 2026 availability entry, autonomy levels, six governance mechanisms, and the analyst estimates carried on the page.</li>
-<li><a href="https://medium.com/swiggy-bytes/solving-regional-consistency-of-delivery-eta-with-a-deep-probabilistic-framework-8d82d6abdf41">Swiggy Bytes, deep probabilistic ETA framework</a> — lognormal distribution prediction, percentile extraction, compliance and difference-of-means definitions, and the 13% relative segment improvement.</li>
+<li>A p80 promise of 38 minutes means about 80 of 100 similar orders arrive within 38 minutes.</li>
+<li>Swiggy, the Indian food delivery platform, published this in October 2026, replacing one estimate plus static city buffers with two predicted lognormal parameters per order, trained using negative log-likelihood.</li>
+<li>Operations picks p54, p77, or p89 per segment at inference, without retraining.</li>
+<li>Median 30, p80 38, p95 52 minutes: promising p95 cuts late orders from about 20 to about 5 per 100.</li>
+<li>Company figure: 13% relative rise in micro-segments meeting compliance within a half-point margin; spread caps prevent variance inflation.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: arrival-time prediction</a></li>
+<li>Source: <a href="https://medium.com/swiggy-bytes/solving-regional-consistency-of-delivery-eta-with-a-deep-probabilistic-framework-8d82d6abdf41">Swiggy Bytes</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>

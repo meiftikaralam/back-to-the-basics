@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoorDash Assistant grounds agents | Back to the Basics</title>
-<meta name="description" content="June 2026 covers a shopping assistant at DoorDash that ties every claim to a live tool call and a claims system at Swiggy Instamart that lets vision models…">
+<meta name="description" content="June 2026 covers a DoorDash assistant tied to live tools and Instamart claim photos judged by vision models.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-06.html">
 <meta property="og:title" content="DoorDash Assistant grounds agents | Back to the Basics">
-<meta property="og:description" content="June 2026 covers a shopping assistant at DoorDash that ties every claim to a live tool call and a claims system at Swiggy Instamart that lets vision models…">
+<meta property="og:description" content="June 2026 covers a DoorDash assistant tied to live tools and Instamart claim photos judged by vision models.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-06.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DoorDash Assistant grounds agents in live tools and Instamart verifies claim photos with vision models — June 2026", "description": "June 2026 covers a shopping assistant at DoorDash that ties every claim to a live tool call and a claims system at Swiggy Instamart that lets vision models…", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-06.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-06.html", "datePublished": "2026-06-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DoorDash Assistant grounds agents in live tools and Instamart verifies claim photos with vision models — June 2026", "description": "June 2026 covers a DoorDash assistant tied to live tools and Instamart claim photos judged by vision models.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-06.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-06.html", "datePublished": "2026-06-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,86 +37,53 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>DoorDash Assistant grounds agents in live tools and Instamart verifies claim photos with vision models — June 2026</h1>
-<p>June 2026 covers a shopping assistant at DoorDash that ties every claim to a live tool call and a claims system at Swiggy Instamart that lets vision models judge photos while code decides refunds.</p>
-<p>This is a backfill edition, researched in December 2026.</p>
-<h2>This month&#x27;s stories</h2>
-<p>June carries two stories. One puts agents in front of customers with memory and live catalog tools. One puts vision models behind refund decisions at a rate of tens of thousands a day.</p>
+<p>June 2026 covers a DoorDash assistant tied to live tools and Instamart claim photos judged by vision models.</p>
+<p><em>This is a backfill edition, researched in December 2026.</em></p>
+<h2>This month</h2>
 <h3>1. DoorDash Assistant ships with tool-grounded agents and consumer memory</h3>
-<p>In June 2026, DoorDash, a United States delivery marketplace, published the engineering series behind Ask DoorDash, its conversational shopping assistant. The memory platform post landed on June 8, the engineering overview on June 11, and the intelligence deep dive on June 18. The assistant rolls out on iOS in select United States areas, starting with restaurant discovery and grocery shopping.</p>
-<p>The production pattern is clear in the numbers. About seven in ten messages are discovery: finding a restaurant, deciding dinner, planning a grocery run. Sessions run multi-turn, with customers refining recommendations and editing carts. One grocery turn takes 6 to 8 large language model (LLM) calls plus tool calls against the live catalog, and 20 to 30 seconds end to end. An LLM is a model that generates text and, in agent systems, decides which tools to call. These are company figures from the DoorDash posts.</p>
-<p>Grounding is the central design problem. Menus, prices, hours, arrival estimates, and inventory change minute by minute and depend on the customer&#x27;s location. None of that lives in model weights. DoorDash names grounding as the largest potential production-failure category: a store recommended as open when it is closed, a price that differs from the catalog, an item claimed as added that never reached the cart. The fix routes every customer-visible claim through a tool call against the system of record on the turn where the claim is made.</p>
-<p>The architecture splits into four parts. An orchestrator agent routes each turn to a domain agent, restaurant discovery or grocery shopping, over an agent-to-agent protocol. Agent pinning keeps follow-up turns with the agent that answered the previous turn. Business logic lives in a shared Model Context Protocol (MCP) tool surface. MCP is a standard interface through which agents call typed tools. The same tool surface serves external integrations, with each surface seeing only the tools it needs. Cart edits run as direct mutations on stored widget objects through the Gateway, with no LLM round trip, and subtotals recompute against the live catalog.</p>
-<p>Memory supplies the personalization. Three layers operate at different cadences. Long-term memory holds durable preferences extracted from behaviour history in daily or weekly batches. In-session context holds current intent from cart, search, and browse activity. Conversational memory holds facts the customer states directly, which the system can add, revise, or retract as preferences change. Health and medical information is never written. DoorDash measured the effect over a representative seven-day production window, comparing memory-backed sessions against sessions with no computed memory. Grocery sessions with memory converted to checkout at a 24% higher relative rate, with basket size up 17% and conversation turns down 7%. Open-ended restaurant queries converted 15% higher. Sessions with memory were 33% less likely to misunderstand intent and 24% less likely to produce egregiously irrelevant results, measured by LLM judge evaluations. DoorDash labels these early rollout indicators from a seven-day window, and this story keeps that label.</p>
-<p>The flow of one grocery turn looks like this.</p>
-<pre><code>Customer asks for a weekly grocery list with a budget
-  -&gt; Orchestrator routes the turn to the grocery agent
-  -&gt; Agent reads memory blocks for preferences and household facts
-  -&gt; Agent searches open stores and live inventory through MCP tools
-  -&gt; Agent builds a list widget priced from the live catalog
-  -&gt; Customer edits the widget directly and subtotals recompute
-  -&gt; Customer confirms before anything enters the cart</code></pre>
-<p>The diagram shows the trust design. Memory shapes what the agent proposes. Tools decide what is true right now. The customer confirms before commitment. Prices on screen come from catalog data rendered into widgets, so the customer verifies the offer instead of trusting generated text.</p>
-<p>Evaluation runs as a production system of its own. Each session becomes a transcript of inputs, responses, tool calls, and grounding context. LLM judges calibrated against human-reviewed labels score the transcripts. Offline and online evaluations share the same rubric and judge. Background agents cluster failures, investigate them, and propose fixes that validate against a shadow assistant and simulator before deployment.</p>
-<p>The comparison is a chatbot over static content. A static assistant can describe restaurants in general terms and fails on tonight&#x27;s hours, prices, and stock. Tool grounding costs latency and engineering surface: 6 to 8 model calls and 20 to 30 seconds per grocery turn is slow against a tap-driven app. DoorDash spends that budget where the task is open-ended, and keeps direct manipulation for edits, where taps beat conversation.</p>
-<p>The hard question is what memory may safely hold. Stated preferences help until they go stale or wrong: a household changes, a diet ends, a brand preference was a one-time mention for a friend. The system answers with reconciliation instead of append-only storage. Facts carry timestamps and time-to-live values, extraction skips one-time and ambiguous statements, and later turns can override earlier facts. Memory conflicts with live data resolve on the turn, so an out-of-stock favourite yields to an available substitute.</p>
-<p>The measures to watch are grounding failure rates by category, conversion and basket effects over longer windows than seven days, turn latency as model choices change, and memory correction rates. A memory system earns trust when its facts stay current and its claims stay tied to tools.</p>
-<p>Source: <a href="https://careersatdoordash.com/blog/building-doordash-assistant-an-engineering-overview/">DoorDash Engineering, Building DoorDash Assistant</a></p>
+<ul>
+<li>In June 2026, DoorDash, a United States delivery marketplace, published its Ask DoorDash engineering series (June 8, 11, and 18).</li>
+<li>It rolls out on iOS in select United States areas for restaurant discovery and grocery shopping.</li>
+<li>About seven in ten messages are discovery; one grocery turn takes 6 to 8 large language model (LLM) calls and 20 to 30 seconds (company figures).</li>
+<li>Over seven days, memory-backed grocery sessions converted 24% higher, baskets rose 17%, and turns fell 7% (company figures, early rollout).</li>
+<li>Restaurant queries converted 15% higher, with 33% fewer intent misunderstandings (company figures).</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Grounding routes every claim about menus, prices, hours, and stock through a live tool call.</li>
+<li>An orchestrator routes turns to restaurant or grocery agents; pinning keeps follow-ups with one agent.</li>
+<li>Business logic sits in a Model Context Protocol (MCP) tool surface, a standard typed-tool interface.</li>
+<li>Memory layers: long-term preferences, in-session context, and facts customers state directly.</li>
+<li>Health and medical information is never written.</li>
+<li>Source: <a href="https://careersatdoordash.com/blog/building-doordash-assistant-an-engineering-overview/">DoorDash Engineering</a></li>
+</ul>
 <h3>2. Instamart verifies claim photos with routed vision models and code-decided verdicts</h3>
-<p>On June 16, 2026, Swiggy Bytes published the visual AI systems behind claims and returns at Swiggy Instamart, Swiggy&#x27;s quick commerce arm in India. Instamart processes more than 40,000 claims a day across five categories: wrong items, expired items, bad quality, damaged items, and packaging issues. Each claim carries a customer photo. Before automation, claims that rules and fraud models could not resolve went to human agents, who compared photos against the catalog and decided. Two systems now split the work. The Image Validation Model (IVM) judges claim photos. The Reverse Quality Check (RQC) verifies returned items at the doorstep.</p>
-<p>The design principle is strict: the uploaded image is the primary evidence, and everything else is context. A claim about taste with a photo of a sealed container carries no visual evidence, and the model must never validate what it cannot see. Each category routes to its own handler, because valid evidence differs by claim type. Wrong-item claims need identity comparison between ordered and delivered products. Expired-item claims need a date read from a label. Routing is deterministic code. Visual assessment inside each handler uses a vision language model (VLM), a model that reads images and text together.</p>
-<p>Expiry dates get two independent readers. One path asks the VLM to read the label directly. The second path runs optical character recognition (OCR), software that extracts printed text from images, and a second model call parses the extracted text into dates. OCR output takes priority in the merge, because Swiggy&#x27;s audits found OCR more reliable on small printed text. One wrong digit turns an expired product into a valid one, so the decision path treats date reading as the highest-risk step.</p>
-<p>Multiple photos per claim process independently, and deterministic code aggregates the results. Any image with valid evidence makes the claim valid, unless no image is relevant to the claimed issue, which overrides to invalid. Model routing follows measured error rates: Gemini 2.5 Flash handles bad quality, damaged, packaging, and wrong-item categories, and GPT-4o handles expired items, where date reading accuracy outweighs speed and cost. These model names and assignments are company-reported.</p>
-<p>RQC runs at the doorstep. The delivery executive (DE), Swiggy&#x27;s term for its delivery partner, photographs the returned item. The system compares the photo against the customer&#x27;s claim images and returns Match, Not Match, or Ambiguous with a confidence score. A Not Match or Ambiguous result sends the DE a specific instruction, such as moving to bright light or removing the item from its bag, and the DE retries up to two attempts before manual review. Swiggy reports that bad photos cause about 60% of initial Not Match and Ambiguous results. Product mismatches cause the rest. Before RQC, about 10% to 15% of returned orders were incorrect or short in quantity, by Swiggy&#x27;s account.</p>
-<p>The flow of one claim and return looks like this.</p>
-<pre><code>Customer files a claim with photos
-  -&gt; IVM routes the claim to its category handler
-  -&gt; Vision model assesses the images against the catalog
-  -&gt; Code aggregates image verdicts and applies guardrails
-  -&gt; Rules engine approves, rejects, or escalates with fraud signals
-  -&gt; Approved returns trigger a doorstep pickup
-  -&gt; RQC compares the DE photo against the claim photos
-  -&gt; Match proceeds to pickup and mismatch retries with guidance</code></pre>
-<p>The diagram shows the division of labour. Models handle visual understanding. Code handles routing, aggregation, and the financial decision. A model verdict is one input among several, alongside fraud scores and confidence levels.</p>
-<p>Results after six months in production are company figures from the post. Customer satisfaction rose 6%. Weekly image-validation ticket volume fell by 20,000. RQC accuracy reached 98.5%, with more than 5,000 return tickets a day solved without human intervention. The false Not Match rate, legitimate returns wrongly flagged as mismatches, fell from 60% at launch to 23% through prompt work and then to 17% through automated prompt optimisation against labelled production data.</p>
-<p>A worked example shows the expiry path. A customer claims a yogurt cup arrived expired and uploads a label photo. The VLM path reads the date as 2028. The OCR path extracts the printed text and parses 2026. The merge takes the OCR date, the code compares it against the delivery date, and the claim validates. Either reader alone could flip the outcome. Two readers with a priority rule turn the riskiest step into a checked one.</p>
-<p>The comparison is human review of every photo. Human agents scale linearly with claim volume, decide inconsistently on blurry photos, and leave customers waiting minutes on a platform built for instant delivery. Full model autonomy would scale and would also let a probabilistic system make financial decisions alone. The routed design keeps model judgment inside visual questions and keeps money decisions in testable code.</p>
-<p>The hard question is adversarial photos. Customers can submit edited images, and image generation tools make damage easy to fabricate. The post&#x27;s defences are structural: visual evidence outranks narrative, relevance guardrails reject valid verdicts built on irrelevant images, fraud signals feed the final decision beside the model verdict, and RQC checks the physical item at pickup. A fabricated claim photo still has to survive a doorstep comparison against the real item.</p>
-<p>The measures to watch are false Not Match rate, claim approval accuracy by category, fraud loss on returns, and ticket volume per thousand orders. A verification system earns its place when fraud falls without honest claims slowing down.</p>
-<p>Source: <a href="https://medium.com/swiggy-bytes/building-production-scale-visual-ai-for-claims-and-returns-at-swiggy-instamart-a0918a0abf28">Swiggy Bytes, Building Production-Scale Visual AI for Claims and Returns</a></p>
+<ul>
+<li>On June 16, 2026, Swiggy Bytes published visual artificial intelligence for claims at Instamart, Swiggy&#x27;s quick commerce arm in India.</li>
+<li>Instamart handles more than 40,000 claims daily: wrong, expired, bad quality, damaged, and packaging issues.</li>
+<li>After six months, satisfaction rose 6% and weekly validation tickets fell by 20,000 (company figures).</li>
+<li>Return accuracy reached 98.5%, with over 5,000 return tickets daily solved without humans (company figures).</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>The Image Validation Model (IVM) judges photos; code routes each category to its own handler.</li>
+<li>A vision language model (VLM) reads images and text; the photo is the primary evidence.</li>
+<li>Expiry dates get two readers, VLM and optical character recognition (OCR), with OCR taking priority.</li>
+<li>Gemini 2.5 Flash handles four categories; GPT-4o handles expired items (company-reported).</li>
+<li>The Reverse Quality Check (RQC) compares the doorstep photo with claim photos, allowing two guided retries.</li>
+<li>False mismatch rate fell from 60% to 17% (company figures).</li>
+<li>Source: <a href="https://medium.com/swiggy-bytes/building-production-scale-visual-ai-for-claims-and-returns-at-swiggy-instamart-a0918a0abf28">Swiggy Bytes</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>Agent memory and grounding: how a shopping agent remembers without inventing prices</h3>
-<p>A shopping agent faces two failure modes that pull in opposite directions. Without memory, every session starts from zero and the customer repeats household facts. With careless memory and no grounding, the agent speaks fluently about stores, prices, and stock it never checked. This piece explains the two mechanisms that answer both failures, using DoorDash&#x27;s June 2026 assistant series as the primary source.</p>
-<p>Memory is stored facts about the customer, kept outside the model. DoorDash organizes long-term memory into blocks, one per dimension of understanding: dietary preference, dining patterns, item brand, item taxonomy, store preferences, and cross-channel patterns. Each block holds versioned components with strict schemas, and each fact carries a timestamp, a category, and a relevance score when served. Components carry lineage: model identifier, generation time, and prompt and response hashes. Manifests select which component versions serve, so a memory change can roll out to a slice of customers and roll back on bad metrics.</p>
-<p>Three timescales keep memory current. Long-term memory regenerates in batches, daily or weekly by block type, and only components whose source signals changed are recomputed. In-session context tracks the live cart, searches, and views, with recency weight high enough to override history. Conversational memory captures facts stated in chat. Extraction classifies each candidate fact by category and durability, deduplicates it against existing knowledge, and writes it back for future sessions. One-time mentions and ambiguous statements stay out. Health information never enters storage.</p>
-<p>Retrieval is task-shaped. When the agent needs memory, an intent resolver decides what to query: a recipe request pulls brand and category preferences, a reorder request pulls order history and replenishment patterns. A query planner then picks the search mechanism per query: semantic similarity over embeddings, deterministic keyword matching, or a direct structured fetch. Semantic search finds facts by meaning. Keyword search finds facts by exact token. A Memory Bank Index lists which tokens exist in each namespace for that customer, injected once per session, so the agent anchors searches on vocabulary that is actually stored. A scan action returns cheap metadata first, so the agent reads full payloads only where the metadata justifies the cost.</p>
-<p>Grounding is the second mechanism, and it answers a different question: what is true right now. Prices, stock, hours, and delivery radii come from tool calls against live systems on the turn where the claim is made. Memory proposes. Tools dispose. When memory says a customer always buys one oat milk brand and the nearest store is out of stock, the agent adjusts the plan to available substitutes. When a remembered $60 budget meets a cheapest qualifying cart at $72, live pricing wins and the agent surfaces the gap.</p>
-<p>The flow of one grounded, remembered turn looks like this.</p>
-<pre><code>Customer asks for the usual weekly groceries
-  -&gt; Intent resolver scopes memory to brands, taxonomy, and order history
-  -&gt; Planner retrieves ranked facts with timestamps and relevance scores
-  -&gt; Agent searches live stores, prices, and stock through tools
-  -&gt; Memory preferences reconcile against live availability and budget
-  -&gt; List widget renders with catalog prices the customer can verify
-  -&gt; Stated facts from the turn extract back into long-term memory</code></pre>
-<p>The diagram shows the separation that prevents invented prices. The model&#x27;s text never carries a price the catalog did not return. The widget renders catalog data directly, so the number on screen and the number in the cart share one source.</p>
-<p>A worked example shows both mechanisms in one turn. The example follows DoorDash&#x27;s published illustration. A customer asks for a $60 vegetarian list for two people. Memory supplies the vegetarian preference, the household size, and brand affinities. Tools supply open stores, current inventory, and prices. The list renders under budget with live prices. The customer swaps one brand on the widget, which edits the stored artifact directly and recomputes the subtotal from the catalog, with no model call in between. A later turn adds salad ingredients, and the agent reads the edited artifact before grounding the additions against the same store.</p>
-<p>The comparison is memory as raw chat history pasted into the prompt. Raw logs are noisy, duplicative, and unstructured, and they grow without bound. Structured blocks with reconciliation keep the store a current-state record: facts can be added, revised, or retracted, and stale facts expire. DoorDash measured the difference in production over seven days: memory-backed grocery sessions converted 24% higher with 17% larger baskets and 7% fewer turns, against sessions with no computed memory. Those are company figures from an early rollout window.</p>
-<p>The hard question is exclusion. A customer with more than 100 memory facts and a finite context window needs aggressive pruning, because irrelevant facts degrade reasoning and crowd out instructions. DoorDash reports watching agents drop instructions when too many competing facts entered at once. Task-aware retrieval, relevance ranking, recency tie-breaks, and scan-before-read exist to keep the injected set small and current. Grounding has a matching failure: a tool can return stale or partial data, so claims still need the discipline of one tool call per claim on the turn it is made.</p>
-<p>The measures to watch are grounding failure rate by claim type, memory fact correction and retraction rates, retrieval precision on judged sessions, and conversion effects over windows longer than seven days. Memory earns its place when sessions shorten and carts improve without stale facts steering the agent wrong.</p>
-<p>Sources: <a href="https://careersatdoordash.com/blog/building-ask-doordash-part-two-intelligence/">DoorDash Engineering, Building Ask DoorDash Part 2: Intelligence</a>, <a href="https://careersatdoordash.com/blog/doordash-unified-consumer-memory-for-personalization-at-scale/">DoorDash Engineering, unified consumer memory</a></p>
-<h2>Research queue</h2>
 <ul>
-<li><a href="https://careersatdoordash.com/blog/building-doordash-assistant-an-engineering-overview/">DoorDash Engineering, Building DoorDash Assistant</a> — runtime architecture, the four pillars, and production patterns from early exposure.</li>
-<li><a href="https://careersatdoordash.com/blog/building-ask-doordash-part-two-intelligence/">DoorDash Engineering, Building Ask DoorDash Part 2: Intelligence</a> — memory orchestration, task-aware retrieval, and the seven-day production measurements.</li>
-<li><a href="https://careersatdoordash.com/blog/doordash-unified-consumer-memory-for-personalization-at-scale/">DoorDash Engineering, unified consumer memory</a> — memory blocks, versioned manifests, embeddings, and the consumer context graph.</li>
-<li><a href="https://medium.com/swiggy-bytes/building-production-scale-visual-ai-for-claims-and-returns-at-swiggy-instamart-a0918a0abf28">Swiggy Bytes, Building Production-Scale Visual AI for Claims and Returns</a> — routed category handlers, dual expiry readers, and the doorstep retry loop.</li>
-</ul>
-<h2>All sources</h2>
-<ul>
-<li><a href="https://careersatdoordash.com/blog/building-doordash-assistant-an-engineering-overview/">DoorDash Engineering, Building DoorDash Assistant</a> — rollout scope, discovery share, per-turn model calls and latency, orchestrator and MCP architecture, evaluation design.</li>
-<li><a href="https://careersatdoordash.com/blog/building-ask-doordash-part-two-intelligence/">DoorDash Engineering, Building Ask DoorDash Part 2: Intelligence</a> — memory layers, retrieval pipeline, and the 24%, 17%, 7%, 15%, 33%, and 24% production figures over a seven-day window.</li>
-<li><a href="https://careersatdoordash.com/blog/doordash-unified-consumer-memory-for-personalization-at-scale/">DoorDash Engineering, unified consumer memory</a> — memory blocks, manifests, lineage, embeddings, and context graph design.</li>
-<li><a href="https://medium.com/swiggy-bytes/building-production-scale-visual-ai-for-claims-and-returns-at-swiggy-instamart-a0918a0abf28">Swiggy Bytes, Building Production-Scale Visual AI for Claims and Returns</a> — IVM and RQC design, model routing, and the 40,000 claims, 98.5% accuracy, and false Not Match figures.</li>
+<li>Memory is customer facts stored outside the model, in versioned blocks with timestamps.</li>
+<li>Long-term memory regenerates daily or weekly; only changed components recompute.</li>
+<li>Stated facts can be added, revised, or retracted; one-time mentions stay out.</li>
+<li>An intent resolver scopes retrieval, then a planner picks semantic, keyword, or structured search.</li>
+<li>Grounding uses live tool calls for prices, stock, hours, and delivery radii.</li>
+<li>When memory conflicts with live data, live data wins.</li>
+<li>Source: <a href="https://careersatdoordash.com/blog/building-ask-doordash-part-two-intelligence/">DoorDash, Intelligence</a>, <a href="https://careersatdoordash.com/blog/doordash-unified-consumer-memory-for-personalization-at-scale/">DoorDash, unified consumer memory</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>

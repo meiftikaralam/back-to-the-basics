@@ -38,38 +38,24 @@
 <main class="wrap">
 <h1>A thin month carried by energy-aware routing — February 2026</h1>
 <p>February 2026 covers one mechanism in depth: planning electric delivery routes by energy instead of distance.</p>
-<p>This is a backfill edition, researched in December 2026.</p>
-<h2>This month&#x27;s stories</h2>
-<p>February carries no story. The candidate sweep for 2026 found no February development that cleared the five gates with numbers a reader can check. The closest candidates sit in the audit with their gate reasons: a Walmart same-day network post dated December 2025, an Instacart search post dated November 2025, and provider updates without outcome numbers. This edition runs Learn-led rather than inventing a story to fill the month.</p>
+<p><em>This is a backfill edition, researched in December 2026.</em></p>
+<h2>This month</h2>
+<ul>
+<li>February carries no story, because no February development cleared the five gates with numbers a reader can check.</li>
+<li>Closest candidates were a Walmart same-day network post dated December 2025, an Instacart search post dated November 2025, and provider updates without outcome numbers.</li>
+<li>Source: <a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-ai-network-orchestrating-walmarts-fastest-holiday-deliveries-yet.html">Walmart Global Tech</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>Energy-aware routing: planning by charge instead of distance</h3>
-<p>Route planning usually treats distance as the cost. An electric delivery van spends charge, and charge depends on more than distance. Hills, cold weather, traffic, and stop patterns change how much energy one kilometre takes. Two routes of equal distance can need very different energy, so a plan built on range alone can send a van on a route it cannot finish.</p>
-<p>The August 2024 edition covered electric van routes planned by energy as a story. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-08.html">August 2024 edition: electric van routes planned by energy</a> This piece goes deeper into the mechanism, using Amazon&#x27;s production system and its measured results.</p>
-<p>Amazon, the United States e-commerce company, runs a fleet of more than 50,000 electric delivery vehicles, a company figure reported by INFORMS, the operations research association that awarded the system its 2026 Daniel H. Wagner Prize. The system, described in the winning paper &quot;Amazon Optimizes Charging and Routing in Last-Mile Electric Delivery,&quot; makes energy the core planning variable. It predicts the energy each route needs from distance, elevation, weather, traffic, and stops. It then plans charging and routing together, balancing energy demand against charging supply under uncertainty, so vehicles are not assigned routes they cannot finish.</p>
-<p>Three terms carry the mechanism. Energy prediction estimates the charge a route will consume before the van leaves. State of charge is the charge remaining in the battery at a given moment. Charging supply is the set of chargers, their locations, and the time each vehicle needs on one. The planner joins all three: route energy decides which vans can take which routes, and charger availability decides when each van charges.</p>
-<p>The flow of one planning cycle looks like this.</p>
-<pre><code>Delivery station receives the day&#x27;s packages and routes
-  -&gt; Energy model predicts charge use per route from terrain, weather, traffic, stops
-  -&gt; Planner assigns routes to vans whose charge covers the prediction plus reserve
-  -&gt; Charging schedule places each van on a charger before its route needs it
-  -&gt; Vans run routes and return charge data for the next prediction round</code></pre>
-<p>The diagram shows energy entering before assignment. Range-based planning assigns first and discovers energy problems on the road. Energy-based planning filters assignments by predicted charge, so an infeasible route never reaches a driver.</p>
-<p>A worked example shows the difference. Two routes each run 80 kilometres from one station. The first route crosses flat streets in mild weather and uses 14 kilowatt-hours. The second route climbs hills in cold weather with frequent stops and uses 21 kilowatt-hours. A van leaving with 18 kilowatt-hours of usable charge finishes the first route and fails the second, at the same distance. The energy planner assigns the second route to a van with a fuller battery or a midday charge, and the failure never happens. The numbers in this example are illustrative, and the mechanism is the point.</p>
-<p>Uncertainty is the hard part. Weather shifts, traffic slows, and a route takes more stops than planned. The planner holds reserve charge against prediction error, and the reserve size trades safety against fleet use: a large reserve strands capacity, and a small reserve strands vans. Amazon&#x27;s system balances energy demand and charging supply under uncertainty rather than planning to a single forecast.</p>
-<p>The measured results come from the prize announcement. Charging costs fell 30%, and the rate of vehicles stranded on routes fell to nearly zero. The announcement does not state the comparison period for the 30% figure, and this edition names that limit. The system has helped avoid more than 900,000 metric tons of carbon dioxide emissions since 2022, a company figure reported by INFORMS. Amazon&#x27;s own sustainability story describes the same work from the science side: machine learning predicts route energy from route patterns, geography, and seasonal weather, and a second model suggests when and where each vehicle should charge by region.</p>
-<p>The comparison against the alternatives is direct. Distance-based planning with a fixed range margin is simpler and works when routes are short and terrain is flat. Energy-based planning earns its complexity when terrain, weather, and stop density vary across a network, which is the normal case for a national fleet.</p>
-<p>The conclusion is plain. Charge is the real budget for an electric route, and distance is only one input to it. Measures to watch: prediction error per route, stranded-vehicle rate, charging cost per route, and reserve charge held against forecast error.</p>
-<p>Source: <a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS, Amazon awarded the 2026 Daniel H. Wagner Prize</a></p>
-<h2>Research queue</h2>
 <ul>
-<li><a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS, Amazon awarded the 2026 Daniel H. Wagner Prize</a> — the prize announcement with fleet size, charging cost, and stranded-rate results.</li>
-<li><a href="https://sustainability.aboutamazon.com/stories/how-amazon-scientists-are-reinventing-delivery">Amazon Sustainability, how Amazon scientists are reinventing delivery</a> — the energy prediction and charging suggestion models in Amazon&#x27;s own words.</li>
-<li><a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-ai-network-orchestrating-walmarts-fastest-holiday-deliveries-yet.html">Walmart Global Tech, inside the AI network orchestrating same-day deliveries</a> — the December 2025 primary post behind the February audit&#x27;s closest filtered candidate, held for its November 2026 developments.</li>
-</ul>
-<h2>All sources</h2>
-<ul>
-<li><a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS, Amazon awarded the 2026 Daniel H. Wagner Prize</a> — energy as the core planning variable, more than 50,000 electric vehicles, charging costs cut 30%, stranded rate near zero, and more than 900,000 metric tons of carbon dioxide avoided since 2022.</li>
-<li><a href="https://sustainability.aboutamazon.com/stories/how-amazon-scientists-are-reinventing-delivery">Amazon Sustainability, how Amazon scientists are reinventing delivery</a> — route energy prediction from route patterns, geography, and seasonal weather, and regional charging suggestions.</li>
+<li>Hills, cold weather, traffic, and stops change energy use per kilometre, so equal-distance electric routes can need very different charge.</li>
+<li>Amazon, the United States e-commerce company, runs over 50,000 electric delivery vehicles, a company figure reported by INFORMS, the operations research association, which awarded its system the 2026 Daniel H. Wagner Prize.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-08.html">August 2024 edition: electric van routes planned by energy</a></li>
+<li>The system predicts route energy from distance, elevation, weather, traffic, and stops, then plans charging and routing together under uncertainty, holding reserve charge against prediction error; state of charge means battery charge remaining, and charging supply covers charger locations and time needed.</li>
+<li>Illustrative example: two 80-kilometre routes use 14 and 21 kilowatt-hours, so a van with 18 kilowatt-hours usable finishes only the first.</li>
+<li>Reported results: charging costs fell 30%, with no comparison period stated, stranded vehicles fell to nearly zero, and over 900,000 metric tons of carbon dioxide emissions were avoided since 2022, a company figure reported by INFORMS.</li>
+<li>Source: <a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS</a></li>
+<li>Source: <a href="https://sustainability.aboutamazon.com/stories/how-amazon-scientists-are-reinventing-delivery">Amazon Sustainability</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>

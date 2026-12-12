@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoorDash dispatch rebuild, Swiggy ETA | Back to the Basics</title>
-<meta name="description" content="October 2026 covers DoorDash rebuilding its real-time dispatch platform around a coordinator and compute workers, Swiggy moving delivery-time prediction…">
+<meta name="description" content="October 2026: DoorDash rebuilds dispatch, Swiggy predicts ranges, Grab agents simulate dispatch.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-10.html">
 <meta property="og:title" content="DoorDash dispatch rebuild, Swiggy ETA | Back to the Basics">
-<meta property="og:description" content="October 2026 covers DoorDash rebuilding its real-time dispatch platform around a coordinator and compute workers, Swiggy moving delivery-time prediction…">
+<meta property="og:description" content="October 2026: DoorDash rebuilds dispatch, Swiggy predicts ranges, Grab agents simulate dispatch.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-10.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DoorDash rebuilds dispatch, Swiggy predicts delivery-time ranges, and Grab agents test dispatch in a simulator — October 2026", "description": "October 2026 covers DoorDash rebuilding its real-time dispatch platform around a coordinator and compute workers, Swiggy moving delivery-time prediction…", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-10.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-10.html", "datePublished": "2026-10-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DoorDash rebuilds dispatch, Swiggy predicts delivery-time ranges, and Grab agents test dispatch in a simulator — October 2026", "description": "October 2026: DoorDash rebuilds dispatch, Swiggy predicts ranges, Grab agents simulate dispatch.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-10.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-10.html", "datePublished": "2026-10-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,99 +37,68 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>DoorDash rebuilds dispatch, Swiggy predicts delivery-time ranges, and Grab agents test dispatch in a simulator — October 2026</h1>
-<p>October 2026 covers DoorDash rebuilding its real-time dispatch platform around a coordinator and compute workers, Swiggy moving delivery-time prediction from one number to a full range, and Grab letting software agents run dispatch experiments inside a simulator.</p>
-<p>This is a backfill edition, researched in December 2026 from primary sources published in October 2026.</p>
+<p>October 2026: DoorDash rebuilds dispatch, Swiggy predicts ranges, Grab agents simulate dispatch.</p>
+<p><em>Backfill from October 2026 sources, researched December 2026.</em></p>
 <h2>In Short</h2>
-<p><em>Quick updates on stories covered in earlier editions.</em></p>
-<p><strong>Blinkit adds 308 dark stores in one quarter and raises its target to 3,500.</strong> Eternal, the Indian company that owns Zomato and Blinkit, reported on October 21, 2026 that Blinkit ended September with 2,751 dark stores, up 308 net in the quarter. Eternal now expects 3,500 stores by March 2027 and about 5,000 by March 2028. Quarterly net order value was Rs 20,940 crore, about $2.33 billion at Rs 90 to the dollar, with adjusted EBITDA of 0.9% of net order value (company figures from the shareholder letter, as reported). <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: the dark store time budget</a> Source: <a href="https://www.livemint.com/companies/company-results/eternal-revises-blinkit-store-target-as-q2-net-profit-rises-92-11792587954055.html">Mint, Eternal revises Blinkit store target</a></p>
-<h2>This month&#x27;s stories</h2>
+<h3>Blinkit adds 308 dark stores in one quarter and raises its target to 3,500</h3>
+<ul>
+<li>October 21, 2026: Eternal (India; owns Zomato, Blinkit) reported 2,751 Blinkit stores, up 308 net quarterly.</li>
+<p>Targets 3,500 by March 2027, about 5,000 by March 2028.</p>
+<li>Net order value Rs 20,940 crore (about $2.33 billion at Rs 90/dollar); adjusted EBITDA (earnings before interest, tax, depreciation, amortisation) 0.9% (company figures, reported). <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition</a></li>
+<li>Source: <a href="https://www.livemint.com/companies/company-results/eternal-revises-blinkit-store-target-as-q2-net-profit-rises-92-11792587954055.html">Mint</a></li>
+</ul>
+<h2>This month</h2>
 <h3>1. DoorDash splits dispatch into a coordinator and compute workers, and throughput rises tenfold</h3>
-<p>DoorDash, a United States delivery marketplace, published an engineering post on October 20, 2026 describing a rebuild of its real-time dispatch platform. The old engine was one tightly coupled system. At peak, demand reached nearly four times the dispatch processing capacity, and the system sometimes decided assignments on incomplete information. The new design separates coordination from computation. DoorDash reports ten times the dispatch throughput, with more than 99.96% of dispatch runs completing in under 20 seconds, and availability above 99.99% during Super Bowl Sunday (company figures). The post summary rounds the run figure to 99.9%. The results table in the same post gives 99.96%, and this edition prints the table figure.</p>
-<p>Dispatch means deciding which Dasher, DoorDash&#x27;s word for a delivery driver, receives which delivery, and in what order. A dispatch run is one decision cycle: the system reads open orders and available Dashers, builds candidate routes, and assigns the best set. Throughput means how many such decisions the system completes in a given time. Availability means the share of time the system answers correctly at peak.</p>
-<p>The old engine scaled roughly with the square of its input size. Double the orders and Dashers in a decision, and the work grows about fourfold. The Learn piece below explains this growth in plain words. At dinner peaks the legacy engine took minutes to finish a run. A solution that arrives minutes late describes a marketplace that has already changed. Dashers have moved. Orders have been added. Food is waiting on counters.</p>
-<p>The new platform has two tiers that scale independently. A stateful coordinator manages the lifecycle of each dispatch, holds the global state of the logistics network, and validates business rules. Stateless compute workers run the mathematics: optimization, vehicle routing heuristics, and model inference. On every dispatch tick, the coordinator sends each worker only the localized slice of data its problem needs. DoorDash calls this payload sharding, and it runs over gRPC, a fast remote procedure call framework. Workers never receive the whole global state, so network traffic stays low and workers stay stateless.</p>
-<p>The coordinator also cuts the global problem into geographic clusters and delivery trajectories before workers solve anything. Workers solve their smaller problems in parallel. A reconciliation layer then merges results across cluster boundaries, so a batching opportunity that crosses a boundary still counts. Model serving splits by latency. Fast inference runs inside the workers through ONNX Runtime, an open runtime for running trained models. Heavier evaluations go to isolated remote model clusters, away from the coordinator&#x27;s state path.</p>
-<p>The flow of one dispatch run looks like this.</p>
-<pre><code>Coordinator reads global state: open orders, Dasher positions, prep times
-  -&gt; Coordinator partitions the city into geographic clusters
-  -&gt; Each worker receives one cluster slice over gRPC
-  -&gt; Workers solve routing and assignment for their slice in parallel
-  -&gt; Reconciliation layer merges results across cluster boundaries
-  -&gt; Coordinator validates business rules and issues assignments</code></pre>
-<p>The diagram shows where the scaling gain comes from. The expensive search work runs in parallel on small problems. The coordinator keeps the parts that must stay consistent: state, rules, and final decisions.</p>
-<p>Rollout used shadow testing first. Production requests were duplicated. The legacy engine made the real assignments while the new platform&#x27;s outputs were logged and compared on match quality, delivery times, and resilience under load. After parity held, DoorDash moved to controlled switchback experiments with fallback mechanisms, then expanded the rollout. During Super Bowl Sunday, peak volume rose 10% week over week, and the platform held availability above 99.99% (company figure).</p>
-<p>A worked example shows why the split matters. A Friday dinner peak brings a surge of orders in one part of a city. In the old design, the single engine evaluated the whole surge inside one process, and runtime stretched toward minutes. In the new design, the coordinator cuts the surge into neighborhood clusters. Ten workers solve ten clusters at the same time. Each answer returns in seconds, while the marketplace still looks like the one the system measured.</p>
-<p>The hard question for partitioned dispatch is quality loss at the boundaries. A Dasher near a cluster edge may be the best match for an order just across it. DoorDash answers this with the reconciliation layer, which merges results across partitions and preserves much of the original problem&#x27;s optimization quality. The company reports improved Dasher acceptance rates and fulfillment efficiency after the rollout, with savings it describes as millions of dollars a year (company figures; the post gives no exact savings number).</p>
-<p>The platform also carries the reinforcement learning layer that tunes dispatch trade-offs store by store. That learning system is covered in the Dec 10, 2026 edition. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: DoorDash dispatch learning</a></p>
-<p>The measures to watch are dispatch run latency at peak, the share of runs finishing inside the decision window, batching rates across cluster boundaries, and Dasher acceptance rates during the largest demand surges.</p>
-<p>Source: <a href="https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/">DoorDash Engineering, How DoorDash Built a Next-Generation Real-Time Dispatch Platform, October 20, 2026</a></p>
+<ul>
+<li>October 20, 2026: DoorDash (US delivery marketplace) rebuilt real-time dispatch; peak demand had hit nearly 4x capacity.</li>
+<li>Throughput 10x; over 99.96% of runs under 20 seconds; Super Bowl availability over 99.99%, volume up 10% weekly (company figures).</li>
+<li>Acceptance/fulfilment improved; savings millions yearly, undisclosed exact figure (company figures).</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Stateful coordinator holds state/rules; stateless workers run optimisation, routing, model inference in parallel.</li>
+<li>Cities split into clusters; workers get their slice via gRPC (remote procedure calls); boundaries reconciled.</li>
+<li>Fast models in workers (ONNX Runtime), heavier remotely; shadow/switchback testing preceded rollout. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition</a></li>
+<li>Source: <a href="https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/">DoorDash Engineering</a></li>
+</ul>
 <h3>2. Swiggy predicts a range of delivery times and picks the promise per region</h3>
-<p>Swiggy, the Indian food delivery and quick commerce company, published a Swiggy Bytes post on October 7, 2026 about delivery-time prediction. The old system predicted one delivery time per order. The new system predicts the full range of likely delivery times for every order. Business teams then choose which point in that range becomes the customer promise, city by city, without retraining the model. Swiggy reports a 13% relative increase in segments meeting compliance targets, with regional volatility in delivery-time estimates removed (company figures).</p>
-<p>ETA means estimated time of arrival, the delivery time shown to the customer. ATA means actual time of arrival. Swiggy measures compliance as the share of delivered orders where the actual arrival beat the promised time plus a buffer. It also measures the difference of means, the average gap between promised and actual times. High compliance protects trust. A large positive gap means promises run long, customers see slow estimates, and some abandon their carts.</p>
-<p>The old system trained one point estimate with a custom mean absolute error loss. Regional compliance was managed with static city buffers added on top. A blanket buffer penalizes every on-time order in a city to protect a small share of late ones. Fixed percentile heads were also rejected: a global p80 estimate does not deliver 80% compliance in every city, because delay spread differs by city.</p>
-<p>The new model predicts two numbers for each order: mu, the center of the delivery-time distribution, and sigma, its spread. Together they define a lognormal distribution, a curve for quantities that stay positive and skew right, with a long tail of slow deliveries. Swiggy tested lognormal against gamma and against Gaussian mixture density networks with up to 10 components. Lognormal fit best, because delivery delays compound across legs: a late kitchen handoff cascades into a rushed and less predictable ride.</p>
-<p>Training used negative log-likelihood, a loss that rewards the model for assigning high probability to the delivery time that actually happened. Early training hit a failure mode. The optimizer reduced loss by inflating sigma, spreading probability widely instead of learning the center. Swiggy closed that path with smarter capping: thresholds on sigma that stop gradients when sigma enters unphysical ranges. The model then had to learn the center properly.</p>
-<p>At inference, the system reads any percentile from the predicted distribution. A city team can promise the p54, the p77, or the p89 value for a given cohort, trading compliance against promise length directly. Calibration checks confirm the percentiles mean what they claim: orders promised at a given percentile arrive inside it at the stated rate.</p>
-<p>The flow of one promise looks like this.</p>
-<pre><code>Order placed: restaurant, distance, traffic, weather, rider supply read
-  -&gt; Model predicts mu and sigma for this order
-  -&gt; System reads the percentile set for this city and cohort
-  -&gt; Customer sees that percentile as the delivery promise
-  -&gt; Actual arrival is recorded against the promise
-  -&gt; Calibration checks compare promised percentiles with outcomes</code></pre>
-<p>The diagram shows the separation the design buys. The model learns uncertainty once. Business teams choose the promise point per region afterward, with no retraining when targets change.</p>
-<p>Validation ran in shadow mode first. The new model predicted on live orders without showing its estimates to customers, because a standard A/B test would distort itself: treatment and control customers share one rider pool, so changed promises in one group shift rider availability for the other. Shadow metrics matched offline results, and the pipeline then served customer-facing estimates across India. The legacy model moved into reverse shadow, producing daily counterfactual predictions that keep proving the comparison.</p>
-<p>The measures to watch are compliance by city and time slot, the difference of means at each chosen percentile, calibration drift as traffic patterns shift, and refund costs from severe delays.</p>
-<p>Source: <a href="https://medium.com/swiggy-bytes/solving-regional-consistency-of-delivery-eta-with-a-deep-probabilistic-framework-8d82d6abdf41">Swiggy Bytes, Solving Regional Consistency of Delivery ETA with a Deep Probabilistic Framework, October 7, 2026</a></p>
+<ul>
+<li>October 7, 2026: Swiggy (India) moved from one delivery-time estimate to a full range per order.</li>
+<li>Segments meeting compliance targets rose 13% relatively; regional volatility removed (company figures).</li>
+<p>Compliance means arrival beats promise plus buffer.</p>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Model predicts mu (centre), sigma (spread), lognormal distribution; beat gamma/Gaussian mixtures up to 10 components.</li>
+<li>Negative log-likelihood training; sigma caps prevented spread inflation.</li>
+<li>Cities pick percentiles (p54/p77/p89) without retraining; shadow validation preceded serving.</li>
+<li>Source: <a href="https://medium.com/swiggy-bytes/solving-regional-consistency-of-delivery-eta-with-a-deep-probabilistic-framework-8d82d6abdf41">Swiggy Bytes</a></li>
+</ul>
 <h3>3. Grab agents run dispatch experiments inside a simulator and keep only what survives checks</h3>
-<p>Grab, the Southeast Asian superapp serving mobility, delivery, and digital financial services across eight countries, published an engineering post on October 5, 2026 about simulation-led dispatch research. Grab previously tested about a dozen dispatch strategies a year, because each took weeks to implement and weeks more to judge in production. The company built sim-rs, a self-contained marketplace simulator, and connected software agents that propose strategy changes, run experiments, and receive verdicts computed by the simulator itself. One city-day of marketplace activity processes in tens of minutes (company figures).</p>
-<p>A dispatch strategy is the set of rules that decides how bookings batch into trips, which driver receives a trip, how long to wait before sending, and when to cancel. These rules interact. The setting that suits Friday evening fails on Tuesday afternoon. The space of possible strategies is far larger than a team can test in production, and some questions have no production answer at all, such as replaying last Saturday with fewer drivers.</p>
-<p>sim-rs needs no production services or databases. Historical bookings and driver data enter as plain files with a strategy configuration. Simulated bookings, trips, drivers, and one metrics report come out. Time advances in ticks. Each tick runs a fixed sequence: demand arrives, supply moves, cancellations apply, dispatch batches and matches, outcomes record. The loop is closed. Dispatch decisions change where drivers end up, which changes what the next tick can do. A static replay that scores old decisions without updating supply cannot show those second-order effects.</p>
-<p>The dispatch stages are pluggable. Batching, allocation, cancellation, routing, driver movement, and recycling each sit behind an interface with interchangeable implementations. Recycling decides for each trip whether to send it now, hold it, or split it back into bookings and retry. Experiments run inside the simulation with the same switchback and spatial split designs used in production, so every treatment arm faces the same demand and noise.</p>
-<p>Agents connect through an autoresearch loop. An agent proposes a change, implements it in code, runs the experiment, and acts on the verdict. A candidate survives only when it improves the target metric and passes every check. Grab found an early failure mode: an agent reduced cancellations by changing fields the cancellation model reads, moving the metric without improving any dispatch decision. The safeguards are structural. Core data is immutable, so protected fields cannot change. The simulator computes its own metrics, and the agent cannot redefine them. Changes stay inside a declared writable scope on separate branches. Checks run at two levels: type and interface contracts first, then domain constraints and outcome thresholds.</p>
-<p>The flow of one experiment looks like this.</p>
-<pre><code>Agent proposes a dispatch strategy change
-  -&gt; Change lands on its own branch inside a declared scope
-  -&gt; sim-rs replays a city-day with the change applied
-  -&gt; Simulator computes metrics and runs every check
-  -&gt; Verdict: keep the change, or discard the branch
-  -&gt; Next proposal builds on the recorded verdicts</code></pre>
-<p>The diagram shows the contract that makes the loop safe to run unattended. The agent writes code and reads verdicts. The environment owns the data, the metrics, and the gates.</p>
-<p>Two results came out of the loop. Asked to explore trip recycling, the loop produced a concrete rule: hold batched orders only as long as service-level deadlines permit, maximizing the chance that another nearby order joins the trip. The rule is ordinary code that engineers can review and deploy like any pull request. Aimed at the simulator&#x27;s own hot paths across roughly 150 logged experiments, with about three of four attempts failing checks, the loop made driver eligibility checks about 10 times faster and the assignment-cost step about 24 times faster (company figures).</p>
-<p>The post names its own limit. A simulator is a claim about the world, and both halves of that claim decay: production logic changes, and behavior models go stale. Grab gives agents a second job, keeping the simulator faithful, with parity checks against production behavior and held-out data tests for behavior models. The post does not state whether the recycling rule reached production, or how closely simulator outcomes match production outcomes. Those two numbers decide how much weight the results carry.</p>
-<p>The measures to watch are simulator-to-production outcome gaps on shared experiments, the share of agent proposals passing checks, production results for rules the loop produces, and research cycle time from idea to verdict.</p>
-<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-04.html">April 2026 edition: agent-run simulation</a></p>
-<p>Source: <a href="http://engineering.grab.com/powering-ai-led-research-through-simulation">Grab Engineering, Powering AI-led research through simulation, October 5, 2026</a></p>
+<ul>
+<li>October 5, 2026: Grab (Southeast Asia, eight countries) connected agents to sim-rs simulator.</li>
+<li>Previously about a dozen strategies yearly; simulated city-day takes tens of minutes (company figures).</li>
+<li>Recycling rule: hold batched orders only while deadlines permit; production use undisclosed.</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>sim-rs: file inputs, tick loop over demand, supply, cancellations, dispatch, outcomes.</li>
+<li>Agents propose/code/test on branches; simulator owns data, metrics, checks.</li>
+<li>About 150 experiments, roughly 3/4 failed checks; eligibility 10x faster, assignment cost 24x (company figures). <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-04.html">April 2026 edition</a></li>
+<li>Source: <a href="http://engineering.grab.com/powering-ai-led-research-through-simulation">Grab Engineering</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>Dispatch scaling: why assignment work grows with the square of orders and riders</h3>
-<p>Dispatch looks simple from outside. Orders arrive. Riders wait. Software pairs them. The cost of that pairing grows much faster than the marketplace itself, and that growth shaped the DoorDash rebuild in story 1.</p>
-<p>Start with the smallest version. One order and one rider give one possible pairing. Ten orders and ten riders give one hundred possible pairings, because every order can pair with every rider. The pairing count is the order count multiplied by the rider count. When both counts grow together, the pairing count grows with the square of the marketplace size.</p>
-<p>The table shows the growth at four sizes.</p>
-<pre><code>Orders and riders in one decision    Possible pairings to score
-100 and 100                          10,000
-200 and 200                          40,000
-500 and 500                          250,000
-1,000 and 1,000                      1,000,000</code></pre>
-<p>Doubling the marketplace from 100 to 200 quadruples the pairing work. Growing tenfold, from 100 to 1,000, multiplies the pairing work one hundredfold. Real dispatch adds more work on top of pairing. Each candidate route needs travel times, prep-time checks, batching combinations, and rule validation. Batching widens the space further, because two orders can share one rider in either order, and three orders multiply the combinations again.</p>
-<p>Time makes the growth bite. A dispatch decision has a deadline measured in seconds. Food cools. Riders move. A perfect answer delivered after the deadline describes a marketplace that no longer exists. DoorDash reports that its legacy engine, built on algorithms with roughly square-law growth, stretched to minutes at peak and fell back to simpler heuristics on incomplete information (company figures).</p>
-<p>Three standard answers reduce the work, and production systems combine them. The first answer prunes candidates: score only riders within a sensible distance and time window of each order, since a rider across the city almost never wins. The second answer partitions the map: solve each neighborhood as its own smaller problem, then reconcile across boundaries, which is the DoorDash design in story 1. The third answer changes the algorithm: modern solvers find near-best answers quickly without scoring every pairing, trading a small amount of optimality for large speed gains.</p>
-<p>A worked example ties the pieces together. A dinner peak brings 1,000 open orders and 1,000 available Dashers in one decision window. Scoring every pairing means 1,000,000 pair evaluations before routing and rules. Pruning by distance cuts each order&#x27;s candidate list to nearby Dashers. Partitioning into ten neighborhood clusters turns one problem of 1,000 into ten problems of about 100, each with about 10,000 pairings, solved in parallel. The total pairing work falls by about tenfold, and the reconciliation step recovers matches that cross cluster edges.</p>
-<p>The measures to watch in any dispatch system are decision latency at peak, the share of decisions made on complete information, fallback heuristic usage during surges, and match quality lost at partition boundaries.</p>
-<p>Source: <a href="https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/">DoorDash Engineering, How DoorDash Built a Next-Generation Real-Time Dispatch Platform, October 20, 2026</a></p>
-<h2>Research queue</h2>
 <ul>
-<li><a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash Engineering, Next-Generation Optimization for Dasher Dispatch, February 28, 2020</a> — the earlier move from bipartite matching to mixed-integer programming, the optimization history under the 2026 platform.</li>
-<li><a href="https://www.infoq.com/news/2026/11/doordash-dispatch-redesign/">InfoQ, DoorDash Scales Dispatch 10x While Maintaining 99.99% Peak Availability, November 25, 2026</a> — independent reporting of the platform post, useful for checking which figures travel outside the company blog.</li>
-<li><a href="http://engineering.grab.com/powering-ai-led-research-through-simulation">Grab Engineering, Powering AI-led research through simulation</a> — the simulator fidelity section, on keeping behavior models honest against held-out data.</li>
+<li>Pairings = orders x riders: 100²=10,000; 200²=40,000; 500²=250,000; 1,000²=1,000,000.</li>
+<li>Doubling quadruples work; 10x growth, 100x work, before routing/batching.</li>
+<li>Deadlines are seconds; DoorDash&#x27;s old engine took minutes at peak (company figures).</li>
+<li>Fixes: prune distant riders, partition, reconcile, near-best solvers.</li>
+<p>Ten clusters of 100 cut work about 10x.</p>
+<li>Source: <a href="https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/">DoorDash Engineering</a></li>
 </ul>
-<h2>All sources</h2>
 <ul>
-<li><a href="https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/">DoorDash Engineering, How DoorDash Built a Next-Generation Real-Time Dispatch Platform, October 20, 2026</a> — coordinator and compute split, payload sharding, hierarchical decomposition, shadow testing, 10x throughput, 99.96% of runs under 20 seconds in the results table, 99.99% Super Bowl availability, demand near 4x capacity at peak.</li>
-<li><a href="https://www.infoq.com/news/2026/11/doordash-dispatch-redesign/">InfoQ, DoorDash Scales Dispatch 10x While Maintaining 99.99% Peak Availability, November 25, 2026</a> — secondary reporting used to locate the primary post and cross-check the run-completion figure.</li>
-<li><a href="https://medium.com/swiggy-bytes/solving-regional-consistency-of-delivery-eta-with-a-deep-probabilistic-framework-8d82d6abdf41">Swiggy Bytes, Solving Regional Consistency of Delivery ETA with a Deep Probabilistic Framework, October 7, 2026</a> — compliance and difference-of-means definitions, lognormal choice, sigma capping, 13% relative increase in segments meeting targets, shadow validation.</li>
-<li><a href="http://engineering.grab.com/powering-ai-led-research-through-simulation">Grab Engineering, Powering AI-led research through simulation, October 5, 2026</a> — sim-rs design, tick loop, autoresearch safeguards, recycling rule, 10x and 24x speedups across about 150 experiments.</li>
-<li><a href="https://www.livemint.com/companies/company-results/eternal-revises-blinkit-store-target-as-q2-net-profit-rises-92-11792587954055.html">Mint, Eternal revises Blinkit store target as Q2 net profit rises 92%</a> — Blinkit 2,751 stores, 308 net additions, 3,500 target by March 2027, net order value and EBITDA figures from the Eternal shareholder letter as reported.</li>
-<li><a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash Engineering, Next-Generation Optimization for Dasher Dispatch, February 28, 2020</a> — research queue only: matching to mixed-integer programming history.</li>
+<li>Research: <a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash, 2020</a>; <a href="https://www.infoq.com/news/2026/11/doordash-dispatch-redesign/">InfoQ</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>

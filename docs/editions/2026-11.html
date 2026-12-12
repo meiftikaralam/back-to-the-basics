@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Walmart reaches 60% in 30 minutes | Back to the Basics</title>
-<meta name="description" content="November 2026 covers Amazon winning an operations research prize for planning electric delivery routes around energy, Walmart stating that its store network…">
+<meta name="description" content="November 2026: Amazon plans routes by energy, Walmart reaches 60% of US households in 30 minutes, Italy publishes platform-work rules.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-11.html">
 <meta property="og:title" content="Walmart reaches 60% in 30 minutes | Back to the Basics">
-<meta property="og:description" content="November 2026 covers Amazon winning an operations research prize for planning electric delivery routes around energy, Walmart stating that its store network…">
+<meta property="og:description" content="November 2026: Amazon plans routes by energy, Walmart reaches 60% of US households in 30 minutes, Italy publishes platform-work rules.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-11.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Amazon plans electric routes by energy, Walmart reaches 60% of US households in 30 minutes, and Italy publishes platform-work rules — November 2026", "description": "November 2026 covers Amazon winning an operations research prize for planning electric delivery routes around energy, Walmart stating that its store network…", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-11.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-11.html", "datePublished": "2026-11-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Amazon plans electric routes by energy, Walmart reaches 60% of US households in 30 minutes, and Italy publishes platform-work rules — November 2026", "description": "November 2026: Amazon plans routes by energy, Walmart reaches 60% of US households in 30 minutes, Italy publishes platform-work rules.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-11.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-11.html", "datePublished": "2026-11-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,90 +37,62 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>Amazon plans electric routes by energy, Walmart reaches 60% of US households in 30 minutes, and Italy publishes platform-work rules — November 2026</h1>
-<p>November 2026 covers Amazon winning an operations research prize for planning electric delivery routes around energy, Walmart stating that its store network reaches 60% of United States households within 30 minutes, and Italy publishing its platform-work law ahead of the European deadline.</p>
-<p>This is a backfill edition, researched in December 2026 from primary sources published in November 2026.</p>
-<h2>This month&#x27;s stories</h2>
+<p>November 2026: Amazon plans routes by energy, Walmart reaches 60% of US households in 30 minutes, Italy publishes platform-work rules.</p>
+<p><em>Backfill edition, researched December 2026 from November 2026 primary sources.</em></p>
+<h2>This month</h2>
 <h3>1. Amazon plans electric delivery routes around energy, and stranded vehicles fall to nearly zero</h3>
-<p>Amazon, the United States e-commerce and logistics company, won the 2026 Daniel H. Wagner Prize from INFORMS, the operations research association, on November 1, 2026. The winning system, called CLEOS in Amazon&#x27;s research, plans electric delivery routes around energy rather than driving range. Amazon operates a fleet of more than 50,000 electric delivery vehicles. The system cut charging costs by 30% and reduced the rate of vehicles stranded on routes to nearly zero, and it has helped avoid more than 900,000 metric tons of carbon dioxide emissions since 2022 (figures from the INFORMS announcement of Amazon&#x27;s work). The announcement does not state the comparison period or baseline behind the 30% charging-cost figure. This edition prints the figure with that limit named.</p>
-<p>Range means how far a vehicle can drive on a full charge, stated as one number. Energy means the electricity a specific route actually consumes, measured in kilowatt-hours. Two routes of equal distance use different energy. Hills, cold weather, traffic, stop counts, and load weight all change consumption. A plan built on range treats both routes as equal. A plan built on energy sees the difference before the vehicle leaves.</p>
-<p>CLEOS predicts the energy each route needs from distance, elevation, weather, traffic, and stops. It then plans charging and routing together under uncertainty. Charging supply is finite: chargers at a station serve a limited number of vehicles in a night window, and electricity prices vary by hour. The system balances predicted energy demand against charging supply, so vehicles receive routes they can finish, and charging happens in cheaper, less congested windows where the schedule allows.</p>
-<p>The flow of one planning cycle looks like this.</p>
-<pre><code>Routes for tomorrow are drafted from orders and addresses
-  -&gt; System predicts energy need per route from terrain, weather, traffic, stops
-  -&gt; Vehicles are matched to routes their batteries can finish
-  -&gt; Charging is scheduled against charger capacity and price windows
-  -&gt; Drivers run the routes; actual energy use returns to the model</code></pre>
-<p>The diagram shows why energy prediction sits at the center. Every later decision, vehicle assignment, charging order, and route length, depends on the predicted energy being right.</p>
-<p>A worked example shows the failure the system removes. Two routes each run 80 kilometers. One is flat, mild, and free-flowing. The other climbs hills in cold weather with heavy traffic. A range-based plan assigns both routes the same vehicle type with the same charge. The hilly route consumes far more energy, and the vehicle risks stopping short. An energy-based plan predicts the difference, assigns the hilly route a vehicle with more charge or a shorter companion route, and schedules its charging earlier in the night.</p>
-<p>The comparison against the alternatives is plain. Range-based planning is simple and fails on terrain and weather variance. Fixed charging schedules waste cheap charging windows and create queues at peak hours. Energy-based planning costs model complexity and telemetry discipline, and it returns fewer stranded vehicles and lower charging bills. The Learn piece below explains the planning mechanics in full.</p>
-<p>The measures to watch are stranded-vehicle rates, charging cost per route with the baseline stated, prediction error for route energy by weather band, and charger utilization across the night window.</p>
-<p>Source: <a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS, Researchers from Amazon awarded 2026 Daniel H. Wagner Prize, November 1, 2026</a></p>
+<ul>
+<li>November 1, 2026: Amazon (US e-commerce/logistics) won INFORMS&#x27; 2026 Wagner Prize for CLEOS electric-route planner.</li>
+<li>Fleet over 50,000 electric vehicles; charging costs down 30% (baseline undisclosed); stranded vehicles nearly zero.</li>
+<li>Over 900,000 metric tons carbon dioxide avoided since 2022 (INFORMS/Amazon figures).</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>CLEOS predicts kilowatt-hours per route from distance, elevation, weather, traffic, stops, load.</li>
+<li>Vehicles matched to finishable routes; charging scheduled by capacity/hourly prices.</li>
+<li>Hills, cold, traffic raise consumption on equal-distance routes; planning prevents stopping short.</li>
+<li>Source: <a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS</a></li>
+</ul>
 <h3>2. Walmart says its stores reach 60% of US households in 30 minutes, with picking inside the budget</h3>
-<p>Walmart, the United States retailer, stated on its November 19, 2026 earnings call that its delivery network can reach 96% of United States households in three hours or less and 60% in 30 minutes or less. The 30-minute figure assumes 15 minutes of picking time inside the store. Fast delivery grew more than 50% in the quarter, deliveries in 30 minutes or less nearly tripled, and more than 80% of United States e-commerce orders are fulfilled from stores (company figures from the earnings call, reported in trade press and call transcripts). Walmart operates more than 4,600 stores in the United States.</p>
-<p>The mechanism behind the claim sits in Walmart&#x27;s own engineering writing. The Walmart Fulfillment Engine chooses the fulfillment node for each order, a store or a fulfillment center, balancing speed, cost, and availability. It reads signals that include historical sales, seasonality, local demand, weather, store busyness, and driver capacity. Where possible, it combines scheduled and unscheduled items into one order from a single store, so one driver trip serves the whole basket.</p>
-<p>Once an order moves, specialized software agents make micro-decisions on routing, driver availability and assignment, order density, and timing. A unified orchestration layer connects them, and the network recalibrates as weather, traffic, and demand shift. The Dynamic Delivery Window System replaces static delivery promises with estimates refreshed to the minute. It uses driver GPS location, road-network data, and drive-time predictions from models trained on millions of past deliveries, including how long finding a driver and shopping a basket usually take. Walmart describes the system in its Global Tech writing on the holiday delivery network. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-12.html">December 2025 edition: Walmart&#x27;s agents rebalance routes</a></p>
-<p>The flow of one fast order looks like this.</p>
-<pre><code>Customer places an order for delivery in 30 minutes or less
-  -&gt; Fulfillment Engine picks the store balancing speed, cost, availability
-  -&gt; Store associate picks the basket, budgeted at 15 minutes
-  -&gt; Agents assign a driver and set the route from live conditions
-  -&gt; Delivery window refreshes to the minute as the driver moves
-  -&gt; Driver delivers inside the promised window</code></pre>
-<p>The diagram shows where the 30 minutes go. Picking takes half the budget by Walmart&#x27;s own assumption. Driving takes the rest. Store proximity does the heavy lifting: a store a few minutes from the customer leaves room for picking, while a distant node cannot fit the window at any driving speed.</p>
-<p>The comparison against the dark store model is instructive. A dark store exists only for delivery, with assortment and layout tuned for picking speed. A Walmart store serves walk-in shoppers and delivery orders from the same shelves, with assortment far wider than a dark store carries. The store model trades picking efficiency for proximity and range. The 15-minute pick assumption is the number to test: if real picks run longer at busy hours, the 30-minute reach shrinks, and Walmart&#x27;s own call remarks say faster picking would extend the reach further.</p>
-<p>One limit belongs in the record. The reach percentages are company claims stated on an earnings call. Walmart has not published the measurement method behind them, such as whether reach counts households inside a drive-time radius or households actually served at that speed. The growth figures, fast delivery up more than 50% and 30-minute deliveries nearly tripled, come from the same call without stated bases.</p>
-<p>The measures to watch are realized pick times by store busyness, the share of 30-minute orders delivered inside the window, driver assignment wait times, and store-fulfilled share of e-commerce orders.</p>
-<p>Source: <a href="https://www.grocerydive.com/news/walmart-q3-earnings-fiscal-2027-grocery-restaurants/875169/">Grocery Dive, Walmart touts grocery, restaurant growth in Q3, November 2026</a> and <a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-ai-network-orchestrating-walmarts-fastest-holiday-deliveries-yet.html">Walmart Global Tech, Inside the AI network orchestrating Walmart&#x27;s fastest holiday deliveries</a></p>
+<ul>
+<li>November 19, 2026: Walmart (US retailer, over 4,600 stores) claimed 96% household reach in three hours, 60% in 30 minutes.</li>
+<li>30-minute figure assumes 15 minutes picking; method/bases undisclosed (company figures).</li>
+<li>Fast delivery up over 50% quarterly, 30-minute deliveries nearly tripled, over 80% e-commerce store-fulfilled (company figures).</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Fulfillment Engine picks node by speed, cost, availability, demand, weather, busyness, driver capacity.</li>
+<li>Agents decide routing/assignment/timing; Dynamic Delivery Window refreshes promises minutely via GPS (Global Positioning System), roads, past deliveries.</li>
+<li>Picking takes half the budget; nearby stores matter most. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-12.html">December 2025 edition</a></li>
+<li>Source: <a href="https://www.grocerydive.com/news/walmart-q3-earnings-fiscal-2027-grocery-restaurants/875169/">Grocery Dive</a>; <a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-ai-network-orchestrating-walmarts-fastest-holiday-deliveries-yet.html">Walmart Global Tech</a></li>
+</ul>
 <h3>3. Italy publishes its platform-work law, and the build list for delivery apps gets specific</h3>
-<p>Italy published Legislative Decree No. 208 of November 2, 2026 in its Official Gazette on November 14, 2026. The decree writes the European Union Platform Work Directive, Directive (EU) 2024/2831, into Italian law. It enters into force on December 2, 2026, the European deadline date. Slovakia published its transposing act on October 30, 2026. A transposition tracker counted, as of November 17, 2026, two member states with a published full transposing law, twelve with bills or drafts, and eight with nothing published (tracker figures). Six states already carried national employment presumptions for platform work before this round.</p>
-<p>The decree&#x27;s core is a presumption. Where facts show that a platform directs and controls the work, including through automated monitoring or decision systems, the relationship is presumed to be subordinate employment. The platform carries the burden of proving otherwise. The presumption applies from December 2, 2026, including to ongoing relationships for the period after that date. Italy&#x27;s narrower rider presumption has applied since May 2026 under separate national law.</p>
-<p>The engineering content sits in the algorithmic management rules. Platforms must give workers full information about automated monitoring and decision systems, including during recruitment. Automated decisions with significant effects, such as account suspension or dismissal, require human oversight and a right to human review. Platforms may not process data on a worker&#x27;s emotional or psychological state or private conversations, and may not collect data while the person is not working or offering to work. Ratings and reviews a worker builds on one platform must transfer free of charge to another platform on request. Platforms must also report workforce numbers, average hours, and earnings to the Ministry of Labour through its information system, updated at least every six months, with the reporting format due by ministerial decree within 180 days of entry into force.</p>
-<p>Each rule maps to a system a platform must build or change. Decision explanations mean every automated assignment, pay, and deactivation decision needs a stored reason a human can read. Human review means a queue with staffing, response deadlines, and override authority, wired into the same systems that issue automated decisions. Data limits mean telemetry pipelines must stop at the boundary of working time and exclude prohibited categories by design. Ratings portability means an export interface with identity checks. Ministry reporting means a recurring data pipeline with audited definitions of hours and earnings.</p>
-<p>The flow of one automated decision under the new rules looks like this.</p>
-<pre><code>Platform system makes an automated decision about a worker
-  -&gt; Decision and its reasons are stored in readable form
-  -&gt; Worker receives the explanation through the app
-  -&gt; Worker requests human review
-  -&gt; Human reviewer examines the case with override authority
-  -&gt; Outcome and reasoning return to the worker and the record</code></pre>
-<p>The diagram shows the compliance shape. The automated system still decides at machine speed. The law adds a stored explanation, a human path, and a record around every consequential decision.</p>
-<p>The classification background to this story, how employment tests examine control and economic dependence, is covered in the Dec 10, 2026 edition. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: worker classification tests</a> This story covers the build requirements the Italian decree adds on top.</p>
-<p>Two limits belong in the record. The counts of member-state progress come from a commercial tracker, checked against law-firm reporting of the Italian decree. The decree text itself sits in the Italian Official Gazette, and this edition relies on the Ministry of Labour summary and law-firm analyses of it. Platforms operating in Italy need legal counsel to confirm obligations against the official text. This edition is educational and carries no legal advice.</p>
-<p>The measures to watch are human-review request volumes and reversal rates, explanation quality audits, ratings-portability requests, and how many member states hold laws in force after the December 2, 2026 deadline.</p>
-<p>Source: <a href="https://toffolettodeluca.it/en/digital-platform-work-legislative-decree-208-2026-rules-businesses/">Toffoletto De Luca Tamajo, Digital platform work: Legislative Decree 208/2026, November 26, 2026</a> and <a href="https://www.teamed.global/eu-platform-work/transposition-tracker">Teamed, EU Platform Work Directive transposition tracker</a></p>
+<ul>
+<li>Legislative Decree No. 208 (November 2, 2026) published November 14, effective December 2, 2026.</li>
+<li>Slovakia acted October 30, 2026; November 17 count: two full laws, twelve bills/drafts, eight none, six prior presumptions (tracker figures).</li>
+<li>Platform direction/control, including automated, presumes subordinate employment; platforms prove otherwise.</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Explain automated monitoring/decisions; human oversight/review for suspension/dismissal; store readable reasons.</li>
+<li>Emotional data, private conversations, off-duty collection banned; ratings transfer free on request.</li>
+<li>Report workforce/hours/earnings six-monthly to Ministry of Labour; format due within 180 days. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition</a></li>
+<li>Source: <a href="https://toffolettodeluca.it/en/digital-platform-work-legislative-decree-208-2026-rules-businesses/">Toffoletto De Luca Tamajo</a>; <a href="https://www.teamed.global/eu-platform-work/transposition-tracker">Teamed tracker</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>EV fleet charging planning: energy as the planning variable</h3>
-<p>An electric delivery fleet runs on two scarce resources: vehicles and charged batteries. Charging planning decides which vehicle runs which route, and when each vehicle charges, so that every route finishes and the electricity bill stays low. The planning variable that makes this work is energy, measured in kilowatt-hours, predicted per route.</p>
-<p>Range planning fails first. A vehicle&#x27;s rated range assumes standard conditions. Real routes vary. Elevation adds energy on climbs and returns some on descents through regenerative braking. Cold weather raises consumption, because batteries deliver less and cabin heating draws power. Traffic adds stop-and-start losses. Stop counts add door cycles, idle time, and acceleration events. Amazon&#x27;s 2024 research on route energy estimation found that vehicles returning from routes at half the normalized distance came back with charge levels anywhere from 0% to 70%, correlated strongly with temperature. Distance alone predicted almost nothing about remaining charge.</p>
-<p>The prediction step therefore models energy per route segment. Inputs include the stop sequence, elevation profile, road type, weather, traffic, vehicle weight, and starting charge. Amazon&#x27;s Route Energy Transformer, published in August 2024, predicts segment energy with a transformer model trained on fleet telemetry. It improved mean absolute percentage error by 2.17 percentage points against a feed-forward neural network baseline and by 1.05 percentage points against a recurrent network (research figures from the paper). The February 2026 edition covers energy-aware routing, the routing side of this problem. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-02.html">February 2026 edition: energy-aware routing</a></p>
-<p>Prediction feeds three planning decisions. Vehicle assignment matches predicted route energy to available charge, with a safety margin for prediction error. Charging scheduling places each vehicle&#x27;s charging in windows where chargers are free and electricity is cheaper, which usually means spreading starts across the night instead of plugging everything in at return time. Route shaping adjusts route length and stop density for vehicles with lower charge, trading a shorter route today against a full charge tomorrow.</p>
-<p>The flow of one night of planning looks like this.</p>
-<pre><code>Tomorrow&#x27;s routes are drafted from orders
-  -&gt; Energy model predicts kilowatt-hours per route
-  -&gt; Planner matches vehicles to routes their charge can finish
-  -&gt; Charging schedule spreads sessions across free, cheaper windows
-  -&gt; Vehicles charge overnight in the scheduled order
-  -&gt; Actual energy use returns and corrects the model</code></pre>
-<p>The diagram shows the loop. Prediction quality decides everything downstream: an under-predicted route strands a vehicle, and an over-predicted route wastes a charged vehicle on light work.</p>
-<p>A worked example makes the margin concrete. A van holds 60 kilowatt-hours of usable charge. A route&#x27;s predicted energy is 48 kilowatt-hours. The planner keeps a safety margin of 10% of the prediction, so the route needs 53 kilowatt-hours of headroom against the van&#x27;s 60. The assignment fits. A second route predicts 56 kilowatt-hours. With the same margin it needs 62, which exceeds the van&#x27;s charge. The planner assigns that route to a van that charges first in the night schedule, or shortens the route by moving stops to a neighboring route. The margin converts prediction error from a stranded vehicle into a planning adjustment.</p>
-<p>Charging cost follows the schedule. Electricity prices vary by hour, and many tariffs charge more at peak demand moments. Spreading charging across the night lowers both the energy price paid and the peak power drawn. Amazon reports that its energy-based planning cut charging costs by 30%, with the comparison baseline unstated in the prize announcement (company figure via INFORMS). The mechanism behind such a saving is the schedule: the same total energy, bought in cheaper windows, with fewer vehicles charging at once.</p>
-<p>The measures to watch are route energy prediction error by weather band, stranded-vehicle rates, charging cost per route against a stated baseline, peak power drawn at the depot, and the share of routes reassigned on the morning of delivery.</p>
-<p>Source: <a href="https://arxiv.org/html/2408.12006v1">Amazon research, Energy Estimation of Last Mile Electric Vehicle Routes, August 2024</a> and <a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS, Researchers from Amazon awarded 2026 Daniel H. Wagner Prize, November 1, 2026</a></p>
+<ul>
+<li>Plan around predicted kilowatt-hours per route; rated range assumes standard conditions.</li>
+<li>Hills/cold/traffic/stops/load change use; returning charge ranged 0–70% at half normalised distance, temperature-linked.</li>
+<li>Route Energy Transformer (August 2024) predicts segment energy from stops, elevation, weather, traffic, weight, charge.</li>
+<li>Error down 2.17 points versus feed-forward, 1.05 versus recurrent networks (research figures).</li>
+<li>Match charge to prediction plus margin; spread charging into cheaper windows; shorten routes if needed.</li>
+<li>Example: 48 kilowatt-hours +10% margin = 53, fits 60 van; 56 needs 62, charge first/move stops. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-02.html">February 2026 edition</a></li>
+<li>Source: <a href="https://arxiv.org/html/2408.12006v1">Amazon research</a>; <a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS</a></li>
+</ul>
 <h2>Research queue</h2>
 <ul>
-<li><a href="https://arxiv.org/html/2408.12006v1">Amazon research, Energy Estimation of Last Mile Electric Vehicle Routes</a> — the Route Energy Transformer design and the temperature spread in returning charge levels.</li>
-<li><a href="https://www.marketbeat.com/earnings/reports/2026-11-19-walmart-inc-stock/">Walmart Q3 FY2027 earnings call transcript, MarketBeat</a> — the reach claims in management&#x27;s own words, including the 15-minute pick assumption.</li>
-<li><a href="https://www.teamed.global/eu-platform-work/italy">Teamed, Platform Work Directive in Italy</a> — the decree timeline from preliminary approval to gazette publication, with the rider presumption history.</li>
-</ul>
-<h2>All sources</h2>
-<ul>
-<li><a href="https://www.informs.org/News-Room/INFORMS-Releases/Awards-Releases/Researchers-from-Amazon-awarded-INFORMS-2026-Daniel-H.-Wagner-Prize">INFORMS, Researchers from Amazon awarded 2026 Daniel H. Wagner Prize, November 1, 2026</a> — CLEOS mechanism, fleet above 50,000 electric vehicles, charging costs cut 30% with baseline unstated, stranded rate nearly zero, 900,000+ metric tons of CO2 avoided since 2022.</li>
-<li><a href="https://arxiv.org/html/2408.12006v1">Amazon research, Energy Estimation of Last Mile Electric Vehicle Routes, August 2024</a> — energy as the unit of analysis, Route Energy Transformer error improvements of 2.17 and 1.05 percentage points, returning charge spread of 0% to 70% at half normalized distance.</li>
-<li><a href="https://www.grocerydive.com/news/walmart-q3-earnings-fiscal-2027-grocery-restaurants/875169/">Grocery Dive, Walmart touts grocery, restaurant growth in Q3</a> — 96% of households in under three hours, 60% in under 30 minutes, more than 80% of e-commerce orders fulfilled from stores, as stated on the November 19, 2026 call.</li>
-<li><a href="https://www.marketbeat.com/earnings/reports/2026-11-19-walmart-inc-stock/">Walmart Q3 FY2027 earnings call transcript, MarketBeat</a> — 15-minute pick assumption, fast delivery growth above 50%, 30-minute deliveries nearly tripled.</li>
-<li><a href="https://tech.walmart.com/content/walmart-global-tech/en_us/blog/post/inside-the-ai-network-orchestrating-walmarts-fastest-holiday-deliveries-yet.html">Walmart Global Tech, Inside the AI network orchestrating Walmart&#x27;s fastest holiday deliveries</a> — Fulfillment Engine node choice, agentic micro-decisions, Dynamic Delivery Window minute-level estimates.</li>
-<li><a href="https://toffolettodeluca.it/en/digital-platform-work-legislative-decree-208-2026-rules-businesses/">Toffoletto De Luca Tamajo, Digital platform work: Legislative Decree 208/2026, November 26, 2026</a> — decree publication November 14, 2026, entry into force December 2, 2026, presumption of employment, algorithmic management and transparency obligations.</li>
-<li><a href="https://www.teamed.global/eu-platform-work/transposition-tracker">Teamed, EU Platform Work Directive transposition tracker</a> — member-state counts as of November 17, 2026: two published laws, twelve bills or drafts, eight with nothing published, six pre-existing presumptions.</li>
+<li><a href="https://www.marketbeat.com/earnings/reports/2026-11-19-walmart-inc-stock/">Walmart earnings transcript</a>; <a href="https://www.teamed.global/eu-platform-work/italy">Teamed Italy</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>

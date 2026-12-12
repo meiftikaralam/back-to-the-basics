@@ -13,31 +13,45 @@
 
 ### <Plain headline with the key number>
 
-<2 to 4 short sentences: what happened, key numbers, why it matters.> Source: [Name](url)
+- <What happened, one short sentence.>
+- <Key numbers, one short sentence.>
+- <Why it matters, one short sentence.>
+- Source: [Name](url)
 
 ## Delivery systems and engineering
 
 ### <Plain headline>
 
-<2 to 4 short sentences.> Source: [Name](url)
+- <What happened, one short sentence.>
+- <Key numbers, one short sentence.>
+- <Why it matters, one short sentence.>
 
-<Only when the source has good engineering detail: a few extra short sentences explaining the mechanism in simple words. Small flow diagram only if it clarifies.>
+**Engineering detail:** (only when the source has good engineering detail)
+
+- <Mechanism explained in simple words, one short sentence per bullet, 2 to 4 bullets.>
+- Source: [Name](url)
 
 ## Regulation, compliance, hiring
 
 ### <Plain headline>
 
-<2 to 4 short sentences. Jurisdiction and effective date stated. Counsel flag where needed.> Source: [Name](url)
+- <What happened, jurisdiction and effective date stated.>
+- <Key numbers or terms.>
+- <Why it matters. Counsel flag where needed.>
+- Source: [Name](url)
 
 ## Providers
 
 ### <Plain headline>
 
-<2 to 4 short sentences.> Source: [Name](url)
+- <What happened, one short sentence.>
+- <Key numbers, one short sentence.>
+- <Why it matters, one short sentence.>
+- Source: [Name](url)
 
 ## From LinkedIn today
 
-**<Bold headline.>** <2 to 3 short sentences. Source type labelled.> [Read the post](url)
+- **<Bold headline.>** <1 to 2 short sentences. Source type labelled.> [Read the post](url)
 
 ## All sources
 

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instamart foundation-model forecasting | Back to the Basics</title>
-<meta name="description" content="May 2026 covers demand forecasting at Swiggy Instamart built on a pretrained time-series model and a routing system that learns paths inside…">
+<meta name="description" content="May 2026 covers Instamart demand forecasting and routing inside residential complexes.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-05.html">
 <meta property="og:title" content="Instamart foundation-model forecasting | Back to the Basics">
-<meta property="og:description" content="May 2026 covers demand forecasting at Swiggy Instamart built on a pretrained time-series model and a routing system that learns paths inside…">
+<meta property="og:description" content="May 2026 covers Instamart demand forecasting and routing inside residential complexes.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-05.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Instamart forecasts with a foundation model and Swiggy routes the last stretch inside complexes — May 2026", "description": "May 2026 covers demand forecasting at Swiggy Instamart built on a pretrained time-series model and a routing system that learns paths inside…", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-05.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-05.html", "datePublished": "2026-05-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Instamart forecasts with a foundation model and Swiggy routes the last stretch inside complexes — May 2026", "description": "May 2026 covers Instamart demand forecasting and routing inside residential complexes.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-05.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-05.html", "datePublished": "2026-05-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,80 +37,52 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>Instamart forecasts with a foundation model and Swiggy routes the last stretch inside complexes — May 2026</h1>
-<p>May 2026 covers demand forecasting at Swiggy Instamart built on a pretrained time-series model and a routing system that learns paths inside residential complexes from delivery history.</p>
-<p>This is a backfill edition, researched in December 2026.</p>
-<h2>This month&#x27;s stories</h2>
-<p>May carries two stories. One changes how a quick commerce platform predicts demand at warehouse and city level. One changes how a delivery partner finds the door after the map runs out.</p>
+<p>May 2026 covers Instamart demand forecasting and routing inside residential complexes.</p>
+<p><em>This is a backfill edition, researched in December 2026.</em></p>
+<h2>This month</h2>
 <h3>1. Instamart rebuilds demand forecasting on a foundation model and deep hierarchies</h3>
-<p>In May 2026, Swiggy Bytes published Instamart&#x27;s production forecasting system. Instamart is Swiggy&#x27;s quick commerce arm in India. The system forecasts two things: demand for each product at each warehouse, and orders per day (OPD) for rider fleet and dark store staffing. Warehouse forecasting accuracy improved by 21% for fruits and vegetables, 38% for Fresh, and 24% for Packaged, each a relative improvement against the previous baselines. OPD forecasting improved 7.5% on weighted mean absolute percentage error (WMAPE) and cut end-to-end runtime by 50% against the previous system. These are company figures from the Swiggy post.</p>
-<p>A stock keeping unit (SKU) is one distinct product variant. Forecasting at SKU level is hard in quick commerce because each dark store serves a small area, storage is limited, and recorded sales understate true demand whenever an item sits out of stock. A model trained on raw sales learns the stockout pattern and repeats it: low recorded sales produce a low forecast, which produces the next stockout.</p>
-<p>The system attacks that bias first. Availability de-biasing trains only on periods when an item was fully available, then creates synthetic partial-availability samples by masking sales after a chosen hour. A model learns the mapping from partial-availability sales to true demand. Features and labels both pass through the correction, so the forecast reflects customer intent instead of stock constraints.</p>
-<p>The second change is the forecasting unit. Group SKU (GSKU) aggregates substitutable variants, such as pack sizes of one product, into one forecasting series. Variants cannibalize each other&#x27;s demand, which makes single-SKU series jumpy. The group series is steadier, and availability can be fulfilled across interchangeable variants.</p>
-<p>The third change separates two hierarchies. The objective hierarchy is the level the business consumes, such as hourly demand per dark store for staffing. The prediction hierarchy is the level the model trains at, chosen for signal strength. Instamart picks the prediction level by coefficient of variation, a measure of how noisy a series is relative to its average. Forecasts at the prediction level use TimesFM, a time-series foundation model pretrained on about 100 billion time points. A foundation model is a large model trained once on broad data and then applied to new tasks. The forecast then disaggregates to the objective level using 14-day historical allocation ratios, validated by a Kolmogorov-Smirnov stability test, a statistical check that the ratios have not shifted between periods.</p>
-<p>The flow of one warehouse forecast looks like this.</p>
-<pre><code>Sales history enters with availability records
-  -&gt; De-biasing corrects sales toward true demand
-  -&gt; Variants aggregate into group SKUs
-  -&gt; TimesFM forecasts at the group and warehouse level
-  -&gt; Fourteen-day allocation ratios split the forecast to single SKUs
-  -&gt; Guardrails bound the numbers and planners procure against them</code></pre>
-<p>The diagram shows the order of operations. Bias correction happens before modelling, aggregation happens before forecasting, and disaggregation happens after. Each step removes a named source of error: censored sales, variant noise, and sparse series.</p>
-<p>OPD forecasting uses the same pattern at a different level. The business consumes forecasts by pod and hour, where a pod is a cluster of dark stores. Hourly pod demand is noisy, so the model trains at pod and day level with covariates, which are external signals such as events and weather that help explain demand. Daily forecasts split into hours using historical intra-day distributions conditioned on day of week. The previous system used a Temporal Fusion Transformer (TFT), a deep learning architecture for multi-horizon forecasting. The foundation-model system beat it on accuracy and halved runtime.</p>
-<p>A worked example shows why the hierarchy matters. The numbers in this example are illustrative. One dark store sells a yogurt variant at 3, 0, 5, 1, and 4 units across five days, with two of those days hit by stockouts. The raw series looks erratic and averages low. The group series across four yogurt variants sells 40, 38, 44, 41, and 43 units, a stable signal. Forecasting the group and splitting by recent ratios gives the variant a steadier forecast than its own history can support, and de-biasing lifts the two stockout days toward true demand before either step.</p>
-<p>The comparison is one model per SKU trained on that SKU&#x27;s sales. That design is simple and fails twice in quick commerce: sparse series carry little signal, and stockout-censored sales teach the model to under-order. The hierarchy design spends complexity on signal quality and keeps the business output at the level planners consume.</p>
-<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-06.html">June 2024 edition: demand forecasting for one small store</a></p>
-<p>The hard question is what happens when allocation ratios shift. A promotion, a price change, or a new variant can move demand between variants faster than a 14-day ratio window follows. The stability test exists for this case: when ratios between consecutive periods differ significantly, the disaggregation basis is stale and needs refresh. Category economics also differ. Fruits and vegetables waste within days, so over-forecasting becomes disposal. Packaged goods over-forecast into locked working capital. The post-processing layer weighs waste cost against missed sales by category before planners act.</p>
-<p>The measures to watch are forecast accuracy by category at SKU level, stockout rates on high-velocity items, waste rates in fresh categories, and OPD error on event and weather days. Those numbers show whether hierarchy and de-biasing hold outside average conditions.</p>
-<p>Source: <a href="https://medium.com/swiggy-bytes/instamarts-generative-ai-forecasting-scaling-from-flat-forecasts-to-deep-hierarchies-89357682fbb5">Swiggy Bytes, Instamart&#x27;s Generative AI Forecasting</a></p>
+<ul>
+<li>In May 2026, Swiggy Bytes published production forecasting at Instamart, Swiggy&#x27;s quick commerce arm in India.</li>
+<li>It forecasts product demand per warehouse, plus orders per day (OPD) for rider and dark store staffing.</li>
+<li>Warehouse accuracy improved 21% for fruits and vegetables, 38% for Fresh, and 24% for Packaged (company figures).</li>
+<li>OPD error improved 7.5% on weighted mean absolute percentage error (WMAPE); runtime fell 50% (company figures).</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-06.html">June 2024 edition: demand forecasting for one small store</a></li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>A stock keeping unit (SKU) is one product variant; recorded sales understate demand during stockouts.</li>
+<li>De-biasing trains on fully available periods, then masks sales after a chosen hour to simulate partial availability.</li>
+<li>Group SKU (GSKU) forecasting groups substitutable variants, such as pack sizes, into one steadier series.</li>
+<li>TimesFM, pretrained on about 100 billion time points, forecasts at the level with strongest signal.</li>
+<li>Fourteen-day allocation ratios split forecasts to single SKUs, checked by a Kolmogorov-Smirnov stability test.</li>
+<li>OPD trains at pod and day level (a pod is a dark store cluster), then splits into hours.</li>
+<li>Source: <a href="https://medium.com/swiggy-bytes/instamarts-generative-ai-forecasting-scaling-from-flat-forecasts-to-deep-hierarchies-89357682fbb5">Swiggy Bytes</a></li>
+</ul>
 <h3>2. Swiggy learns the last stretch inside residential complexes from delivery traces</h3>
-<p>On May 25, 2026, Swiggy published a last-last-mile routing system. Standard navigation ends at a neighbourhood or a complex gate. The remaining stretch covers gates, internal roads, towers, parking areas, and the practical entry path to one door. In dense Indian residential complexes, that stretch holds a large share of delivery time variance.</p>
-<p>The system learns from historical delivery partner traces. A trace is the recorded path of a completed delivery, captured from the partner&#x27;s phone location signals. The pipeline collects traces for a complex, cleans them, groups similar trajectories, and selects representative real-world paths. When a new delivery targets that complex, the system recommends the learned path instead of a generic map route.</p>
-<p>A controlled experiment reported in secondary coverage of the post found 92% of suggested paths followed within a 50-metre tolerance and a 2% reduction in last-leg time. The primary post sits on a host the drafting environment could not reach in December 2026, so these figures carry a secondary-summary label in this edition. The mechanism is described consistently across the index entry and the secondary reporting.</p>
-<p>The flow of one delivery into a large complex looks like this.</p>
-<pre><code>Order is assigned to a delivery partner
-  -&gt; System looks up learned paths for the destination complex
-  -&gt; Partner receives the representative path to the tower entry
-  -&gt; Partner follows the path and completes the delivery
-  -&gt; The new trace joins the history for that complex
-  -&gt; Grouping refreshes representative paths over time</code></pre>
-<p>The diagram shows a learning loop with a cold-start edge. A complex with no history gets map routing. Each completed delivery adds one trace, and the recommendations improve as traces accumulate. Dense complexes with many daily orders learn fast. New complexes start from the map.</p>
-<p>A worked example shows the value of a small percentage. The numbers in this example are illustrative. A partner spends 6 minutes on the last stretch inside a complex: gate check, internal roads, tower search, and lift wait. A 2% reduction saves about 7 seconds on that stretch. Across 30 deliveries in a shift, the saving approaches 4 minutes, and the larger gain is variance: fewer 12-minute searches for a tower entrance. Last-leg consistency protects the delivery promise more than average speed does.</p>
-<p>The comparison is static map routing plus partner memory. Experienced partners learn complexes by repetition, and that knowledge leaves with partner churn and never reaches a new partner. Learned paths store the knowledge in the system, where every partner assigned to the complex receives it. A companion Swiggy post the same day covers points of interest for hyperlocal delivery, the data layer that records gates, entries, and landmarks a pin alone cannot express.</p>
-<p>The hard question is trace quality. Phone location signals drift indoors and between towers, and a partner&#x27;s detour for a personal reason becomes training data. Cleaning and grouping carry the defence: many traces vote, representative paths reflect the common route, and outlier traces lose influence in the group. Privacy handling for location history also matters, since traces describe partner movement patterns. The reachable sources describe cleaning and grouping without detailing retention rules, so retention stays an open item for any team copying the design.</p>
-<p>The measures to watch are last-leg time by complex, path-following rates, and delivery time variance in large residential areas. A system that only helps already-fast complexes adds little. Gains in the slowest complexes are the result that counts.</p>
-<p>Source: <a href="https://medium.com/@shrijalkumarjaiswal/how-food-delivery-platforms-like-swiggy-and-zomato-use-graph-algorithms-for-delivery-routing-8c221c059530">Secondary summary of Swiggy&#x27;s Beyond the Map post</a></p>
+<ul>
+<li>On May 25, 2026, Swiggy published routing for the stretch after navigation ends at a complex gate.</li>
+<li>Gates, internal roads, towers, and parking hold much delivery time variance in dense Indian complexes.</li>
+<li>In an experiment, 92% of suggested paths were followed within 50 metres; last-leg time fell 2% (secondary-summary figures; primary post unreachable in December 2026).</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Traces are recorded paths of completed deliveries from partner phone location signals.</li>
+<li>The system cleans traces, groups similar paths, and picks representative routes per complex.</li>
+<li>New deliveries get the learned path, then add their trace to the history.</li>
+<li>Complexes with no history get map routing, so dense complexes learn fastest.</li>
+<li>Source: <a href="https://medium.com/@shrijalkumarjaiswal/how-food-delivery-platforms-like-swiggy-and-zomato-use-graph-algorithms-for-delivery-routing-8c221c059530">Secondary summary of Swiggy&#x27;s Beyond the Map post</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>Forecasting with foundation models: pretrained time-series models at work</h3>
-<p>Demand forecasting for one small store covered the signals and the error measures. This piece covers a newer modelling choice: a pretrained time-series foundation model that forecasts series it never trained on.</p>
-<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-06.html">June 2024 edition: demand forecasting for one small store</a></p>
-<p>A time series is a sequence of measurements over time, such as hourly orders at one store. Classical forecasting trains one model per series, or one model per group of similar series, on that series&#x27; own history. A foundation model trains once on a large corpus of many series and then forecasts new series directly. Forecasting a series the model never saw, with no retraining, is called zero-shot forecasting.</p>
-<p>TimesFM, Google&#x27;s time-series foundation model, shows the mechanics. The model splits a series into patches of 32 time steps and treats each patch as one token, the same unit idea language models use for words. A causal transformer then predicts future patches from past patches, where causal means each prediction uses only earlier values. Pretraining used about 100 billion time points drawn from retail, finance, weather, energy, and synthetic data, across granularities from minutes to months. The model internalizes common shapes: daily cycles, weekly cycles, trends, and seasonal rises.</p>
-<p>Covariates enter through a side layer. A covariate is an external signal that helps explain the series, such as a promotion flag or rainfall. TimesFM supports two modes. In one mode, a linear regression on covariates fits first and the foundation model forecasts the residuals, the part the linear model missed. In the other mode, the foundation model forecasts first and the linear layer adjusts the residuals. Instamart used the covariate setup for orders-per-day forecasting and the plain zero-shot setup for warehouse group SKUs.</p>
-<p>The flow of one forecast looks like this.</p>
-<pre><code>Store series history enters as patches of 32 steps
-  -&gt; Model reads the patches with causal attention
-  -&gt; Model generates future patches for the forecast horizon
-  -&gt; Covariate layer adjusts for promotions, events, and weather
-  -&gt; Forecast disaggregates to the level planners consume
-  -&gt; Actual demand returns and error feeds model selection</code></pre>
-<p>The diagram shows where local knowledge enters. The pretrained model supplies general temporal patterns. The covariate layer and the disaggregation step supply local facts. A zero-shot forecast with no local layer still misses a store&#x27;s promotion calendar.</p>
-<p>A worked example shows the zero-shot value. The numbers in this example are illustrative. A new dark store opens with 10 days of order history. A per-series model has 10 daily points and cannot estimate a weekly cycle. A foundation model has seen weekly cycles across millions of retail series, so its first forecast already carries a weekend lift shape, scaled to the store&#x27;s early level. The forecast stays rough on level, since 10 days cannot pin the store&#x27;s true demand, and it beats a flat average from day one.</p>
-<p>The comparison is training a deep model per use case, such as a Temporal Fusion Transformer fitted on company data. A fitted model learns company-specific patterns and needs enough history per series. A foundation model trades some local fit for immediate coverage and lower training cost. Instamart&#x27;s production result gives the comparison a number: the foundation-model system improved orders-per-day WMAPE by 7.5% and halved runtime against its previous fitted system. WMAPE is weighted mean absolute percentage error, where errors count in proportion to volume.</p>
-<p>The hard question is when zero-shot forecasting fails. Series with strong local drivers the corpus never contained, such as a store beside a stadium with event-day spikes, need covariates or fine-tuning to capture the driver. Distribution shift also bites: a series whose behaviour changes regime, after a price reset or a competitor opening, breaks patterns the model treats as stable. The production answer is model selection per use case, with foundation models competing against fitted models on measured accuracy, and few-shot adaptation or fine-tuning as the next step where zero-shot falls short.</p>
-<p>The measures to watch are zero-shot against fitted-model accuracy by category, error on sparse series with short history, and runtime per forecast run. A foundation model earns its place when it wins on sparse series without losing on dense ones.</p>
-<p>Sources: <a href="https://medium.com/swiggy-bytes/instamarts-generative-ai-forecasting-scaling-from-flat-forecasts-to-deep-hierarchies-89357682fbb5">Swiggy Bytes, Instamart&#x27;s Generative AI Forecasting</a>, <a href="https://arxiv.org/abs/2310.10688">TimesFM paper</a></p>
-<h2>Research queue</h2>
 <ul>
-<li><a href="https://medium.com/swiggy-bytes/instamarts-generative-ai-forecasting-scaling-from-flat-forecasts-to-deep-hierarchies-89357682fbb5">Swiggy Bytes, Instamart&#x27;s Generative AI Forecasting</a> — de-biasing, group SKUs, and the dual-hierarchy design with production figures.</li>
-<li><a href="https://arxiv.org/abs/2310.10688">TimesFM paper</a> — patching, causal attention, and zero-shot evaluation for time-series foundation models.</li>
-<li><a href="https://medium.com/@shrijalkumarjaiswal/how-food-delivery-platforms-like-swiggy-and-zomato-use-graph-algorithms-for-delivery-routing-8c221c059530">Secondary summary of Swiggy&#x27;s Beyond the Map post</a> — the trace-grouping pipeline and experiment figures, pending a primary read.</li>
-<li><a href="https://arxiv.org/abs/1912.09363">Temporal Fusion Transformers paper</a> — the fitted-model baseline Instamart replaced for orders-per-day forecasting.</li>
-</ul>
-<h2>All sources</h2>
-<ul>
-<li><a href="https://medium.com/swiggy-bytes/instamarts-generative-ai-forecasting-scaling-from-flat-forecasts-to-deep-hierarchies-89357682fbb5">Swiggy Bytes, Instamart&#x27;s Generative AI Forecasting</a> — availability de-biasing, group SKUs, dual hierarchies, TimesFM usage, and the 21%, 38%, 24%, 7.5%, and 50% company figures.</li>
-<li><a href="https://medium.com/@shrijalkumarjaiswal/how-food-delivery-platforms-like-swiggy-and-zomato-use-graph-algorithms-for-delivery-routing-8c221c059530">Secondary summary of Swiggy&#x27;s Beyond the Map post</a> — trace collection, cleaning, grouping, representative paths, and the 92% and 2% experiment figures.</li>
-<li><a href="https://arxiv.org/abs/2310.10688">TimesFM paper</a> — the foundation model architecture and pretraining corpus behind the Learn piece.</li>
+<li>A time series is measurements over time, such as hourly orders at one store.</li>
+<li>A foundation model trains once on many series, then forecasts new series with no retraining: zero-shot forecasting.</li>
+<li>TimesFM splits a series into patches of 32 steps, each treated as one token.</li>
+<li>A causal transformer predicts future patches from past patches only.</li>
+<li>Pretraining used about 100 billion time points from retail, finance, weather, energy, and synthetic data.</li>
+<li>Covariates, such as promotions or rainfall, adjust the forecast through a side layer.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-06.html">June 2024 edition: demand forecasting for one small store</a></li>
+<li>Source: <a href="https://medium.com/swiggy-bytes/instamarts-generative-ai-forecasting-scaling-from-flat-forecasts-to-deep-hierarchies-89357682fbb5">Swiggy Bytes</a>, <a href="https://arxiv.org/abs/2310.10688">TimesFM paper</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seattle deactivation rights | Back to the Basics</title>
-<meta name="description" content="January 2025 covers a deactivation law taking effect in Seattle in the United States, contractor enforcement restarting in the Netherlands…">
+<meta name="description" content="Seattle, the Netherlands, and Indian critical logistics.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-01.html">
 <meta property="og:title" content="Seattle deactivation rights | Back to the Basics">
-<meta property="og:description" content="January 2025 covers a deactivation law taking effect in Seattle in the United States, contractor enforcement restarting in the Netherlands…">
+<meta property="og:description" content="Seattle, the Netherlands, and Indian critical logistics.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-01.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Seattle deactivation rights, Dutch contractor enforcement, and Shadowfax buys CriticaLog — January 2025", "description": "January 2025 covers a deactivation law taking effect in Seattle in the United States, contractor enforcement restarting in the Netherlands…", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2025-01.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2025-01.html", "datePublished": "2025-01-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Seattle deactivation rights, Dutch contractor enforcement, and Shadowfax buys CriticaLog — January 2025", "description": "Seattle, the Netherlands, and Indian critical logistics.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2025-01.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2025-01.html", "datePublished": "2025-01-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,93 +37,58 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>Seattle deactivation rights, Dutch contractor enforcement, and Shadowfax buys CriticaLog — January 2025</h1>
-<p>January 2025 covers a deactivation law taking effect in Seattle in the United States, contractor enforcement restarting in the Netherlands, and an Indian logistics company buying critical-delivery capability.</p>
-<p>This is a backfill edition, researched in December 2026 from primary sources published in January 2025.</p>
+<p>Seattle, the Netherlands, and Indian critical logistics.</p>
+<p><em>Backfill edition, researched December 2026.</em></p>
 <h2>This month&#x27;s stories</h2>
 <h3>1. Seattle makes deactivation a documented process with deadlines</h3>
-<p>Seattle&#x27;s App-Based Worker Deactivation Rights Ordinance took effect on January 1, 2025. A network company that deactivates a covered app-based worker must follow a written policy, give notice before most deactivations, share the records behind the decision, and run an internal challenge process. The worker gets 14 days&#x27; notice of an impending deactivation, except in cases of egregious misconduct. The company also pays the city a 10-cent fee for each covered order or service (official figures, City of Seattle).</p>
-<p>Deactivation means a permanent or temporary block on a worker&#x27;s ability to perform services through an app. A network company is the platform that connects workers with customers, such as a food delivery marketplace. The Office of Labor Standards, or OLS, is the Seattle city office that enforces the ordinance. Egregious misconduct covers serious conduct where waiting 14 days would create a safety or legal risk, and the ordinance keeps a faster path for those cases.</p>
-<p>The engineering change sits in the account system. A deactivation used to be a status flip with a free-text reason. The ordinance turns it into a state machine with dated steps. The system needs reason codes tied to the written policy, an evidence packet assembled from trip records and customer reports, a notice step that starts the 14-day clock, and a challenge queue with its own deadlines. A worker has 90 days from notice to challenge through the company&#x27;s internal procedure. After the company&#x27;s initial response, or 14 days after the challenge is submitted, the worker may bring a private lawsuit. Each of those dates has to be computed, stored, and shown to the worker in the app.</p>
-<p>Enforcement also has two phases, and the dates matter for system design. From January 1, 2025 to May 31, 2027, OLS enforces procedure only: whether the company gave notice, shared records, and followed the required steps. OLS may not judge whether the reason for a deactivation was permissible during that window. From June 1, 2027, OLS may investigate the reason itself. Administrative rules took effect on June 24, 2025, and covered companies report aggregated records to OLS quarterly, starting July 31, 2025. A reporting pipeline therefore belongs in the same build as the challenge queue.</p>
-<p>The flow of one deactivation under the ordinance looks like this.</p>
-<pre><code>Risk system flags a worker under a written policy reason code
-  -&gt; Company assembles the evidence packet from trip and report records
-  -&gt; Worker receives notice and access to the substantiating records
-  -&gt; 14-day notice clock runs, except egregious misconduct cases
-  -&gt; Deactivation takes effect, or the worker challenges within 90 days
-  -&gt; Company answers the challenge, and the worker may then sue
-  -&gt; Aggregated records go to OLS in the quarterly report</code></pre>
-<p>The diagram shows two clocks running at once. One clock governs the worker&#x27;s case. The other governs the company&#x27;s reporting duty to the city. Both clocks read from the same event log, so the event log has to be complete and tamper-evident.</p>
-<p>A worked example puts a price on the fee. A platform completing 1,000 covered orders a day in Seattle owes the city $100 a day in fees, which comes to about $3,000 over a 30-day month. The fee is small next to order revenue. The larger cost is the build: policy versioning, evidence assembly, notice delivery in the worker&#x27;s language, challenge handling, and quarterly reporting. Platforms that already keep structured trip records reuse them. Platforms that store deactivation reasons as free text rebuild that layer first.</p>
-<p>Compare the alternatives. At-will deactivation costs nothing to build and leaves the worker with no records and no appeal. Employment-style discipline, with warnings and hearings, costs the most and treats the worker as an employee in process while the contract says contractor. Seattle chose a middle design: contractor status stays, and the process around removal becomes documented and reviewable.</p>
-<p>The hard question is the safety case. A worker accused of threatening a customer cannot keep receiving offers for 14 days. The ordinance answers with the egregious misconduct exception, which allows faster action. The system design answer is a separate interim state: offers stop at once, the evidence packet still assembles, and the challenge clock still runs. Speed and documentation then hold at the same time.</p>
-<p>The measures to watch are challenge volumes and reversal rates once companies publish them, OLS complaint counts during the procedure-only window, and the first reason-based investigations after June 1, 2027.</p>
-<p>Source: <a href="https://news.seattle.gov/2025/01/06/seattle-app-based-worker-deactivation-rights-ordinance-provides-new-worker-protections/">City of Seattle, App-Based Worker Deactivation Rights Ordinance</a></p>
+<ul>
+<li>Seattle&#x27;s deactivation ordinance took effect January 1, 2025; written policy, 14 days&#x27; notice, shared records, and a challenge process are required.</li>
+<li>Egregious misconduct allows faster safety action.</li>
+<li>Fee: 10 cents per covered order (official figures, Seattle); 1,000 daily orders cost $100 daily, about $3,000 monthly.</li>
+<li>Challenge window: 90 days; suit after the response, or 14 days after filing.</li>
+<li>Office of Labor Standards (OLS): procedure only until May 31, 2027; reasons from June 1, 2027. Rules took effect June 24, 2025; quarterly reporting starts July 31, 2025.</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Reason codes, evidence packets, notice clocks, challenge queue.</li>
+<li>Interim state stops offers; evidence and challenge clocks run.</li>
+<li>One tamper-evident log feeds cases and reports.</li>
+<li>Source: <a href="https://news.seattle.gov/2025/01/06/seattle-app-based-worker-deactivation-rights-ordinance-provides-new-worker-protections/">Seattle</a>; <a href="http://seattle.gov/laborstandards/ordinances/app-based-worker-ordinances/app-based-worker-deactivation-rights-ordinance?hss_channel=fbp-100733298258172">ordinance</a>; <a href="http://clerk.seattle.gov/~archives/Ordinances/Ord_126878.pdf">code</a></li>
+</ul>
 <h3>2. The Netherlands restarts contractor enforcement, and practice decides</h3>
-<p>The Netherlands lifted its enforcement moratorium on bogus self-employment on January 1, 2025. The Dutch Tax Authorities can again impose payroll tax assessments where a worker labelled self-employed works in practice as an employee. Assessments reach back to January 1, 2025. Reports through 2025 describe a soft-landing year with back-assessments and no routine fines, with culpability fines following from 2026 (reported figures from tax advisories; the enforcement restart itself is official).</p>
-<p>Bogus self-employment, called schijnzelfstandigheid in Dutch, means a worker formally engaged as a freelancer whose actual working relationship has the characteristics of employment. The Wet DBA is the Dutch act that governs how the tax authorities assess employment relationships. It has been in force since May 1, 2016, with enforcement largely suspended under the moratorium until this year. The assessment is holistic: the authorities weigh all facts and circumstances, including the nature of the work, the level of control, financial risk, and organisational integration. The Supreme Court set that framework in the Deliveroo judgment of March 24, 2023, involving a food delivery platform&#x27;s riders.</p>
-<p>For delivery platforms, the test reads the app. Instructions sent to riders, fixed shifts set by the platform, penalties for refusing offers, and integration into the platform&#x27;s organisation all point toward employment. A contract that calls the rider independent carries little weight against those facts. The engineering consequence is an evidence problem. A platform that wants to defend contractor status needs logs showing real freedom: offers refused without penalty, hours chosen by the rider, work for multiple platforms, and prices the rider can influence. A platform that cannot produce those logs holds a weak file.</p>
-<p>The flow of one assessment looks like this.</p>
-<pre><code>Tax authority opens a review of a platform&#x27;s rider arrangements
-  -&gt; Reviewers read actual practice: instructions, shifts, penalties, integration
-  -&gt; Holistic test weighs every factor, with no single factor decisive
-  -&gt; Relationship reclassified as employment where control dominates
-  -&gt; Payroll tax assessment issues, reaching back to January 1, 2025
-  -&gt; Platform pays wage tax and social contributions, and redesigns the model</code></pre>
-<p>The diagram shows where the exposure builds. Every month of misclassified work adds to the assessment, so the cost of waiting grows while the review runs.</p>
-<p>A worked example shows the scale. The explanatory memorandum to the government&#x27;s later classification bill estimated about 200,000 people in the Netherlands working as pseudo-self-employed (official estimate reported by tax advisories). A delivery platform with 1,000 riders reclassified for one year owes a year of wage tax and social contributions on those riders&#x27; pay. The exact bill depends on pay levels and rates. The structure is the lesson: the assessment prices the whole period since January 1, 2025, and the platform redesigns its rider model under time pressure.</p>
-<p>Compare the alternatives. Employing riders directly costs payroll taxes and social contributions from day one, and buys certainty. Keeping contractors with genuine freedom, real refusal rights, and rider-set availability keeps the contractor model defensible and gives up scheduling control. Keeping contractors with employee-style control and contractor paperwork is the combination the restarted enforcement targets.</p>
-<p>The hard question is what a platform changes first. Contract language is the cheapest edit and the weakest defence, because the test reads practice. The stronger edits are operational: remove penalties for refused offers, let riders set availability without fixed shifts, and record those freedoms in logs an auditor can read. Later in 2025 the government submitted a classification bill with a legal presumption of employment at hourly pay of 36 euros or less, excluding value-added tax. That bill was still a proposal at the end of 2025, so the holistic court framework remained the operative test through the year. Legal counsel should confirm the current status before any platform acts on this summary.</p>
-<p>The measures to watch are the first published assessments against delivery platforms, court rulings applying the holistic test to app-based work, and the classification bill&#x27;s progress through parliament.</p>
-<p>Source: <a href="https://www.eversheds-sutherland.com/en/iraq/insights/netherlands-tax-blog-tax-developments-self-employed-persons">Eversheds Sutherland, Netherlands tax developments for self-employed persons</a></p>
+<ul>
+<li>Bogus self-employment (schijnzelfstandigheid) moratorium ended January 1, 2025; assessments reach back to January 1, 2025.</li>
+<li>Soft-landing 2025: no routine fines; culpability fines from 2026 (reported, tax advisories).</li>
+<li>Wet DBA dates from May 1, 2016; Deliveroo judgment: March 24, 2023.</li>
+<li>Holistic test: work, control, financial risk, integration. Official estimate: about 200,000 pseudo-self-employed people.</li>
+<li>2025 bill: presumed employment at 36 euros hourly or less, excluding value-added tax; still proposed at year-end.</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>App instructions, fixed shifts, refusal penalties indicate employment.</li>
+<li>Contract wording matters little against practice.</li>
+<li>Log penalty-free refusals, rider-chosen hours, multi-platform work.</li>
+<li>Source: <a href="https://www.eversheds-sutherland.com/en/iraq/insights/netherlands-tax-blog-tax-developments-self-employed-persons">Eversheds</a></li>
+</ul>
 <h3>3. Shadowfax buys critical-logistics capability instead of building it</h3>
-<p>Shadowfax, an Indian last-mile logistics company based in Bengaluru, acquired CriticaLog on January 27, 2025. The financial terms were not disclosed. CriticaLog, founded in 2013, runs critical logistics for industry verticals that need customised, time-sensitive handling, with faster pickup and distribution in Tier I and Tier II cities in India. Shadowfax said the buyout extends its customised delivery services for high-value items to more pin codes (company statements reported by Inc42).</p>
-<p>Critical logistics covers shipments where failure costs far more than the delivery fee: medical supplies, automotive parts that stop a production line, high-value electronics, and documents with legal deadlines. Tier I cities are India&#x27;s largest metropolitan markets, and Tier II cities are the next tier of large regional cities. A pin code is an Indian postal code area, and pin code coverage is the standard way Indian logistics companies state reach.</p>
-<p>The mechanism here is buy against build. A general last-mile network optimises for volume and cost per parcel. Critical logistics runs on different assets: vetted handling procedures, chain-of-custody records, dedicated vehicles, escalation desks, and client relationships built over years. Building those assets takes years of operating history that a buyer cannot compress. Shadowfax bought the operating history. The acquired capability then sells through Shadowfax&#x27;s larger network, and Shadowfax&#x27;s existing clients gain a premium tier without a second vendor.</p>
-<p>Shadowfax&#x27;s own numbers show why the timing works. In the financial year 2024, Shadowfax reported operating revenue of Rs 1,884.8 crore, about $217 million at 87 rupees to the dollar, up 33.19% year on year, with its net loss down about 92% to Rs 11.8 crore (company figures reported by Inc42). A company near break-even with growing revenue can fund an acquisition and the integration work behind it. The undisclosed price is a real limit on this story: readers cannot judge whether the capability came cheap or dear, and this edition states that limit plainly.</p>
-<p>The flow of one critical shipment on the combined network looks like this.</p>
-<pre><code>Client books a time-critical shipment with handling requirements
-  -&gt; Critical-logistics desk validates packaging and custody steps
-  -&gt; Dedicated pickup runs on the promised window
-  -&gt; Custody scans record every handover on the route
-  -&gt; Line-haul moves on the wider Shadowfax network
-  -&gt; Delivery completes with signature and custody record closed</code></pre>
-<p>The diagram shows the split of labour. The specialist layer owns the promises and the custody record. The general network owns reach and line-haul density.</p>
-<p>A worked example shows the economics. A hospital network shipping laboratory samples between cities pays for a missed pickup in delayed diagnoses, so it buys guaranteed windows and custody records at a premium per shipment. A general parcel network selling the same lane by weight earns less per shipment and carries none of the custody cost. The premium tier works when the client&#x27;s cost of failure stays high and the specialist volume stays dense enough in each city to keep dedicated capacity busy.</p>
-<p>Compare the alternatives. Building a critical-logistics unit inside Shadowfax would take years of client-by-client trust building. Partnering with an independent specialist keeps the capability at arm&#x27;s length and splits the margin. Buying the specialist outright, the path Shadowfax took, trades an undisclosed purchase price for immediate clients, procedures, and staff.</p>
-<p>The hard question is integration. Critical logistics sells reliability, and reliability lives in procedures and people. If the acquired team&#x27;s procedures get folded into general parcel operations, the premium product thins out. The measures to watch are whether CriticaLog&#x27;s service levels hold after integration, whether Shadowfax reports critical-logistics revenue separately, and whether high-value clients expand volume on the combined network.</p>
-<p>Source: <a href="https://inc42.com/buzz/shadowfax-buys-logistics-startup-criticalog-to-expand-offerings/">Inc42, Shadowfax buys logistics startup CriticaLog</a></p>
+<ul>
+<li>Bengaluru&#x27;s Shadowfax acquired CriticaLog January 27, 2025; terms undisclosed.</li>
+<li>CriticaLog (founded 2013) handles time-sensitive Tier I and Tier II shipments in India.</li>
+<li>High-value customised delivery extends to more pin codes (company statements, via Inc42).</li>
+<li>Critical logistics: medical supplies, production-stopping parts, high-failure-cost shipments.</li>
+<li>Financial year 2024 revenue: Rs 1,884.8 crore, about $217 million at 87 rupees per dollar, up 33.19%; net loss fell about 92% to Rs 11.8 crore (company figures, via Inc42).</li>
+<li>Source: <a href="https://inc42.com/buzz/shadowfax-buys-logistics-startup-criticalog-to-expand-offerings/">Inc42</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>Precomputed travel-time grids: answering routing questions from a table</h3>
-<p>Delivery systems ask the same travel-time question millions of times a day. How long does the trip from this store to that address take. A routing engine answers by searching the road network, and that search typically takes over 100 milliseconds (company figure, DoorDash). Dispatch, search ranking, and fee estimation need answers faster than that, at far higher volume. Precomputation moves the work offline: compute the answers once for a grid of places, store them in a table, and answer each live request with a lookup.</p>
-<p>A travel-time grid divides the service area into cells, usually hexagons, and stores the travel time and distance between cell centres. The October 2024 edition covered how hexagonal grids index a city. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-10.html">October 2024 edition: hexagonal grids and spatial indexing</a> This piece covers the next step: why systems precompute the matrix between cells, and how the table stays fresh enough to trust.</p>
-<p>The naive alternative, straight-line distance, answers in about 2 milliseconds and errs badly, because roads bend, rivers block, and one-way systems force detours. A live routing engine answers accurately and slowly. The grid sits between them: routing-engine quality computed in advance, lookup speed at request time. DoorDash published its production version of this design in March 2025, and the March 2025 edition covers that system with its measured accuracy. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-03.html">March 2025 edition: DoorDash Geo-Grid-Cache</a></p>
-<p>The cost of precomputation grows with the square of the cell count, because every cell pairs with every other cell. A city grid of 10,000 cells holds about 100 million pairs. Finer cells sharpen accuracy and multiply the table. Production systems answer with tiers: fine cells for short trips, coarse cells for long trips, and the lookup picks the finest tier available for the distance asked. Storage stays bounded, and short trips, where a few minutes of error change the promise, get the sharpest cells.</p>
-<p>Freshness is the second cost. A precomputed table describes the road network and traffic pattern at build time. Roads close, new housing estates open, and traffic shifts by hour and season. Systems handle this in three ways. The table rebuilds on a schedule, so map changes enter within days. The stored times use average traffic, and a live correction layer adjusts for current conditions where the decision needs it. Requests that miss the table, for new areas or unusual pairs, fall back to the live routing engine. Each choice trades compute cost against error, and the rebuild schedule is the dial that sets the trade.</p>
-<p>The flow of one lookup looks like this.</p>
-<pre><code>Request arrives with an origin and a destination
-  -&gt; System maps each point to its grid cell
-  -&gt; Lookup reads the precomputed time for the cell pair
-  -&gt; Finest available tier answers, coarse tiers cover long trips
-  -&gt; Cache miss falls back to the live routing engine
-  -&gt; Answer returns in milliseconds for dispatch and pricing</code></pre>
-<p>The diagram shows why the table wins on latency. The expensive search happened hours earlier, in batch, where compute is cheap and parallel. The live path only reads.</p>
-<p>A worked example shows the scale trade. A dispatch run scoring 1,000 candidate rider and order pairs needs 1,000 travel times. Live routing at 100 milliseconds each, run in sequence, takes 100 seconds, far past the decision deadline. Parallel calls cut the wall-clock time and multiply engine cost. Grid lookups at a few milliseconds each finish inside the run&#x27;s budget with room to spare. The accuracy cost is real: cell centres stand in for exact addresses, so the table&#x27;s answer carries a few percent of error against a live route. Dispatch tolerates that error at the scoring stage, where candidates are ranked, and reserves live routing for the final chosen routes.</p>
-<p>The measures to watch in any precomputed system are lookup latency at peak, deviation against realised travel times, cache hit rate by tier, rebuild cadence, and the share of requests falling back to live routing. A rising fallback share signals a grid that no longer matches the city.</p>
-<p>Source: <a href="https://careersatdoordash.com/blog/doordash-fast-travel-estimates/">DoorDash Engineering, How DoorDash achieves fast travel estimates</a></p>
-<h2>Research queue</h2>
 <ul>
-<li><a href="http://clerk.seattle.gov/~archives/Ordinances/Ord_126878.pdf">Seattle Municipal Code Chapter 8.40</a> — the ordinance text behind the deactivation story, for readers who want the exact notice and records language.</li>
-<li><a href="https://careersatdoordash.com/blog/doordash-fast-travel-estimates/">DoorDash Engineering, How DoorDash achieves fast travel estimates</a> — the production travel-time grid, covered as a story in the March 2025 edition.</li>
-<li><a href="https://www.snowflake.com/en/blog/engineering/routing-inside-snowflake-h3-travel-time-matrix0">Snowflake, H3 travel-time matrices</a> — the same precompute pattern built as warehouse tables, with the freshness trade stated plainly.</li>
-</ul>
-<h2>All sources</h2>
-<ul>
-<li><a href="https://news.seattle.gov/2025/01/06/seattle-app-based-worker-deactivation-rights-ordinance-provides-new-worker-protections/">City of Seattle, deactivation ordinance announcement</a> — effective date, enforcement phases, and worker rights.</li>
-<li><a href="http://seattle.gov/laborstandards/ordinances/app-based-worker-ordinances/app-based-worker-deactivation-rights-ordinance?hss_channel=fbp-100733298258172">City of Seattle, ordinance page</a> — 10-cent fee, administrative rules date, and quarterly reporting.</li>
-<li><a href="https://www.eversheds-sutherland.com/en/iraq/insights/netherlands-tax-blog-tax-developments-self-employed-persons">Eversheds Sutherland, Netherlands tax developments</a> — moratorium end, holistic test, and the classification bill.</li>
-<li><a href="https://inc42.com/buzz/shadowfax-buys-logistics-startup-criticalog-to-expand-offerings/">Inc42, Shadowfax buys CriticaLog</a> — acquisition date, company statements, and Shadowfax financial figures.</li>
-<li><a href="https://careersatdoordash.com/blog/doordash-fast-travel-estimates/">DoorDash Engineering, fast travel estimates</a> — Learn piece source on precomputed travel-time grids.</li>
+<li>Dispatch needs travel times millions of times daily; live routing exceeds 100 milliseconds (company figure, DoorDash), while straight-line takes about 2 milliseconds with large errors.</li>
+<li>Precompute hexagonal cell-pair times; answer by lookup. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-10.html">October 2024 edition: hexagonal grids and spatial indexing</a></li>
+<li>Pairs grow with cell count squared: 10,000 cells, about 100 million pairs.</li>
+<li>Fine cells serve short trips; coarse cells serve long trips.</li>
+<li>Scheduled rebuilds keep tables fresh; misses use live routing.</li>
+<li>Scoring 1,000 pairs live takes 100 seconds sequentially; lookups fit the budget. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-03.html">March 2025 edition: DoorDash Geo-Grid-Cache</a></li>
+<li>Source: <a href="https://careersatdoordash.com/blog/doordash-fast-travel-estimates/">DoorDash</a>; <a href="https://www.snowflake.com/en/blog/engineering/routing-inside-snowflake-h3-travel-time-matrix0">Snowflake</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>

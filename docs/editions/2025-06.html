@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amazon maps 2.8 million addresses | Back to the Basics</title>
-<meta name="description" content="June 2025 covers Amazon mapping apartment entrances with generative AI, ShipBob consolidating parcels past carrier zones, and Amazon entering 10-minute…">
+<meta name="description" content="June 2025: Amazon maps entrances, ShipBob skips zones, Amazon Now launches in India.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-06.html">
 <meta property="og:title" content="Amazon maps 2.8 million addresses | Back to the Basics">
-<meta property="og:description" content="June 2025 covers Amazon mapping apartment entrances with generative AI, ShipBob consolidating parcels past carrier zones, and Amazon entering 10-minute…">
+<meta property="og:description" content="June 2025: Amazon maps entrances, ShipBob skips zones, Amazon Now launches in India.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-06.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Amazon maps 2.8 million apartment addresses and ShipBob skips zones — June 2025", "description": "June 2025 covers Amazon mapping apartment entrances with generative AI, ShipBob consolidating parcels past carrier zones, and Amazon entering 10-minute…", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2025-06.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2025-06.html", "datePublished": "2025-06-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Amazon maps 2.8 million apartment addresses and ShipBob skips zones — June 2025", "description": "June 2025: Amazon maps entrances, ShipBob skips zones, Amazon Now launches in India.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2025-06.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2025-06.html", "datePublished": "2025-06-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,96 +37,56 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>Amazon maps 2.8 million apartment addresses and ShipBob skips zones — June 2025</h1>
-<p>June 2025 covers Amazon mapping apartment entrances with generative AI, ShipBob consolidating parcels past carrier zones, and Amazon entering 10-minute delivery in India.</p>
-<p>This is a backfill edition, researched in December 2026.</p>
-<h2>This month&#x27;s stories</h2>
-<p>June carries three stories. One fixes the last hundred metres of an address. One rebuilds the middle of a parcel journey. One opens a new quick commerce network.</p>
+<p>June 2025: Amazon maps entrances, ShipBob skips zones, Amazon Now launches in India.</p>
+<p><em>Backfill edition, researched in December 2026.</em></p>
+<h2>This month</h2>
 <h3>1. Amazon Wellspring maps entrances, parking, and mailrooms for 2.8 million addresses</h3>
-<p>On June 11, 2025, Amazon, a United States commerce and logistics company, announced Wellspring, a generative AI mapping system for delivery locations. Wellspring identifies which building an apartment address belongs to, where a driver should park, which entrance to use, and where the shared mailroom sits. Amazon states the system mapped more than 2.8 million apartment addresses to their buildings across more than 14,000 complexes, and identified convenient parking at 4 million addresses. Those are company figures from Amazon&#x27;s announcement.</p>
-<p>The system fuses dozens of data sources. Satellite imagery, road networks, and building footprints describe the physical layout. Customer instructions, prior delivery records, proof-of-delivery photos, and street imagery describe how deliveries actually happened at each address. Generative AI here means models that produce structured descriptions from mixed inputs, in this case a delivery map of a complex from images, geometry, and delivery history.</p>
-<p>The problem Wellspring attacks is the gap between a postal address and a delivery point. A large apartment complex holds many buildings behind one street address. A driver with a pin at the complex gate still has to find the right building, a legal parking spot, and the mailroom. Each search costs minutes, and failed searches become failed deliveries. The mapped average works out to about 200 apartment addresses per complex across the 14,000 complexes, so each corrected complex removes the same search from hundreds of future deliveries.</p>
-<p>The flow of one delivery under Wellspring looks like this.</p>
-<pre><code>Customer orders to an apartment address in a large complex
-  -&gt; Wellspring record resolves the address to a building and entrance
-  -&gt; Driver app shows the parking spot and mailroom for that building
-  -&gt; Driver parks once and walks the mapped route to the mailroom
-  -&gt; Delivery completes at the shared point the residents use
-  -&gt; Proof-of-delivery photo feeds the next mapping update</code></pre>
-<p>The diagram shows the map learning from deliveries. Each completed delivery adds photo and location evidence. The record improves with use, and the improvement compounds across every later order to the same complex.</p>
-<p>Amazon paired Wellspring with a demand forecasting model in the same announcement. The model predicts what customers will want, where, and when, for hundreds of millions of products per day. It adds time-bound signals such as weather and holiday schedules to sales history. Amazon states the model contributed to a 10% improvement in long-term national forecasts for deal events and a 20% improvement in regional forecasts for millions of popular items. Those are company figures, and Amazon does not disclose the baseline method behind the percentages. Operations networks in the United States, Canada, Mexico, and Brazil were already using the model at announcement.</p>
-<p>The two systems meet at the doorstep. Forecasting decides which products sit near a customer before the order. Wellspring decides where the driver stops after the order. Forecast error shows up as a longer shipping promise. Mapping error shows up as minutes lost inside a complex. Both errors cost the same currency: delivery time.</p>
-<p>The comparison is address cleaning by rules. Rule-based systems standardize address text and match it to a geocode. They cannot see that building C has its own entrance on the side street, because that fact lives in imagery and delivery photos. Wellspring reads those sources directly. The cost is model risk: a wrong entrance inference sends every driver to the wrong door until delivery evidence corrects it, so the feedback loop from proof-of-delivery photos carries the correction load.</p>
-<p>The hard question is how a mapping model stays correct as buildings change. Entrances move during renovation, mailrooms relocate, and new complexes open with no delivery history. Amazon states Wellspring testing began in the United States in October 2024, and the June 2025 figures cover the tested footprint. Coverage beyond that footprint, correction rates, and time saved per stop are unstated in the announcement. The honest reading is a large mapped base with a working feedback loop, and unmeasured per-stop savings in public.</p>
-<p>The measures to watch are mapped address counts beyond the first 2.8 million, first-attempt delivery success in mapped complexes, and forecast improvement stated with a baseline. A mapping system earns trust when its corrections arrive faster than buildings change.</p>
-<p>Source: <a href="https://www.aboutamazon.com/news/operations/amazon-ai-innovations-delivery-forecasting-robotics">Amazon announcement of AI delivery and forecasting systems</a></p>
+<ul>
+<li>June 11, 2025: Amazon (United States commerce/logistics) announced Wellspring: generative artificial intelligence (AI) mapping building/parking/entrance/mailroom.</li>
+<li>Company figures: over 2.8 million addresses/14,000 complexes (about 200 each); parking, 4 million addresses. United States testing from October 2024.</li>
+<li>Per-stop time saved, correction rates unstated.</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Inputs: satellite/street imagery, roads, footprints, instructions, delivery records, proof-of-delivery photos. Output: structured complex map.</li>
+<li>Deliveries add evidence, improving records; wrong entrances repeat until corrected.</li>
+<li>Forecasting: want/place/time, hundreds of millions of products daily, weather/holiday signals. Company figures: +10% national deal-event/+20% regional forecast accuracy (millions of items), baseline undisclosed; United States/Canada/Mexico/Brazil use.</li>
+<li>Source: <a href="https://www.aboutamazon.com/news/operations/amazon-ai-innovations-delivery-forecasting-robotics">Amazon announcement</a></li>
+</ul>
 <h3>2. ShipBob zone skipping turns a fulfillment provider into a middle-mile carrier</h3>
-<p>On June 12, 2025, ShipBob, a United States fulfillment platform for ecommerce brands, launched zone skipping across the United States. Zone skipping consolidates parcels by destination region, line-hauls them on ShipBob trucks past intermediate carrier zones, and hands them to a last-mile carrier inside the destination region. A line haul is a scheduled truck run between two network points. A carrier zone is a distance-based pricing band: farther zones cost more per parcel.</p>
-<p>The mechanism runs on ShipBob&#x27;s hub-and-spoke network. Orders ship from spoke fulfillment centers to a nearby regional hub, an in-region sort center. Consolidation at the hub gives later and more frequent carrier pickups than each fulfillment center could support alone. ShipBob trucks then carry consolidated loads to the destination sortation center, where parcels sort again for last-mile carrier pickup. A Decision Engine evaluates inventory levels, shipment destination, and carrier performance to route orders through the network. The same trucks and lanes carry inventory for ShipBob&#x27;s Inventory Placement Program, which distributes merchant stock across regions.</p>
-<p>ShipBob&#x27;s own worked example shows the cost shape. Shipping 2,000 parcels individually at $10 each costs $20,000. A consolidated truckload to the destination region costs about $3,000, and regional delivery adds $7 per parcel, which is $14,000. The zone-skipped total is $17,000, a saving of $3,000 on the example, equal to 15% of the individual-shipping cost. Those are company example figures, stated to show the mechanism. Transit time on the same example falls from four or five days to about two or three days, because the consolidated load skips intermediate sortation stops. Trade reporting of the launch states ShipBob claims transit cuts of a full day on eligible lanes. That is a company claim reported secondhand, and lane-level results are unpublished.</p>
-<p>The flow of one zone-skipped order looks like this.</p>
-<pre><code>Customer orders from a merchant store
-  -&gt; Nearest spoke fulfillment center picks and packs the order
-  -&gt; Parcel moves to the regional hub and joins a consolidated load
-  -&gt; ShipBob truck line-hauls the load to the destination region
-  -&gt; Destination sort center sorts parcels for local carriers
-  -&gt; Last-mile carrier delivers at the regional rate</code></pre>
-<p>The diagram shows where the saving is made. The expensive national carrier leg shrinks to a regional leg. ShipBob absorbs the middle distance with its own trucks, where cost per parcel falls as the truck fills.</p>
-<p>The comparison is inventory placement. Placing stock in many regions shortens every parcel journey and needs enough merchant volume to justify split inventory. Zone skipping serves merchants with single-region stock: the inventory stays put, and parcels travel in bulk. ShipBob positions zone skipping as a complement to its placement program, using the same lanes. A merchant can start with zone skipping and add placement as volume grows.</p>
-<p>The hard question is consolidation delay. A truck leaves on a schedule, and parcels wait for the load. Waiting adds hours at the origin while skipped sortation saves days in transit. The trade works when regional volume fills trucks frequently. Thin lanes wait longer and gain less, which is why ShipBob&#x27;s routing logic selects eligible orders for zone skipping and leaves the rest on standard carrier routing. ShipBob states zone skipping does not affect order service level agreements, so the promise to the customer stays fixed while the route changes underneath.</p>
-<p>ShipBob published launch mechanics and example economics. Measured savings across merchants, damage-rate changes, and lane-level transit results are unpublished. Secondary profiles cite Inventory Placement Program figures of 3.5 to 2.8 days transit and 13% savings. Those figures trace to company claims repeated by third parties, and no primary ShipBob page opened for this edition states them, so they stay out of the story.</p>
-<p>The measures to watch are eligible-lane share, transit time against carrier-only routing, and merchant-published savings. A middle-mile network earns its trucks when density keeps them full.</p>
-<p>Sources: <a href="https://www.shipbob.com/blog/zone-skipping/">ShipBob zone skipping guide</a>, <a href="https://www.shipbob.com/press/">ShipBob press page, June 12, 2025 launch</a></p>
+<ul>
+<li>June 12, 2025: ShipBob (United States ecommerce fulfillment) launched zone skipping: regional consolidation, line-haul past carrier zones, local-carrier handoff.</li>
+<li>Line haul: scheduled truck run. Carrier zone: distance pricing band; farther costs more.</li>
+<li>Company example: 2,000 parcels×$10=$20,000 individually; truck about $3,000+$7/parcel regional ($14,000)=$17,000, saving $3,000 (15%); transit 4–5 days→about 2–3. Full-day lane-cut claim secondhand; measured savings unpublished.</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Spoke center packs→regional hub consolidates (later/frequent pickups)→truck to destination sort center→local carrier at regional rate.</li>
+<li>Decision Engine routes by inventory/destination/carrier performance; thin lanes stay standard. Lanes also carry Inventory Placement Program stock; service level agreements unchanged per ShipBob.</li>
+<li>Sources: <a href="https://www.shipbob.com/blog/zone-skipping/">ShipBob zone-skipping guide</a>, <a href="https://www.shipbob.com/press/">ShipBob press page</a></li>
+</ul>
 <h3>3. Amazon Now enters 10-minute delivery in three Bengaluru pin codes</h3>
-<p>On June 13, 2025, Amazon India launched Amazon Now, a 10-minute delivery service, in three pin codes in Bengaluru, India. The service runs inside the Amazon app as a dedicated section. It offers groceries and daily essentials from a curated selection, with no delivery fee on orders above Rs 199, about $2.34 at Rs 85 to one US dollar. Amazon had announced the pilot at its Smbhav event in December 2024.</p>
-<p>Amazon Now runs on micro-fulfillment centers, small urban sites that hold quick commerce stock near customers. The June launch was a pilot footprint: three pin codes in one city. The expansion pace changed the story within the year. Amazon stated in December 2025 that the service had reached 100 micro-fulfillment centers across Bengaluru, Delhi, and Mumbai ahead of the festive season, and that it would end the year at well over 300 centers, opening two a day. Those are company statements reported by the Press Trust of India. The December statement also describes a tiered promise: essentials in minutes, an additional 40,000 items in hours, more than a million items same day, and 4 million more the next day.</p>
-<p>The flow of one Amazon Now order looks like this.</p>
-<pre><code>Customer opens the Amazon Now section and builds a basket
-  -&gt; Serviceability check confirms the address sits inside a center radius
-  -&gt; Nearest micro-fulfillment center picks and packs the order
-  -&gt; Rider collects the sealed bag at the center
-  -&gt; Rider delivers inside the 10-minute promise
-  -&gt; Stock and demand data feed the next replenishment cycle</code></pre>
-<p>The diagram shows a separate network inside Amazon&#x27;s larger one. The 10-minute promise needs stock within riding distance, so Amazon Now centers hold a narrow, fast-moving assortment. Wider selection rides the slower tiers of the same app: hours, same day, next day. One app sells four speeds, and each speed has its own network behind it.</p>
-<p>The comparison is the incumbent scale Amazon entered against. Swiggy Instamart passed 1,000 dark stores across 124 cities in the March 2025 quarter, with Blinkit and Zepto operating dense networks in the same cities. Amazon Now at 300 centers across three cities by year end is a focused metro build against national networks. Density in three metros can still win orders where centers cluster, because the promise depends on distance to the nearest center.</p>
-<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-05.html">May 2025 edition: Instamart adds 316 dark stores in one quarter</a></p>
-<p>The hard question is what a late entrant gains from a narrow pilot. Three pin codes test the full loop at small cost: assortment choice, pick accuracy, rider supply, and repeat purchase. The December expansion to two openings a day shows Amazon read the pilot as a pass. What the public record still lacks is delivery-time distribution and unit economics. No source opened for this edition states Amazon Now&#x27;s on-time rate, average basket, or margin, so the story rests on network counts and the tiered promise design.</p>
-<p>The measures to watch are center counts by city, the minutes-tier assortment size, and any disclosed delivery-time performance. A minutes network proves itself on on-time rate at peak, and that number is still unpublished.</p>
-<p>Sources: <a href="https://yourstory.com/2025/06/amazon-enters-quick-commerce-with-amazon-now-pilot">YourStory report on the Amazon Now pilot</a>, <a href="https://trends.glance.com/newz/shp/India_News/IN/en/freepressjournal/f-ebdaa7ae0c-732aa68e-b84e-5041-a169-121c1a930b4c?summary=false&amp;byte=true&amp;utm_source=g&amp;utm_medium=v&amp;sr=Glance&amp;gpid=%24GPID&amp;sdkv=%24BUILD_VERSION&amp;gl_imp_id=%24IMP_ID&amp;media_version=7050505&amp;wpid=glc_387504&amp;country_code=PH&amp;isSupportPAW=true">Press Trust of India report of Amazon&#x27;s December 2025 statement</a></p>
+<ul>
+<li>June 13, 2025: Amazon India launched Amazon Now (10-minute groceries/essentials) in three Bengaluru, India pin codes; announced December 2024 (Smbhav).</li>
+<li>Free delivery above Rs199 (about $2.34 at Rs85/US dollar); micro-fulfillment centers near customers.</li>
+<li>Company statements (Press Trust of India): 100 centers (Bengaluru/Delhi/Mumbai) by December 2025, well over 300 year-end, two openings/day.</li>
+<li>Tiers: minutes essentials, 40,000 items in hours, over a million same-day, 4 million more next-day. On-time/basket/margin unpublished.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-05.html">May 2025 edition: Instamart adds 316 dark stores in one quarter</a></li>
+<li>Sources: <a href="https://yourstory.com/2025/06/amazon-enters-quick-commerce-with-amazon-now-pilot">YourStory pilot report</a>, <a href="https://trends.glance.com/newz/shp/India_News/IN/en/freepressjournal/f-ebdaa7ae0c-732aa68e-b84e-5041-a169-121c1a930b4c?summary=false&amp;byte=true&amp;utm_source=g&amp;utm_medium=v&amp;sr=Glance&amp;gpid=%24GPID&amp;sdkv=%24BUILD_VERSION&amp;gl_imp_id=%24IMP_ID&amp;media_version=7050505&amp;wpid=glc_387504&amp;country_code=PH&amp;isSupportPAW=true">Press Trust of India report</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>Assortment: choosing which items a small store stocks</h3>
-<p>A dark store holds a few thousand square feet and a 10-minute promise. It cannot stock a supermarket. Assortment is the choice of which items earn shelf space, and in a small store that choice decides most of the customer experience. An item missing from the shelf is an order the store cannot take.</p>
-<p>Each candidate item carries four numbers. Expected daily demand in the catchment. Margin per unit. Shelf space per unit, including the facing the picker needs. Waste risk, which matters for fresh goods with short shelf life. The store holds a fixed shelf budget, so every item admitted pushes another item out. Choosing the set that returns the most expected margin inside the budget is a knapsack problem: items have weights and values, the bag has a capacity, and the goal is the highest-value load that fits.</p>
-<p>Demand is local, so assortment is local. Flipkart Minutes, the quick commerce arm of Flipkart, an Indian ecommerce marketplace, states that its growth rests on localised, city-specific assortment strategies with real-time inventory planning. The company states fruits and vegetables made up 45% of every basket in 2025, sourced in part directly from more than 2,000 farmers. Those are company figures from Flipkart&#x27;s December 2025 release. A basket share near half tells the assortment system where shelf space earns its keep in that market: fresh produce first, then dairy, snacks, beverages, and home care.</p>
-<p>A worked example shows the knapsack trade. One shelf metre remains in a store. Three candidates compete for it. A spice blend sells 6 units a day at Rs 30 margin each, using the full metre. A snack bar sells 20 units a day at Rs 8 margin each, using the full metre. A regional pickle sells 4 units a day at Rs 40 margin each, using the full metre. Daily margin returns are Rs 180, Rs 160, and Rs 160. The spice blend wins the metre on margin alone. Then waste enters: the pickle keeps for months, the snack bar for weeks, and the spice blend for months. Waste risk barely separates them, so margin decides. Change one number and the answer flips: if the snack bar sells 25 units a day, its return rises to Rs 200 and it takes the metre. Assortment systems rerun this comparison per store as demand shifts.</p>
-<p>The flow of one assortment cycle looks like this.</p>
-<pre><code>Demand forecast estimates daily sales per item for the catchment
-  -&gt; Each item scores expected margin per unit of shelf space
-  -&gt; Selection fills the shelf budget with the highest-scoring set
-  -&gt; Must-stock essentials reserve space before scoring runs
-  -&gt; Store sells, and stockouts and waste record back per item
-  -&gt; Next cycle rescores items on observed demand</code></pre>
-<p>The diagram shows assortment as a loop. Forecasts propose, sales dispose. A stockout on a stocked item signals demand the forecast understated. Waste on a fresh item signals demand the forecast overstated. Both signals feed the next selection.</p>
-<p>Two constraints sit outside the margin score. Must-stock essentials, such as milk, bread, and common medicines where licensed, hold space because their absence loses whole baskets. Picking speed matters too: an item that pickers find slowly costs seconds on every order containing it, and seconds are the currency of a 10-minute promise. A high-margin item in a bad shelf position can lose to a lower-margin item on the main picking path.</p>
-<p>The comparison is a national assortment, one list for every store. A national list simplifies purchasing and warehouse replenishment. It wastes shelf space on items a catchment rarely buys and misses regional items a catchment buys daily. City-specific assortment costs more computation and more supplier variety. Flipkart&#x27;s stated design pays that cost, and its 45% fresh basket share shows why: fresh demand is regional in variety and timing.</p>
-<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: the dark store time budget</a></p>
-<p>The hard question is how a store stocks for demand it has never seen. A new store opens with demand estimates borrowed from similar catchments. Early sales then correct the estimates item by item. The risk window is the first weeks, when borrowed estimates misjudge local taste and fresh waste runs high. Small first orders of fresh items, fast rescoring, and conservative shelf shares for unproven items keep the learning cost bounded.</p>
-<p>The measures to watch are stockout rate on must-stock items, fresh waste as a share of fresh sales, and margin per shelf metre by store. An assortment system earns its shelf when those three improve together.</p>
-<p>Source: <a href="https://stories.flipkart.com/announcement/16-x-y-o-y-growth-in-orders-in-h2-2025-and-over-53-million-unique-visitors-flipkart-minutes-showcases-tremendous-growth-with-deepened-reach-into-30-new-cities-gen-z-led-the-platform-adoption-while-fruits-and-vegetables-accounted-for-45-of-every-basket">Flipkart Minutes 2025 growth release</a></p>
-<h2>Research queue</h2>
 <ul>
-<li><a href="https://www.aboutamazon.com/news/operations/amazon-ai-innovations-delivery-forecasting-robotics">Amazon announcement of AI delivery and forecasting systems</a> — Wellspring data sources and the forecasting model&#x27;s stated improvements.</li>
-<li><a href="https://www.shipbob.com/blog/zone-skipping/">ShipBob zone skipping guide</a> — hub-and-spoke mechanics and the Decision Engine&#x27;s inputs.</li>
-<li><a href="https://www.gadgets360.com/apps/news/bigbasket-launch-10-minute-food-delivery-across-india-march-2026-8641110">BigBasket BB Now food delivery report</a> — a June 2025 candidate held out by the three-story ceiling, worth a follow-up when outcome numbers publish.</li>
-<li><a href="https://stories.flipkart.com/announcement/16-x-y-o-y-growth-in-orders-in-h2-2025-and-over-53-million-unique-visitors-flipkart-minutes-showcases-tremendous-growth-with-deepened-reach-into-30-new-cities-gen-z-led-the-platform-adoption-while-fruits-and-vegetables-accounted-for-45-of-every-basket">Flipkart Minutes 2025 growth release</a> — city-specific assortment and basket composition figures.</li>
+<li>Few-thousand-sq-ft, 10-minute dark store cannot stock supermarket; assortment chooses shelf items.</li>
+<li>Per item: daily catchment demand, margin/unit, shelf space/unit, waste risk. Best margin within fixed shelf budget=knapsack problem (weights/values/capacity).</li>
+<li>Flipkart Minutes (Indian ecommerce marketplace Flipkart): city-specific assortment, real-time inventory. Company figures: fruits/vegetables 45% of 2025 baskets, partly 2,000+ farmers.</li>
+<li>One shelf metre: spice blend 6/day×Rs30=Rs180; snack bar 20×Rs8=Rs160; pickle 4×Rs40=Rs160. Snack bar 25/day=Rs200 wins.</li>
+<li>Must-stock essentials reserve space; slow picks cost seconds. Stockouts/waste rescore; new stores borrow similar-catchment estimates.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: the dark store time budget</a></li>
+<li>Source: <a href="https://stories.flipkart.com/announcement/16-x-y-o-y-growth-in-orders-in-h2-2025-and-over-53-million-unique-visitors-flipkart-minutes-showcases-tremendous-growth-with-deepened-reach-into-30-new-cities-gen-z-led-the-platform-adoption-while-fruits-and-vegetables-accounted-for-45-of-every-basket">Flipkart Minutes release</a></li>
 </ul>
-<h2>All sources</h2>
 <ul>
-<li><a href="https://www.aboutamazon.com/news/operations/amazon-ai-innovations-delivery-forecasting-robotics">Amazon announcement of AI delivery and forecasting systems</a> — Wellspring mapping counts, data sources, and forecast improvement figures.</li>
-<li><a href="https://www.shipbob.com/blog/zone-skipping/">ShipBob zone skipping guide</a> — consolidation mechanics, hub-and-spoke flow, and the worked cost example.</li>
-<li><a href="https://www.shipbob.com/press/">ShipBob press page</a> — the June 12, 2025 nationwide launch date.</li>
-<li><a href="https://yourstory.com/2025/06/amazon-enters-quick-commerce-with-amazon-now-pilot">YourStory report on the Amazon Now pilot</a> — the June 13, 2025 launch, three pin codes, and the Rs 199 threshold.</li>
-<li><a href="https://trends.glance.com/newz/shp/India_News/IN/en/freepressjournal/f-ebdaa7ae0c-732aa68e-b84e-5041-a169-121c1a930b4c?summary=false&amp;byte=true&amp;utm_source=g&amp;utm_medium=v&amp;sr=Glance&amp;gpid=%24GPID&amp;sdkv=%24BUILD_VERSION&amp;gl_imp_id=%24IMP_ID&amp;media_version=7050505&amp;wpid=glc_387504&amp;country_code=PH&amp;isSupportPAW=true">Press Trust of India report of Amazon&#x27;s December 2025 statement</a> — 100 centers, the 300-center year-end plan, and the tiered promise.</li>
-<li><a href="https://stories.flipkart.com/announcement/16-x-y-o-y-growth-in-orders-in-h2-2025-and-over-53-million-unique-visitors-flipkart-minutes-showcases-tremendous-growth-with-deepened-reach-into-30-new-cities-gen-z-led-the-platform-adoption-while-fruits-and-vegetables-accounted-for-45-of-every-basket">Flipkart Minutes 2025 growth release</a> — city-specific assortment, 45% fresh basket share, and farmer sourcing.</li>
+<li>Also tracked: <a href="https://www.gadgets360.com/apps/news/bigbasket-launch-10-minute-food-delivery-across-india-march-2026-8641110">BigBasket BB Now report</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>

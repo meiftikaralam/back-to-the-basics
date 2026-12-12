@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uber machine learning platform | Back to the Basics</title>
-<meta name="description" content="May 2024 covers Uber&#x27;s machine learning platform, a Minnesota pay floor built from miles and minutes, and a federal rule that treats buy-now-pay-later…">
+<meta name="description" content="May 2024 covers Uber&#x27;s machine learning platform, a Minnesota pay floor, and a federal buy-now-pay-later rule.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-05.html">
 <meta property="og:title" content="Uber machine learning platform | Back to the Basics">
-<meta property="og:description" content="May 2024 covers Uber&#x27;s machine learning platform, a Minnesota pay floor built from miles and minutes, and a federal rule that treats buy-now-pay-later…">
+<meta property="og:description" content="May 2024 covers Uber&#x27;s machine learning platform, a Minnesota pay floor, and a federal buy-now-pay-later rule.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-05.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Uber rebuilds its machine learning platform — May 2024", "description": "May 2024 covers Uber's machine learning platform, a Minnesota pay floor built from miles and minutes, and a federal rule that treats buy-now-pay-later…", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2024-05.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2024-05.html", "datePublished": "2024-05-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Uber rebuilds its machine learning platform — May 2024", "description": "May 2024 covers Uber's machine learning platform, a Minnesota pay floor, and a federal buy-now-pay-later rule.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2024-05.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2024-05.html", "datePublished": "2024-05-01", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,95 +37,59 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>Uber rebuilds its machine learning platform — May 2024</h1>
-<p>May 2024 covers Uber&#x27;s machine learning platform, a Minnesota pay floor built from miles and minutes, and a federal rule that treats buy-now-pay-later accounts as credit cards.</p>
-<p>This is a backfill edition, researched in December 2026.</p>
-<h2>This month&#x27;s stories</h2>
+<p>May 2024 covers Uber&#x27;s machine learning platform, a Minnesota pay floor, and a federal buy-now-pay-later rule.</p>
+<p><em>This is a backfill edition, researched in December 2026.</em></p>
+<h2>This month</h2>
 <h3>1. Uber&#x27;s Michelangelo platform carries 5,000 production models, and delivery runs on it</h3>
-<p>On May 2, 2024, Uber published an engineering post on Michelangelo, its centralized machine learning platform. Uber is a United States mobility and delivery company. The post reports about 400 active machine learning projects on the platform, more than 5,000 models in production, and 10 million real-time predictions per second at peak. These are company figures.</p>
-<p>ML means machine learning. A model is software that learns patterns from past data and applies them to new inputs. Uber uses models for arrival-time prediction, rider and driver matching, Eats ranking, and fraud detection. Every delivery decision in the app passes through models of this kind.</p>
-<p>The platform exists because the early approach stopped scaling. In 2015, scientists built models in notebooks and engineers built custom pipelines to deploy them. Each team solved training, deployment, and monitoring on its own. Michelangelo, launched in 2016, standardized the path from experiment to production.</p>
-<p>Three design choices carry the current version. Model iteration runs as code, so model changes get version control and code review like other software. Deep learning is a first-class citizen, with platform support for the large neural networks behind arrival-time prediction. Projects carry quality tiers, so high-impact models receive more investment and stricter monitoring than long-tail models.</p>
-<p>The feature store shows the scale of shared parts. Palette, the Michelangelo feature store, holds more than 20,000 features that teams reuse. A feature is one input signal, such as distance, time of day, or recent traffic speed. Shared features mean the arrival-time team and the matching team read the same traffic signal computed the same way.</p>
-<p>The control plane runs on the Kubernetes operator pattern. Kubernetes is a system that runs and coordinates software containers. The operator pattern lets the platform manage model projects, pipelines, and deployments as declared objects with a standard API. Teams declare the state they want. The platform works to reach it.</p>
-<p>The flow of one model change looks like this.</p>
-<pre><code>Scientist changes model code in the shared repository
-  -&gt; Code review checks the change like other software
-  -&gt; Platform trains the model on shared features from Palette
-  -&gt; Quality checks measure offline accuracy and data freshness
-  -&gt; Model deploys behind the production serving layer
-  -&gt; Monitoring watches prediction quality and triggers retraining</code></pre>
-<p>The diagram shows the platform bargain. Teams give up custom pipelines. In return they get training, serving, monitoring, and retraining as platform services. The arrival-time model DeepETA runs on this platform. It holds more than 100 million parameters and trained on more than one billion trips, in company figures. Deep learning adoption across Uber&#x27;s highest-tier models rose from near zero to more than 60% during the platform&#x27;s second phase.</p>
-<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: arrival-time prediction as a routing baseline plus a learned correction</a></p>
-<p>The hard question in this story is why platform work matters to a delivery reader. The answer sits in iteration speed. A better arrival-time model reaches production in days when training and serving are platform services. The same model takes months when a team builds its own pipeline first. Platform quality decides how fast delivery quality improves.</p>
-<p>The alternative is per-team tooling. Per-team tooling fits one team&#x27;s problem exactly and duplicates training, serving, and monitoring work across every team. Uber&#x27;s 2015 state shows where that path leads at scale. The platform trades exact fit for shared speed.</p>
-<p>The measures to watch are model count in production, predictions per second at peak, training jobs per month, and deep learning adoption in the highest tier. Uber reports more than 20,000 training jobs per month. A rising job count with flat model quality would signal churn. A rising job count with rising accuracy signals compounding improvement.</p>
-<p>Source: <a href="https://www.uber.com/ca/en/blog/from-predictive-to-generative-ai">Uber Michelangelo post</a></p>
+<ul>
+<li>May 2, 2024: Uber (United States mobility and delivery) published on Michelangelo, its machine learning (ML) platform.</li>
+<li>Company figures: about 400 active projects, over 5,000 production models, 10 million predictions per second at peak, over 20,000 training jobs monthly.</li>
+<li>Models cover arrival time, matching, Eats ranking, and fraud.</li>
+</ul>
+<p><strong>Engineering detail:</strong></p>
+<ul>
+<li>Launched in 2016, replacing 2015 notebook-built custom pipelines.</li>
+<li>Model changes run as code with review; deep learning is first-class; quality tiers set monitoring.</li>
+<li>Palette feature store holds over 20,000 reusable signals, such as distance and traffic speed.</li>
+<li>Kubernetes operators let teams declare desired state via a standard application programming interface (API).</li>
+<li>DeepETA: over 100 million parameters, over one billion trips (company figures); highest-tier deep learning rose near zero to over 60%.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></li>
+<li>Source: <a href="https://www.uber.com/ca/en/blog/from-predictive-to-generative-ai">Uber</a></li>
+</ul>
 <h3>2. Minnesota sets a pay floor from miles and minutes</h3>
-<p>In May 2024, Minnesota signed a minimum compensation law for transportation network company drivers. A transportation network company (TNC) is a rideshare company such as Uber or Lyft. The law covers rideshare drivers in Minnesota, in the United States. Delivery platforms were not covered. The floor took effect on December 1, 2024. This story runs as a design template for delivery pay systems, and the edition labels it that way wherever the comparison appears.</p>
-<p>The floor pays $1.28 per mile plus $0.31 per minute for transporting a rider, with a $5.00 minimum per trip. Wheelchair-accessible vehicle trips add $0.91 per mile. A trip cancelled after the driver departs for pickup pays 80% of the cancellation fee. The state law replaced a Minneapolis city ordinance, so one rule covers the whole state.</p>
-<p>The earnings period is the mechanism to study. The company compares each driver&#x27;s earnings, excluding tips, against the floor over a period of at most 14 calendar days. When earnings fall short, the company adds the difference no later than the next period. Tips stay outside the floor math. The company also pays the driver even when it fails to collect the fare from the rider.</p>
-<p>A worked example shows the arithmetic. One trip covers 8 miles and 20 minutes of transporting time.</p>
-<pre><code>Trip input: 8 miles, 20 minutes transporting a rider
-  -&gt; Mile pay: 8 miles at $1.28 per mile gives $10.24
-  -&gt; Minute pay: 20 minutes at $0.31 per minute gives $6.20
-  -&gt; Trip floor: $16.44 before tips
-  -&gt; Period check: earnings excluding tips compared with the floor sum
-  -&gt; Shortfall, if any, added in the next earnings period</code></pre>
-<p>The diagram shows two clocks running at once. The trip clock prices one trip. The period clock guarantees the sum. A driver can earn below the floor on one trip and still meet the floor across the period, because busy trips offset slow ones inside the same period.</p>
-<p>New York City prices waiting time by the hour. Minnesota prices distance and transporting time per trip, then settles the difference every two weeks. The designs answer the same question with different clocks. Which time counts decides what the software must measure.</p>
-<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: New York City prices waiting time by the hour</a></p>
-<p>The hard question is what the period guarantee does to dispatch. A per-trip floor forces every offer to clear the floor on its own. A period floor lets the system average across trips, so short trips in dense areas can balance long trips to quiet areas. The make-up payment turns pay compliance into a batch job with a deadline. The dispatch system stays free to optimize routes, and the pay system settles accounts after.</p>
-<p>The measures to watch are make-up payment size per period, the share of drivers receiving make-up payments, and trip acceptance in low-density areas. A growing make-up share signals base pay drifting below the floor.</p>
-<p>Source: <a href="https://www.revisor.mn.gov/statutes/cite/181C.03">Minnesota Statutes section 181C.03</a></p>
+<ul>
+<li>May 2024: Minnesota (United States) signed a rideshare pay floor, effective December 1, 2024; delivery was not covered.</li>
+<li>Floor: $1.28 per mile plus $0.31 per minute transporting a rider, $5.00 minimum per trip.</li>
+<li>Wheelchair-accessible trips add $0.91 per mile; cancellation after departing for pickup pays 80% of the fee.</li>
+<li>Earnings excluding tips are checked over at most 14 days; shortfalls are added by the next period.</li>
+<li>Example: 8 miles, 20 minutes = $10.24 + $6.20 = $16.44 before tips.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></li>
+<li>Source: <a href="https://www.revisor.mn.gov/statutes/cite/181C.03">Minnesota Statutes 181C.03</a></li>
+</ul>
 <h3>3. A federal rule treats buy-now-pay-later accounts as credit cards</h3>
-<p>On May 22, 2024, the Consumer Financial Protection Bureau (CFPB) issued an interpretive rule on buy-now-pay-later (BNPL) lending. The rule was published in the Federal Register on May 31, 2024, and applied from July 30, 2024. It covers lenders in the United States that issue digital user accounts for BNPL credit. A digital user account is the app or web account a customer uses to access the loan at checkout.</p>
-<p>BNPL credit in its common form splits one purchase into four payments. The customer pays 25% at checkout. Three more payments follow every two weeks. The loan carries no finance charge when paid on schedule.</p>
-<p>The rule reads the account as a credit card under Regulation Z, the federal truth-in-lending regulation. Regulation Z defines a credit card as a card, plate, or other single credit device used to obtain credit. The CFPB reads the digital user account as that device. The lender becomes a card issuer, and card issuer duties follow.</p>
-<p>Those duties change checkout software. The lender must support billing-error disputes, refunds, cost disclosures, and periodic statements. A delivery order paid with BNPL now carries card-style dispute rights. A missing item or a wrong charge enters a formal dispute flow with deadlines, instead of a support chat with no clock.</p>
-<p>The flow of one disputed delivery order looks like this.</p>
-<pre><code>Customer pays for a grocery order with a BNPL account
-  -&gt; First payment of 25% settles at checkout
-  -&gt; Order arrives with a missing item
-  -&gt; Customer files a billing-error dispute with the lender
-  -&gt; Lender investigates under Regulation Z timelines
-  -&gt; Refund or corrected statement closes the dispute</code></pre>
-<p>The diagram shows where the work lands. The merchant still owns the missing item. The lender owns the dispute process, the statement, and the refund path. Checkout design must connect the two, so an order problem can become a billing case with one tap.</p>
-<p>A worked example gives the scale. An $80 grocery order splits into four payments of $20. One missing item worth $12 enters dispute. Under card rules, the customer disputes the $12 portion while the rest of the schedule continues. The lender investigates and corrects the balance when the dispute holds.</p>
-<p>This rule has an update line. The CFPB withdrew the interpretive rule on May 12, 2025, in a Federal Register notice that withdrew 67 guidance documents at once. The withdrawal states the documents should not be enforced or relied on while under review. The 2024 design lesson stands on its own. A payment account that behaves like a card attracts card duties, and checkout teams should build dispute flows before a regulator asks.</p>
-<p>No delivery-specific BNPL adoption numbers were verified for this story. The rule covers BNPL lending generally. Its delivery impact runs through checkout, refunds, and dispute handling on orders paid with BNPL accounts.</p>
-<p>The measures to watch are dispute volume per BNPL order, refund cycle time, and statement accuracy. A checkout that cannot route an order problem into a billing dispute will fail the first audit under any revived rule.</p>
-<p>Source: <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-31/pdf/2024-11800.pdf">CFPB interpretive rule, Federal Register, May 31, 2024</a></p>
+<ul>
+<li>May 22, 2024: the Consumer Financial Protection Bureau (CFPB) issued a buy-now-pay-later (BNPL) rule, published May 31, applicable July 30, 2024.</li>
+<li>It covered United States BNPL digital accounts, commonly four 25% payments every two weeks.</li>
+<li>Accounts counted as credit cards under Regulation Z, making lenders card issuers.</li>
+<li>Duties: billing-error disputes, refunds, disclosures, and statements.</li>
+<li>Example: $80 splits into four $20 payments; a missing $12 item is disputed separately.</li>
+<li>Withdrawn May 12, 2025, with 67 guidance documents.</li>
+<li>Source: <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-31/pdf/2024-11800.pdf">CFPB rule</a></li>
+</ul>
 <h2>Learn</h2>
 <h3>Peak pay: buying rider supply by the hour and the zone</h3>
-<p>Delivery marketplaces fail in one predictable way. Orders arrive faster than riders accept them. Arrival times stretch, orders wait, and customers leave. Peak pay is the control lever platforms use against this failure. The platform adds money to each offer in a place and time window where supply runs thin.</p>
-<p>DoorDash states its pay model on its help pages. Base pay ranges from $2 to $10 or more per offer, set by estimated time, distance, and offer desirability. Peak pay adds extra money per offer when it is in effect. Tips pass to the Dasher in full, on top of base pay and promotions. These figures come from the company help page read in December 2026, and they describe the standing pay model.</p>
-<p>The control loop runs in four steps. The system forecasts demand and baseline supply for each area and time window. It estimates how much extra supply a given incentive amount buys. It allocates a budget across areas to cut undersupplied hours. It measures the result and updates the forecast.</p>
-<pre><code>Forecast: Friday dinner needs 40 rider-hours in one zone
-  -&gt; Baseline supply forecast: 30 rider-hours at base pay
-  -&gt; System sets peak pay for the zone and window
-  -&gt; More riders log in and accept offers
-  -&gt; Orders clear faster and arrival times recover
-  -&gt; Outcome data updates the next forecast</code></pre>
-<p>The diagram shows a price signal doing operational work. The incentive raises the value of accepting an offer in one zone for two hours. Riders respond to the signal. Supply moves toward demand without a manager dispatching anyone.</p>
-<p>A worked example shows the trade. The numbers in this example are illustrative. One zone expects 400 orders in a two-hour dinner window. Baseline supply covers 320 orders at acceptable arrival times. Peak pay of $2 per offer draws enough riders to cover 380 orders. The platform spends about $760 in incentives across the window and avoids 60 late or cancelled orders. The spend earns its place when the value of completed orders and retained customers exceeds the incentive cost. Past that point, extra incentive money buys supply the zone cannot use.</p>
-<p>Two failure modes bound the lever. Incentives set too low leave orders waiting, and arrival times degrade for every customer in the zone. Incentives set too high pull riders from neighboring zones and create shortages there. The forecast must model spillover between zones, because riders move toward the money.</p>
-<p>Pay floors change the lever&#x27;s math. Where a city floor prices waiting time, the platform already pays for idle supply, so peak pay buys acceptance on top of a higher base. Where pay runs per offer, peak pay carries more of the balancing work.</p>
-<p><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: how a pay floor prices waiting time</a></p>
-<p>The measures to watch are undersupplied hours per zone, offer acceptance rate during incentive windows, arrival time during peaks, and incentive cost per completed order. A healthy system spends incentive money in short, local bursts and stops when supply recovers.</p>
-<p>Source: <a href="https://help.doordash.com/en-us/dashers/article/how-is-dasher-pay-calculated?ctry=US&amp;divcode=UT">DoorDash help page on Dasher pay</a></p>
+<ul>
+<li>Peak pay adds money per offer where and when rider supply is thin.</li>
+<li>DoorDash company figures: base pay $2 to $10+, peak pay extra, tips passed in full.</li>
+<li>Forecast demand and supply, price the incentive, allocate budget, update from results.</li>
+<li>Illustrative: $2 on 380 offers costs about $760, covering 60 more of 400 orders.</li>
+<li>Too little leaves orders waiting; too much pulls riders from nearby zones.</li>
+<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></li>
+<li>Source: <a href="https://help.doordash.com/en-us/dashers/article/how-is-dasher-pay-calculated?ctry=US&amp;divcode=UT">DoorDash</a></li>
+</ul>
 <h2>Research queue</h2>
 <ul>
-<li><a href="https://www.uber.com/ca/en/blog/from-predictive-to-generative-ai">Uber Michelangelo post</a> — platform design for model iteration, tiering, and serving at scale.</li>
-<li><a href="https://towardsdatascience.com/managing-supply-and-demand-balance-through-machine-learning-70d4f0808617">DoorDash supply and demand balance post, 2021</a> — forecasting supply and demand, then optimizing incentives against undersupplied hours.</li>
-<li><a href="https://www.dli.mn.gov/news/new-statewide-minimum-compensation-transportation-network-company-drivers">Minnesota Department of Labor and Industry notice</a> — the state summary of the pay floor and its December 1, 2024 start.</li>
-</ul>
-<h2>All sources</h2>
-<ul>
-<li><a href="https://www.uber.com/ca/en/blog/from-predictive-to-generative-ai">Uber Michelangelo post</a> — platform scale figures, Palette feature counts, and DeepETA size, all company figures.</li>
-<li><a href="https://www.revisor.mn.gov/statutes/cite/181C.03">Minnesota Statutes section 181C.03</a> — the $1.28 per mile and $0.31 per minute floor, earnings period, and make-up payment duties.</li>
-<li><a href="https://www.govinfo.gov/content/pkg/FR-2024-05-31/pdf/2024-11800.pdf">CFPB interpretive rule, Federal Register, May 31, 2024</a> — digital user accounts as credit cards under Regulation Z, applicable July 30, 2024.</li>
-<li><a href="https://help.doordash.com/en-us/dashers/article/how-is-dasher-pay-calculated?ctry=US&amp;divcode=UT">DoorDash help page on Dasher pay</a> — base pay range, peak pay mechanics, and full tip pass-through, company figures.</li>
-<li><a href="https://towardsdatascience.com/managing-supply-and-demand-balance-through-machine-learning-70d4f0808617">DoorDash supply and demand balance post, 2021</a> — forecast and incentive optimization against undersupplied hours.</li>
+<li><a href="https://towardsdatascience.com/managing-supply-and-demand-balance-through-machine-learning-70d4f0808617">DoorDash 2021</a>; <a href="https://www.dli.mn.gov/news/new-statewide-minimum-compensation-transportation-network-company-drivers">Minnesota notice</a></li>
 </ul>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
