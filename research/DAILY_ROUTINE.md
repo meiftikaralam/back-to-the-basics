@@ -16,7 +16,7 @@ Daily, morning Pacific Time. The run produces a draft edition and an audit repor
 5. No filtering (TLDR rule, Dec 12, 2026). Everything relevant runs, grouped by topic. Drop only duplicates and already-covered items with nothing new.
 6. Check each selected story against the company's own blog and releases. Upgrade to the primary source where one exists. Label company figures.
 7. Foot every figure. Recompute derived numbers. State percentage bases. Give non-USD amounts a USD anchor at one stated rate per story.
-8. Draft in the TLDR template: headline plus 2 to 4 short sentences per item. Explain good engineering detail in a few extra sentences when a source carries it. Whole edition reads in 3 to 5 minutes.
+8. Draft in the story-style template (TEMPLATE.md): each item a short flowing news story with bridge sentences, the reason called out plainly, terms explained where they appear, and never relating news to "our platform" or "we". No bullet lists, no bold labels. Explain good engineering detail in simple words inside the flow when a source carries it. Whole edition reads in 3 to 5 minutes. The Dec 12, 2026 edition is the style sample.
 9. Title check before the humanizer pass. Title leads with the day's searchable topics and carries "Back to the Basics" after them. Description keeps the "Mon D:" format.
 10. Run the reader test as an engineer new to delivery systems. Spell out acronyms. Identify every company and place. Fix every gap.
 11. Run the humanizer 26-pattern check. Apply fixes.
