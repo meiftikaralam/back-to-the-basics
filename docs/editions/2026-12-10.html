@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DoorDash dispatch learning, Instamart | Back to the Basics</title>
-<meta name="description" content="Today: DoorDash dispatch that learns its trade-offs, Instamart rider assignment, and the 10-minute time budget.">
+<meta name="description" content="Today, in short: DoorDash dispatch that learns its trade-offs, Instamart rider assignment, and the 10-minute time budget.">
 <link rel="canonical" href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">
 <meta property="og:title" content="DoorDash dispatch learning, Instamart | Back to the Basics">
-<meta property="og:description" content="Today: DoorDash dispatch that learns its trade-offs, Instamart rider assignment, and the 10-minute time budget.">
+<meta property="og:description" content="Today, in short: DoorDash dispatch that learns its trade-offs, Instamart rider assignment, and the 10-minute time budget.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Back to the Basics">
 <meta property="og:url" content="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="Back to the Basics" href="../feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DoorDash dispatch learning and Instamart assignment — Dec 10, 2026", "description": "Today: DoorDash dispatch that learns its trade-offs, Instamart rider assignment, and the 10-minute time budget.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html", "datePublished": "2026-12-10", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DoorDash dispatch learning and Instamart assignment — Dec 10, 2026", "description": "Today, in short: DoorDash dispatch that learns its trade-offs, Instamart rider assignment, and the 10-minute time budget.", "url": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html", "mainEntityOfPage": "https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html", "datePublished": "2026-12-10", "author": {"@type": "Person", "name": "Iftikar", "url": "https://meiftikaralam.github.io/back-to-the-basics/about.html"}, "isPartOf": {"@type": "Blog", "name": "Back to the Basics", "url": "https://meiftikaralam.github.io/back-to-the-basics/"}}</script>
 </head>
 <body>
 <!-- SITE-HEADER -->
@@ -37,74 +37,43 @@
 <!-- /SITE-HEADER -->
 <main class="wrap">
 <h1>DoorDash dispatch learning and Instamart assignment — Dec 10, 2026</h1>
-<p>Today: DoorDash dispatch that learns its trade-offs, Instamart rider assignment, and the 10-minute time budget.</p>
+<p>Today, in short: DoorDash dispatch that learns its trade-offs, Instamart rider assignment, and the 10-minute time budget.</p>
 <h2>Delivery systems and engineering</h2>
 <h3>1. DoorDash lets reinforcement learning tune dispatch trade-offs in real time</h3>
-<ul>
-<li>DoorDash, a United States delivery marketplace, published this on October 21, 2026. Dispatch decides which Dasher (its word for a delivery driver) gets which delivery.</li>
-<li>The system now adjusts speed against efficiency, store by store and hour by hour. Fast assignment cuts customer wait; batching two deliveries in one trip saves cost.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Reinforcement learning learns from outcomes: try an action, watch results, adjust.</li>
-<li>The learning layer picks one multiplier from five values, 0.8 to 1.2, per store area.</li>
-<li>The existing optimizer still builds every route under all hard rules. The multiplier only tilts the balance.</li>
-<li>It learns from delivery duration, Dasher active time, and wait time. No human labels decisions.</li>
-<li>Source: <a href="https://careersatdoordash.com/blog/aligning-dispatch-to-reality-using-reinforcement-learning-to-adapt-real-time-objective-weight/">DoorDash Engineering, Aligning Dispatch to Reality</a></li>
-</ul>
+<p>DoorDash is a United States delivery marketplace. Its dispatch system decides which Dasher, DoorDash&#x27;s word for a delivery driver, gets which delivery. On October 21, 2026, DoorDash published how that decision is changing.</p>
+<p>The trade-off: assigning quickly cuts customer wait, but grouping two deliveries in one trip saves cost. The right balance changes by store and hour, so the system now adjusts it store by store and hour by hour.</p>
+<p>Underneath, the existing optimizer still builds every route under all the hard rules. A learning layer sits on top. Reinforcement learning learns from outcomes: try an action, watch results, adjust. Here the action is one multiplier from five values, 0.8 to 1.2, per store area, tilting the balance between speed and efficiency. It learns from delivery duration, Dasher active time, and wait time. No human labels the decisions.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/aligning-dispatch-to-reality-using-reinforcement-learning-to-adapt-real-time-objective-weight/">DoorDash Engineering, Aligning Dispatch to Reality</a></p>
 <h3>2. Swiggy Instamart assigns riders by zone, timing, and route cost</h3>
-<ul>
-<li>Swiggy is an Indian food delivery and quick commerce company. Instamart is its quick commerce arm.</li>
-<li>Its engineering blog, Swiggy Bytes, published a series on rider assignment. The nearest rider is often wrong: that rider may arrive before packing finishes and wait.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>A logistic zone is a small city area where orders and riders match together, keeping the problem solvable every few minutes.</li>
-<li>Just-in-time assignment waits until timing fits, using predicted ready time and rider arrival.</li>
-<li>ETA means estimated time of arrival. Pairs score on arrival, deadline, and route cost; the best total set wins.</li>
-<li>Sources: <a href="https://bytes.swiggy.com/all">Swiggy Bytes</a>, <a href="https://bytes.swiggy.com/all">Swiggy Bytes, Logistic Zones for Assignment</a></li>
-</ul>
+<p>Swiggy is an Indian food delivery and quick commerce company, and Instamart is its quick commerce arm. Its engineering blog, Swiggy Bytes, published a series on rider assignment.</p>
+<p>The nearest rider is often wrong: that rider may arrive before packing finishes and wait. So Instamart matches riders and orders inside a logistic zone, a small city area where matching stays solvable every few minutes.</p>
+<p>Just-in-time assignment then waits until timing fits, using predicted ready time and rider ETA, estimated time of arrival. Pairings score on arrival, deadline, and route cost; the best total set wins.</p>
+<p>Sources: <a href="https://bytes.swiggy.com/all">Swiggy Bytes</a>, <a href="https://bytes.swiggy.com/all">Swiggy Bytes, Logistic Zones for Assignment</a></p>
 <h2>Quick commerce</h2>
 <h3>3. The 10-minute promise is a time budget, and the budget sets the map</h3>
-<ul>
-<li>Blinkit, Zepto, and Swiggy Instamart compete in India on delivery in about 10 minutes.</li>
-<li>Reporting says Instamart is reassessing smaller cities and cutting about 340 corporate roles. Swiggy declined to comment; reported figures.</li>
-<li>A dark store is a small warehouse closed to walk-in customers, only for picking online orders.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Budget: under 1 minute for checks and stock lock, about 2 minutes picking and packing, about 1 minute handover, 5 to 6 minutes riding.</li>
-<li>Riding 5 to 6 minutes covers roughly 2 kilometres, so stores sit in a tight grid in dense neighborhoods.</li>
-<li>A store holds a few thousand SKUs. A SKU is one product variant, such as one brand and size of milk. Assortment follows neighborhood demand, time, weather, and events.</li>
-<li>Smaller cities have fewer orders inside the radius, so exits there follow from the same budget.</li>
-<li>Sources: <a href="https://bytes.swiggy.com/all">Swiggy Bytes, Assignment and Routing Optimization</a>, <a href="https://www.linkedin.com/posts/sandeep-raiza_startupnews-swiggy-instamart-activity-7532662821889945600-Ylz8">Instamart restructuring reporting</a></li>
-</ul>
+<p>Blinkit, Zepto, and Swiggy Instamart compete in India on delivery in about 10 minutes. That promise is a budget of minutes, and each step spends part of it.</p>
+<p>Under 1 minute goes to checks and locking stock. About 2 minutes go to picking and packing, about 1 minute to handover. That leaves 5 to 6 minutes for riding, covering roughly 2 kilometres. So stores sit in a tight grid in dense neighborhoods.</p>
+<p>These orders usually come from dark stores, which are warehouses set up only for online orders, with no customers walking in. A dark store holds a few thousand SKUs; a SKU is one product variant, such as one brand and size of milk. Assortment follows neighborhood demand, time, weather, and events.</p>
+<p>The same budget explains smaller-city exits. Reporting says Instamart is reassessing smaller cities and cutting about 340 corporate roles; Swiggy declined to comment, reported figures. Fewer orders inside the radius means the store cannot fill its day.</p>
+<p>Sources: <a href="https://bytes.swiggy.com/all">Swiggy Bytes, Assignment and Routing Optimization</a>, <a href="https://www.linkedin.com/posts/sandeep-raiza_startupnews-swiggy-instamart-activity-7532662821889945600-Ylz8">Instamart restructuring reporting</a></p>
 <h2>Learn</h2>
 <h3>Worker classification is a product design decision</h3>
-<ul>
-<li>Classification is a rider&#x27;s legal status: employee, intermediate worker, or independent contractor. It decides what the app may require and how pay is computed.</li>
-<li>United States: mostly independent contractors, with minimums such as California&#x27;s Proposition 22 and New York City&#x27;s minimum pay.</li>
-<li>European Union: the Platform Work Directive presumes employment where control exists. National laws due by December 2, 2026.</li>
-<li>India: the Code on Social Security 2020 covers gig and platform workers; state rules are adding registration and welfare.</li>
-<li>Pay floor on 6 logged-in hours costs half again more than on 4 engaged hours. Watch: United States Department of Labor rule effective January 22, 2027.</li>
-<li>Sources: <a href="https://www.glorootshr.com/blog/global-gig-workforce-compliance-checklist">Global gig workforce compliance checklist</a>, <a href="https://www.howindustrieswork.com/restaurants/relationships/labor-regulators-delivery-platforms">Are food delivery drivers employees</a></li>
-</ul>
+<p>Classification is a rider&#x27;s legal status: employee, intermediate worker, or independent contractor. It decides what the app may require and how pay is computed, so it is also a product design decision.</p>
+<p>In the United States, riders are mostly independent contractors, with minimums such as California&#x27;s Proposition 22 and New York City&#x27;s minimum pay. In the European Union, the Platform Work Directive presumes employment where control exists; national laws are due by December 2, 2026. In India, the Code on Social Security 2020 covers gig and platform workers, with state registration and welfare rules following.</p>
+<p>A pay floor on 6 logged-in hours costs half again more than on 4 engaged hours, because the paid clock is longer. Watch the United States Department of Labor rule effective January 22, 2027.</p>
+<p>Sources: <a href="https://www.glorootshr.com/blog/global-gig-workforce-compliance-checklist">Global gig workforce compliance checklist</a>, <a href="https://www.howindustrieswork.com/restaurants/relationships/labor-regulators-delivery-platforms">Are food delivery drivers employees</a></p>
 <h2>From LinkedIn today</h2>
-<ul>
-<li><strong>Instamart restructuring, reported on LinkedIn.</strong> About 340 corporate roles cut, under chief executive Nandita Sinha. Third-party summary of Moneycontrol, Entrackr, and Business Standard reporting; unconfirmed by the company. <a href="https://www.linkedin.com/posts/sandeep-raiza_startupnews-swiggy-instamart-activity-7532662821889945600-Ylz8">Read the post</a></li>
-<li><strong>A former Instamart chief executive reflects on the model.</strong> Amitesh Jha&#x27;s departure reporting quotes his post: supply chain rigor, assortment, dark store network, unit economics. Reported quotation. <a href="https://indiaglobalnews.com/story/logistics/shipping-freight/shipping-lines/swiggy-instamart-ceo-resigns-nandita-sinha-takes-charge">Read the report</a></li>
-<li><strong>Amazon last-mile analytics, university seminar.</strong> City College of New York, November 12, 2026: Chinmoy Mohapatra, Principal Research Scientist at Amazon, on analytics and AI in last-mile logistics. Event announcement. <a href="https://www.linkedin.com/company/ce-ccny/">Read the announcement</a></li>
-<li><strong>A provider portfolio worth watching.</strong> dlivrd Technologies: dispatch (Expedite), route planning (Logiscal), workforce (Gigee), catering delivery (Nibble). Company page; company claims. <a href="https://www.linkedin.com/company/dlivrd/">Read the company page</a></li>
-</ul>
+<p>Instamart&#x27;s restructuring was reported on LinkedIn: about 340 corporate roles cut under chief executive Nandita Sinha. Third-party summary of Moneycontrol, Entrackr, and Business Standard reporting, unconfirmed by the company. <a href="https://www.linkedin.com/posts/sandeep-raiza_startupnews-swiggy-instamart-activity-7532662821889945600-Ylz8">Read the post</a></p>
+<p>A former Instamart chief executive reflected on the model. Amitesh Jha&#x27;s departure reporting quotes his post on supply chain rigor, assortment, dark stores, and unit economics. Reported quotation. <a href="https://indiaglobalnews.com/story/logistics/shipping-freight/shipping-lines/swiggy-instamart-ceo-resigns-nandita-sinha-takes-charge">Read the report</a></p>
+<p>At the City College of New York on November 12, 2026, Chinmoy Mohapatra, Principal Research Scientist at Amazon, spoke on analytics and AI in last-mile logistics. Event announcement. <a href="https://www.linkedin.com/company/ce-ccny/">Read the announcement</a></p>
+<p>dlivrd Technologies offers dispatch (Expedite), route planning (Logiscal), workforce tools (Gigee), and catering delivery (Nibble). Company page, company claims. <a href="https://www.linkedin.com/company/dlivrd/">Read the company page</a></p>
 <h2>Research queue</h2>
-<ul>
-<li><a href="https://careersatdoordash.com/blog/aligning-dispatch-to-reality-using-reinforcement-learning-to-adapt-real-time-objective-weight/">DoorDash, Aligning Dispatch to Reality</a> — learning layer over a production optimizer.</li>
-<li><a href="https://careersatdoordash.com/blog/supercharging-doordash-logistics-through-causal-ml-and-joint-optimization/">DoorDash, causal ML and joint optimization</a> — peak pay and batch rate together.</li>
-<li><a href="https://bytes.swiggy.com/all">Swiggy Bytes</a> — Instamart assignment, routing, arrival-time models.</li>
-<li><a href="https://www.uber.com/cr/en/blog/deepeta-how-uber-predicts-arrival-times">Uber, DeepETA</a> — arrival prediction with learned correction.</li>
-<li><a href="https://www.amazon.science/blog/navigating-uncertainty-in-amazons-middle-mile-network">Amazon Science, middle-mile network design</a> — networks that hold when demand moves.</li>
-<li><a href="https://www.linkedin.com/pulse/q-commerce-from-rapid-delivery-intelligent-demand-tahami-nejad-vrtkf">Q-Commerce as an intelligent architecture</a> — time, density, order value, capacity.</li>
-</ul>
+<p><a href="https://careersatdoordash.com/blog/aligning-dispatch-to-reality-using-reinforcement-learning-to-adapt-real-time-objective-weight/">DoorDash, Aligning Dispatch to Reality</a> — learning layer over a production optimizer.</p>
+<p><a href="https://careersatdoordash.com/blog/supercharging-doordash-logistics-through-causal-ml-and-joint-optimization/">DoorDash, causal ML and joint optimization</a> — peak pay and batch rate together.</p>
+<p><a href="https://bytes.swiggy.com/all">Swiggy Bytes</a> — Instamart assignment, routing, arrival-time models.</p>
+<p><a href="https://www.uber.com/cr/en/blog/deepeta-how-uber-predicts-arrival-times">Uber, DeepETA</a> — arrival prediction with learned correction.</p>
+<p><a href="https://www.amazon.science/blog/navigating-uncertainty-in-amazons-middle-mile-network">Amazon Science, middle-mile network design</a> — networks that hold when demand moves.</p>
+<p><a href="https://www.linkedin.com/pulse/q-commerce-from-rapid-delivery-intelligent-demand-tahami-nejad-vrtkf">Q-Commerce as an intelligent architecture</a> — time, density, order value, capacity.</p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

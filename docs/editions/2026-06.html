@@ -41,50 +41,20 @@
 <p><em>This is a backfill edition, researched in December 2026.</em></p>
 <h2>This month</h2>
 <h3>1. DoorDash Assistant ships with tool-grounded agents and consumer memory</h3>
-<ul>
-<li>In June 2026, DoorDash, a United States delivery marketplace, published its Ask DoorDash engineering series (June 8, 11, and 18).</li>
-<li>It rolls out on iOS in select United States areas for restaurant discovery and grocery shopping.</li>
-<li>About seven in ten messages are discovery; one grocery turn takes 6 to 8 large language model (LLM) calls and 20 to 30 seconds (company figures).</li>
-<li>Over seven days, memory-backed grocery sessions converted 24% higher, baskets rose 17%, and turns fell 7% (company figures, early rollout).</li>
-<li>Restaurant queries converted 15% higher, with 33% fewer intent misunderstandings (company figures).</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Grounding routes every claim about menus, prices, hours, and stock through a live tool call.</li>
-<li>An orchestrator routes turns to restaurant or grocery agents; pinning keeps follow-ups with one agent.</li>
-<li>Business logic sits in a Model Context Protocol (MCP) tool surface, a standard typed-tool interface.</li>
-<li>Memory layers: long-term preferences, in-session context, and facts customers state directly.</li>
-<li>Health and medical information is never written.</li>
-<li>Source: <a href="https://careersatdoordash.com/blog/building-doordash-assistant-an-engineering-overview/">DoorDash Engineering</a></li>
-</ul>
+<p>DoorDash is a United States delivery marketplace. In June 2026, it published its Ask DoorDash engineering series, on June 8, 11, and 18, describing an assistant that rolls out on iOS in select United States areas for restaurant discovery and grocery shopping. About seven in ten messages are discovery, and one grocery turn takes 6 to 8 large language model calls, called LLM calls, and 20 to 30 seconds, company figures.</p>
+<p>The early results explain why DoorDash is pushing the assistant. Over seven days, memory-backed grocery sessions converted 24% higher, baskets rose 17%, and turns fell 7%, company figures from the early rollout. Restaurant queries converted 15% higher, with 33% fewer intent misunderstandings, company figures.</p>
+<p>Underneath, the central risk is a confident wrong answer about a menu or a price. Grounding answers that risk by routing every claim about menus, prices, hours, and stock through a live tool call, so the assistant checks the real catalogue before it speaks. An orchestrator routes each turn to a restaurant or grocery agent, and pinning keeps follow-ups with one agent so the conversation holds its thread. The business logic sits in a Model Context Protocol tool surface, called MCP, a standard typed-tool interface. Memory comes in layers: long-term preferences, in-session context, and facts customers state directly. Health and medical information is never written.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/building-doordash-assistant-an-engineering-overview/">DoorDash Engineering</a></p>
 <h3>2. Instamart verifies claim photos with routed vision models and code-decided verdicts</h3>
-<ul>
-<li>On June 16, 2026, Swiggy Bytes published visual artificial intelligence for claims at Instamart, Swiggy&#x27;s quick commerce arm in India.</li>
-<li>Instamart handles more than 40,000 claims daily: wrong, expired, bad quality, damaged, and packaging issues.</li>
-<li>After six months, satisfaction rose 6% and weekly validation tickets fell by 20,000 (company figures).</li>
-<li>Return accuracy reached 98.5%, with over 5,000 return tickets daily solved without humans (company figures).</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>The Image Validation Model (IVM) judges photos; code routes each category to its own handler.</li>
-<li>A vision language model (VLM) reads images and text; the photo is the primary evidence.</li>
-<li>Expiry dates get two readers, VLM and optical character recognition (OCR), with OCR taking priority.</li>
-<li>Gemini 2.5 Flash handles four categories; GPT-4o handles expired items (company-reported).</li>
-<li>The Reverse Quality Check (RQC) compares the doorstep photo with claim photos, allowing two guided retries.</li>
-<li>False mismatch rate fell from 60% to 17% (company figures).</li>
-<li>Source: <a href="https://medium.com/swiggy-bytes/building-production-scale-visual-ai-for-claims-and-returns-at-swiggy-instamart-a0918a0abf28">Swiggy Bytes</a></li>
-</ul>
+<p>Instamart is Swiggy&#x27;s quick commerce arm in India. On June 16, 2026, Swiggy Bytes published visual artificial intelligence for claims at Instamart. The scale explains the automation: Instamart handles more than 40,000 claims daily, covering wrong, expired, bad quality, damaged, and packaging issues. After six months, satisfaction rose 6% and weekly validation tickets fell by 20,000, company figures. Return accuracy reached 98.5%, with over 5,000 return tickets daily solved without humans, company figures.</p>
+<p>The system is built around the photo the customer sends. The Image Validation Model, called IVM, judges photos, and code routes each category to its own handler, so each claim type follows its own path. A vision language model, called a VLM, reads images and text, and the photo is the primary evidence. Expiry dates get two readers, the VLM and optical character recognition, called OCR, with OCR taking priority. Gemini 2.5 Flash handles four categories and GPT-4o handles expired items, company-reported.</p>
+<p>Returns add a second photo to compare against. The Reverse Quality Check, called RQC, compares the doorstep photo with the claim photos, allowing two guided retries. That comparison got sharper over time: the false mismatch rate fell from 60% to 17%, company figures.</p>
+<p>Source: <a href="https://medium.com/swiggy-bytes/building-production-scale-visual-ai-for-claims-and-returns-at-swiggy-instamart-a0918a0abf28">Swiggy Bytes</a></p>
 <h2>Learn</h2>
 <h3>Agent memory and grounding: how a shopping agent remembers without inventing prices</h3>
-<ul>
-<li>Memory is customer facts stored outside the model, in versioned blocks with timestamps.</li>
-<li>Long-term memory regenerates daily or weekly; only changed components recompute.</li>
-<li>Stated facts can be added, revised, or retracted; one-time mentions stay out.</li>
-<li>An intent resolver scopes retrieval, then a planner picks semantic, keyword, or structured search.</li>
-<li>Grounding uses live tool calls for prices, stock, hours, and delivery radii.</li>
-<li>When memory conflicts with live data, live data wins.</li>
-<li>Source: <a href="https://careersatdoordash.com/blog/building-ask-doordash-part-two-intelligence/">DoorDash, Intelligence</a>, <a href="https://careersatdoordash.com/blog/doordash-unified-consumer-memory-for-personalization-at-scale/">DoorDash, unified consumer memory</a></li>
-</ul>
+<p>Memory is customer facts stored outside the model, in versioned blocks with timestamps. Keeping memory outside the model means it can be inspected, corrected, and updated on a schedule. Long-term memory regenerates daily or weekly, and only changed components recompute. Facts customers state directly can be added, revised, or retracted, while one-time mentions stay out, so a single passing remark does not become a permanent preference.</p>
+<p>Memory alone still leaves the agent guessing what to fetch. An intent resolver scopes retrieval first, then a planner picks semantic, keyword, or structured search. Grounding then uses live tool calls for prices, stock, hours, and delivery radii, because those facts change faster than memory does. When memory conflicts with live data, live data wins.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/building-ask-doordash-part-two-intelligence/">DoorDash, Intelligence</a>, <a href="https://careersatdoordash.com/blog/doordash-unified-consumer-memory-for-personalization-at-scale/">DoorDash, unified consumer memory</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

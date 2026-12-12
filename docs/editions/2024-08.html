@@ -40,60 +40,30 @@
 <p>Amazon van energy research, BigBasket quick commerce, and DispatchTrack routing.</p>
 <p><em>Backfill edition, researched December 2026.</em></p>
 <h2>This month</h2>
-<h3>1. Amazon plans electric van routes by energy, not distance</h3>
-<ul>
-<li>August 21, 2024: Amazon (United States) published van energy prediction research.</li>
-<li>Paper figures: Route Energy Transformer cut mean absolute percentage error (MAPE) 2.17 points versus feed-forward and 1.05 versus recurrent networks, on 5 million segments.</li>
-<li>Above 35 degrees Celsius, the feed-forward gain grew to 7.54 points.</li>
-<li>Same-length routes returned at 0% to 70% battery, largely from temperature.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Trained on 48 million segments using distance, speed, stationary time, temperature, and vehicle.</li>
-<li>Feed-forward beat distance-only by 11.18 MAPE points and physics simulation by 2.61; recurrent added 1.12.</li>
-<li>Scoring 10,000 routes: about 27 seconds on a central processing unit (CPU), 2.6 on a graphics processing unit (GPU) (paper figures).</li>
-<li>A smaller Transformer matched accuracy in about a quarter of the time.</li>
-<li>KDD 2024 Fragile Earth Workshop paper; no deployed-fleet outcome stated.</li>
-<li>Source: <a href="https://arxiv.org/abs/2408.12006">Amazon paper</a></li>
-</ul>
-<h3>2. BigBasket drops slotted delivery for 10 to 30 minute delivery</h3>
-<ul>
-<li>Late August 2024: BigBasket (Tata-owned, India) went quick-commerce-only at 10 to 30 minutes.</li>
-<li>BB Now already exceeded 50% of sales (management figures via JM Financial).</li>
-<li>Dark stores: about 400–450 to 700+; about 60 large warehouses remain.</li>
-<li>Assortment: about 10,000 stock keeping units (SKUs) to 25,000–30,000 per store.</li>
-<li>Flipkart Minutes (Walmart-owned) entered Bengaluru, India, early August 2024.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-07.html">July 2024 edition</a></li>
-<li>Source: <a href="https://jmflresearch.com/JMnew/JMCRM/analystreports/pdf/QC_Flash%20update_27082024.pdf">JM Financial</a></li>
-</ul>
-<h3>3. DispatchTrack adds reload routes and reserved capacity</h3>
-<ul>
-<li>August 15, 2024: DispatchTrack (last-mile software) released next-generation route optimization.</li>
-<li>Adds reload routes, prioritized stops, reserved capacity, and start times tied to loading.</li>
-<li>Vendor claims: 98% estimated time of arrival (ETA) accuracy, routing 50%+ faster.</li>
-<li>Illustrative: reserve for 40 afternoon orders beside 120 noon orders; late orders join reloads.</li>
-<li>Over-reserving runs trucks light; under-reserving breaks the plan.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-07.html">July 2024 edition</a></li>
-<li>Source: <a href="https://www.dispatchtrack.com/news/routing-v5">DispatchTrack</a></li>
-</ul>
+<h3>Amazon plans electric van routes by energy, not distance</h3>
+<p>Amazon (United States) published van energy prediction research on August 21, 2024, because electric routes must be planned by battery use, not distance alone. Paper figures: Route Energy Transformer cut mean absolute percentage error (MAPE) 2.17 points versus feed-forward and 1.05 versus recurrent networks, on 5 million segments. MAPE measures how far predictions sit from actual values.</p>
+<p>Heat widens the gap. Above 35 degrees Celsius, the feed-forward gain grew to 7.54 points. Same-length routes returned at 0% to 70% battery, largely from temperature, so equal distances can drain batteries very differently.</p>
+<p>The model trained on 48 million segments using distance, speed, stationary time, temperature, and vehicle. Feed-forward beat distance-only by 11.18 MAPE points and physics simulation by 2.61; recurrent added 1.12. Scoring 10,000 routes took about 27 seconds on a central processing unit (CPU) and 2.6 on a graphics processing unit (GPU), paper figures. A smaller Transformer matched accuracy in about a quarter of the time. It was a KDD 2024 Fragile Earth Workshop paper; no deployed-fleet outcome was stated.</p>
+<p>Source: <a href="https://arxiv.org/abs/2408.12006">Amazon paper</a></p>
+<h3>BigBasket drops slotted delivery for 10 to 30 minute delivery</h3>
+<p>BigBasket (Tata-owned, India) went quick-commerce-only in late August 2024 at 10 to 30 minutes, dropping slotted delivery, where customers book a window hours ahead. Demand led the shift: BB Now already exceeded 50% of sales (management figures via JM Financial).</p>
+<p>Minutes delivery needs stores near customers. Dark stores, small warehouses only for online orders, grow from about 400–450 to 700+; about 60 large warehouses remain. Assortment rises from about 10,000 stock keeping units (SKUs) to 25,000–30,000 per store. A SKU is one distinct product, so each store picks from a wider range in the same few minutes.</p>
+<p>Flipkart Minutes (Walmart-owned) entered Bengaluru, India, early August 2024. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-07.html">July 2024 edition</a></p>
+<p>Source: <a href="https://jmflresearch.com/JMnew/JMCRM/analystreports/pdf/QC_Flash%20update_27082024.pdf">JM Financial</a></p>
+<h3>DispatchTrack adds reload routes and reserved capacity</h3>
+<p>DispatchTrack sells last-mile route-planning software. On August 15, 2024, it released next-generation route optimization, adding reload routes, prioritized stops, reserved capacity, and start times tied to loading. A reload route returns to load again and goes back out. Vendor claims: 98% estimated time of arrival (ETA) accuracy, routing 50%+ faster. ETA is the promised arrival time.</p>
+<p>Reserved capacity is the idea underneath. Illustrative: reserve for 40 afternoon orders beside 120 noon orders; late orders join reloads instead of breaking the noon plan. Over-reserving runs trucks light; under-reserving breaks the plan when afternoon orders arrive. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-07.html">July 2024 edition</a></p>
+<p>Source: <a href="https://www.dispatchtrack.com/news/routing-v5">DispatchTrack</a></p>
 <h2>Learn</h2>
 <h3>Picking paths: the order of picks inside the store</h3>
-<ul>
-<li>Picking is roughly 55% to 60% of warehouse operating cost (teaching-source estimates).</li>
-<li>Constraints: aisle detours, frozen last, heavy first, picker congestion.</li>
-<li>Instacart (United States) reported travelling-salesman routing about twice as fast as alphabetical lists (company figures, 2016).</li>
-<li>A learned sequence was about twice as fast again, predicting next picks about 60% correctly.</li>
-<li>Dark stores use rack closeness; packing takes about two minutes for a 10-minute promise.</li>
-<li>Pick scans confirm items and release stock locks.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-07.html">July 2024 edition</a></li>
-<li>Sources: <a href="https://medium.com/swiggy-bytes/optimizing-the-picking-process-to-enable-faster-deliveries-for-instamart-93de0fe9d819">Swiggy Bytes</a>, <a href="https://www.supermarketnews.com/grocery-trends-data/can-artificial-intelligence-solve-e-commerce-inefficiency-">Supermarket News</a></li>
-</ul>
+<p>Picking, walking and collecting items for an order, is roughly 55% to 60% of warehouse operating cost (teaching-source estimates). So pick order is a cost decision. Constraints shape the path: aisle detours, frozen last so it stays cold, heavy first so it sits at the bottom, and picker congestion.</p>
+<p>Instacart (United States) reported travelling-salesman routing about twice as fast as alphabetical lists (company figures, 2016). Travelling-salesman routing finds a short path through every pick location. A learned sequence was about twice as fast again, predicting next picks about 60% correctly.</p>
+<p>Dark stores use rack closeness; packing takes about two minutes for a 10-minute promise. Pick scans confirm items and release stock locks, tying the walk back to inventory. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-07.html">July 2024 edition</a></p>
+<p>Source: <a href="https://medium.com/swiggy-bytes/optimizing-the-picking-process-to-enable-faster-deliveries-for-instamart-93de0fe9d819">Swiggy Bytes</a>, <a href="https://www.supermarketnews.com/grocery-trends-data/can-artificial-intelligence-solve-e-commerce-inefficiency-">Supermarket News</a></p>
 <h2>Research queue</h2>
-<ul>
-<li>Flipkart Minutes, Bengaluru, August 5–6, 2024: free delivery above ₹99 (about $1.18 at ₹84/$), about 100 stores planned (reported). <a href="https://inc42.com/buzz/flipkarts-quick-commerce-service-minutes-goes-live-in-parts-of-bengaluru/">Inc42</a></li>
-<li>Instacart/Walgreens SNAP/EBT food-benefit payments at 7,500+ stores, August 6, 2024. <a href="https://corporate.walgreens.com/news-and-stories/press-releases/2024/walgreens-instacart-collaborate-accept-snapebt-online-nationwide">Walgreens</a></li>
-<li>Colorado 60-second rule from August 7, 2024. <a href="https://leg.colorado.gov/bills/HB24-1129">Colorado</a></li>
-</ul>
+<p>Flipkart Minutes, Bengaluru, August 5–6, 2024: free delivery above ₹99 (about $1.18 at ₹84/$), about 100 stores planned (reported). <a href="https://inc42.com/buzz/flipkarts-quick-commerce-service-minutes-goes-live-in-parts-of-bengaluru/">Inc42</a></p>
+<p>Instacart/Walgreens SNAP/EBT food-benefit payments at 7,500+ stores, August 6, 2024. <a href="https://corporate.walgreens.com/news-and-stories/press-releases/2024/walgreens-instacart-collaborate-accept-snapebt-online-nationwide">Walgreens</a></p>
+<p>Colorado 60-second rule from August 7, 2024. <a href="https://leg.colorado.gov/bills/HB24-1129">Colorado</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

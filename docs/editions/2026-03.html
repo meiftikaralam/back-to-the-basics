@@ -41,33 +41,18 @@
 <p><em>This is a backfill edition, researched in December 2026.</em></p>
 <h2>This month</h2>
 <h3>1. DoorDash moves fraud rules out of code and into a real-time decision engine</h3>
-<ul>
-<li>March 9, 2026: DoorDash, a United States delivery marketplace, published its real-time fraud rules engine, treating rules as configuration instead of application code.</li>
-<li>Company figures: about 10,000 requests per second at peak across about 15,000 facts, and safe policy rollout time fell by over 80%.</li>
-<li>Fraud patterns previously took days to answer through code changes, tests, and redeployments, while broad rules blocked legitimate orders.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-03.html">March 2025 edition: fraud rules with backtesting and shadow mode</a></li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>A checkpoint is a decision entry point such as checkout, a fact is request information such as user identifier, profile, or chargeback rate, and an effect is allow, flag for review, or block.</li>
-<li>Facts form a directed acyclic graph (DAG), where deeper signals build from simpler ones, are computed once per request, and intermediate results are cached.</li>
-<li>Each checkpoint owns its rules and rollout, evaluating only needed facts, with configurations in Apache Cassandra, a distributed database chosen for read-heavy, versioned, auditable writes.</li>
-<li>New rules pass backtesting on recorded facts, shadow mode on live traffic without applying effects, experiment mode across isolated cohorts, then gradual reversible rollout.</li>
-<li>Source: <a href="https://careersatdoordash.com/blog/doordash-fraud-insights-from-building-a-real-time-rules-engine/">DoorDash Engineering</a></li>
-</ul>
+<p>DoorDash is a United States delivery marketplace. On March 9, 2026, it published its real-time fraud rules engine, which treats rules as configuration instead of application code. That change matters because fraud patterns move fast: answering a new pattern previously took days of code changes, tests, and redeployments, while broad rules blocked legitimate orders.</p>
+<p>The scale explains why the engine must be fast. Company figures put it at about 10,000 requests per second at peak across about 15,000 facts, and safe policy rollout time fell by over 80%. The earlier step was covered in the <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-03.html">March 2025 edition: fraud rules with backtesting and shadow mode</a>.</p>
+<p>Three words carry the design. A checkpoint is a decision entry point such as checkout. A fact is request information such as a user identifier, a profile, or a chargeback rate. An effect is what the rule does: allow, flag for review, or block. Facts form a directed acyclic graph, or DAG, where deeper signals build from simpler ones, each fact is computed once per request, and intermediate results are cached so they are not recomputed.</p>
+<p>Each checkpoint owns its rules and its rollout, and it evaluates only the facts it needs. Configurations sit in Apache Cassandra, a distributed database chosen for read-heavy, versioned, auditable writes, so every rule change can be traced. A new rule then earns its way to live traffic: backtesting on recorded facts, shadow mode on live traffic without applying effects, experiment mode across isolated cohorts, and then a gradual, reversible rollout.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/doordash-fraud-insights-from-building-a-real-time-rules-engine/">DoorDash Engineering</a></p>
 <h2>Learn</h2>
 <h3>Coordinator and compute split: how assignment scales past quadratic growth</h3>
-<ul>
-<li>Matching orders to riders grows quadratically: doubling both makes combinations about four times larger, limiting one dispatch computation.</li>
-<li>DoorDash published this architecture October 20, 2026; its legacy monolith scaled roughly with problem size squared, and peak demand reached nearly four times capacity, a company figure.</li>
-<li>A coordinator owns dispatch lifecycle, global state, and business rules, while stateless compute workers run optimization, routing heuristics, and model inference on local geographic clusters sent over gRPC, a remote procedure call system.</li>
-<li>Example: 100 orders and 100 riders make 10,000 pairs, doubling makes 40,000, while four clusters of 50 and 50 hold 2,500 pairs each, solve in parallel, and reconciliation merges boundary results.</li>
-<li>Latency-sensitive models run inside workers through ONNX Runtime, a model execution engine, at single-digit-millisecond latency; heavier policy evaluations run in isolated remote clusters; migration used shadow testing, then controlled switchback experiments.</li>
-<li>Company figures: throughput rose tenfold, over 99.96% of runs finished under 20 seconds, and availability stayed above 99.99% through Super Bowl Sunday despite a 10% week-over-week peak surge.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: DoorDash dispatch learning</a></li>
-<li>Source: <a href="https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/">DoorDash Engineering</a></li>
-<li>Source: <a href="https://www.infoq.com/news/2026/11/doordash-dispatch-redesign/">InfoQ</a></li>
-</ul>
+<p>Matching orders to riders grows quadratically. Doubling both orders and riders makes the combinations about four times larger, which limits how much one dispatch computation can handle.</p>
+<p>DoorDash published this architecture on October 20, 2026. Its legacy monolith scaled roughly with problem size squared, and peak demand reached nearly four times capacity, a company figure. The fix splits the work in two. A coordinator owns the dispatch lifecycle, global state, and business rules. Stateless compute workers run the optimization, routing heuristics, and model inference on local geographic clusters sent over gRPC, a remote procedure call system, which is how one program asks another to run a function over the network.</p>
+<p>A small example shows the gain. With 100 orders and 100 riders there are 10,000 pairs, and doubling makes 40,000. Four clusters of 50 orders and 50 riders hold 2,500 pairs each, solve in parallel, and reconciliation then merges the boundary results where clusters meet.</p>
+<p>Speed inside each worker matters too. Latency-sensitive models run inside workers through ONNX Runtime, a model execution engine, at single-digit-millisecond latency, while heavier policy evaluations run in isolated remote clusters. Migration used shadow testing, then controlled switchback experiments. Company figures report throughput rose tenfold, over 99.96% of runs finished under 20 seconds, and availability stayed above 99.99% through Super Bowl Sunday despite a 10% week-over-week peak surge. Related dispatch learning was covered in the <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: DoorDash dispatch learning</a>.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/how-doordash-built-a-next-generation-real-time-dispatch-platform/">DoorDash Engineering</a>, <a href="https://www.infoq.com/news/2026/11/doordash-dispatch-redesign/">InfoQ</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

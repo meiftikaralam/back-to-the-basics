@@ -41,39 +41,19 @@
 <p><em>Backfill edition, researched in December 2026.</em></p>
 <h2>This month</h2>
 <h3>1. New York City raises its delivery pay floor, and the two pay methods split the market</h3>
-<ul>
-<li>April 1, 2024: minimum pay for restaurant delivery workers rose to $19.56 per hour before tips, replacing $18.96 after a 3.15% inflation adjustment.</li>
-<li>Covers third-party restaurant delivery and couriers in New York City, United States. Grocery apps uncovered in 2024.</li>
-<li>The Department of Consumer and Worker Protection (DCWP) enforces it and publishes quarterly app-report data.</li>
-<li>Q2 2024: average $22.48 per hour total, $19.88 pay plus $2.60 tips. On-call hours fell 72% year over year. Deliveries per hour rose 1.39 to 2.35.</li>
-<li>Total hours fell 38%, trip hours rose 7%, on-call share fell from about 57% to about 26%. Apps scheduled logins; workers protested lockouts in March 2024 reporting.</li>
-<li>Tips per hour fell 52% to $2.60. DCWP blames interface changes discouraging tipping, including tip prompts moved after checkout.</li>
-<li>Merchants paid $5.63 per delivery on average, 19.7% of order subtotal. Consumer fees averaged $7.79, up 60%. Earnings per worker rose 66%; hours per worker fell 21%.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Trip time: trip start to final drop-off or cancellation. On-call time: connected time outside trips.</li>
-<li>Standard Method: each worker gets rate × own trip time; all workers together get rate × combined trip plus on-call time. Waiting costs the app.</li>
-<li>Alternative Method: trip time only, at floor ÷ 60% = $32.60 per trip hour. On-call earns nothing extra.</li>
-<li>Example: 100 trip hours, 60 on-call: Standard floor $3,129.60, Alternative $3,260. At 100 on-call hours: Standard $3,912, Alternative still $3,260.</li>
-<li>Seattle used a per-offer engaged minutes-and-miles floor. California: engaged time at 120% of applicable minimum wage.</li>
-</ul>
-<ul>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: the Seattle per-offer pay formula</a></li>
-<li>Source: <a href="https://www.nyc.gov/site/dca/workers/Delivery-Worker-Public-Hearing-Minimum-Pay-Rate.page?utm_medium=email&amp;utm_name&amp;utm_source=govdelivery">New York City DCWP minimum pay rate page</a></li>
-</ul>
+<p>New York City, United States, sets minimum pay for restaurant delivery workers. On April 1, 2024, it rose to $19.56 per hour before tips, replacing $18.96 after a 3.15% inflation adjustment. It covers third-party restaurant delivery and couriers; grocery apps were uncovered in 2024. The Department of Consumer and Worker Protection (DCWP) enforces it and publishes quarterly app-report data.</p>
+<p>In Q2 2024, average pay was $22.48 per hour total: $19.88 pay plus $2.60 tips. On-call hours fell 72% year over year; deliveries per hour rose from 1.39 to 2.35. Total hours fell 38%, trip hours rose 7%, and on-call share fell from about 57% to about 26%. Apps scheduled logins; workers protested lockouts in March 2024 reporting.</p>
+<p>Tips per hour fell 52%, to $2.60. DCWP blames interface changes discouraging tipping, including tip prompts moved after checkout. Merchants paid $5.63 per delivery on average, 19.7% of the order subtotal. Consumer fees averaged $7.79, up 60%. Earnings per worker rose 66%, while hours per worker fell 21%.</p>
+<p>Underneath sit two pay clocks. Trip time runs from trip start to final drop-off or cancellation; on-call time is connected time outside trips. Under the Standard Method, each worker gets rate × own trip time, and all workers together get rate × combined trip plus on-call time — waiting costs the app. Under the Alternative Method, trip time only, at floor ÷ 60% = $32.60 per trip hour; on-call earns nothing extra.</p>
+<p>With 100 trip hours and 60 on-call hours, the Standard floor is $3,129.60, the Alternative $3,260. At 100 on-call hours, Standard rises to $3,912; Alternative stays $3,260. Seattle used a per-offer engaged minutes-and-miles floor: <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: the Seattle per-offer pay formula</a>. California pays engaged time at 120% of applicable minimum wage.</p>
+<p>Source: <a href="https://www.nyc.gov/site/dca/workers/Delivery-Worker-Public-Hearing-Minimum-Pay-Rate.page?utm_medium=email&amp;utm_name&amp;utm_source=govdelivery">New York City DCWP minimum pay rate page</a></p>
 <h2>Learn</h2>
 <h3>Pay clocks: engaged time against connected time</h3>
-<ul>
-<li>Connected time: login to logout, waiting included. Engaged time (trip time in New York City): acceptance to drop-off or cancellation. Waiting inside connected time is on-call time.</li>
-<li>Utilization = engaged ÷ connected. Six engaged hours in 10 connected gives 60%.</li>
-<li>DCWP set the 60% divisor from Uber Eats, Grubhub, and DoorDash average weekly utilization, January 2021 to June 2022. From April 1, 2024, Alternative Method needs at least 53% utilization, with two pay periods a year allowed below.</li>
-<li>Example: 10 connected, 6 engaged. Alternative: 6 × $32.60 = $195.60, or $19.56 per connected hour. Standard individual guarantee: 6 × $19.56 = $117.36; aggregate counts all 10 hours, contributing $195.60.</li>
-<li>Five engaged hours: $163.00, $16.30 per connected hour. Seven engaged: $228.20, $22.82 per connected hour.</li>
-<li>Connected floors price idle supply; engaged floors leave it free, stretching waits. Judge claims by both clocks.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: the Seattle per-offer pay formula</a></li>
-<li>Source: <a href="https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&amp;requestId=20251217022&amp;requestStatus=Archived&amp;documentId=43191">DCWP Notice of Adoption restating the 2023 minimum pay rule methods</a></li>
-</ul>
+<p>Connected time runs login to logout, waiting included. Engaged time (trip time in New York City) runs acceptance to drop-off or cancellation. Waiting inside connected time is on-call time.</p>
+<p>Utilization is engaged ÷ connected: six engaged hours in 10 connected gives 60%. DCWP set the 60% divisor from Uber Eats, Grubhub, and DoorDash average weekly utilization, January 2021 to June 2022. From April 1, 2024, the Alternative Method needs at least 53% utilization, with two pay periods a year allowed below.</p>
+<p>The same worker looks different under each method. In 10 connected hours with 6 engaged, the Alternative Method pays 6 × $32.60 = $195.60, or $19.56 per connected hour. The Standard Method&#x27;s individual guarantee is 6 × $19.56 = $117.36, while its aggregate counts all 10 hours and contributes $195.60. With five engaged hours, pay is $163.00, or $16.30 per connected hour. With seven engaged hours, pay is $228.20, or $22.82 per connected hour.</p>
+<p>Connected floors price idle supply; engaged floors leave waiting free, stretching waits. Judge claims by both clocks. See <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: the Seattle per-offer pay formula</a>.</p>
+<p>Source: <a href="https://a856-cityrecord.nyc.gov/Search/GetFile?sectionId=4&amp;requestId=20251217022&amp;requestStatus=Archived&amp;documentId=43191">DCWP Notice of Adoption restating the 2023 minimum pay rule methods</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

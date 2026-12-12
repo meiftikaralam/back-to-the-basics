@@ -41,48 +41,23 @@
 <p><em>Backfill edition, researched December 2026.</em></p>
 <h2>This month&#x27;s stories</h2>
 <h3>1. DoorDash answers travel-time questions from a precomputed grid</h3>
-<ul>
-<li>United States marketplace DoorDash published Geo-Grid-Cache on March 25, 2025. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-01.html">January 2025 edition: precomputed travel-time grids</a></li>
-<li>Cache: 5 milliseconds, 25.1% deviation; in-house routing: 100 milliseconds, 18.0% (company figures).</li>
-<li>Straight-line: 2 milliseconds, 56.7% deviation (company figures).</li>
-<li>Deviation means average percentage error against realised times; lower is better.</li>
-<li>Third-party routing: 22.1%, 200 milliseconds, 1,000 queries per second (company figures).</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>About 6 billion H3 hexagonal cell-pair estimates span three tiers (company figures); fine cells cover one mile, coarse cells reach 100 miles.</li>
-<li>Open Source Routing Machine (OSRM) ran inside Spark on Databricks, speeding generation up to 10 times (company figure).</li>
-<li>Redis serves lookups; 1,000 pairs take about 5 seconds sequentially, versus 100 seconds by engine.</li>
-<li>Average-traffic tables go stale during closures; rebuild cadence was unstated. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: arrival-time prediction</a></li>
-<li>Source: <a href="https://careersatdoordash.com/blog/doordash-fast-travel-estimates/">DoorDash</a></li>
-</ul>
+<p>DoorDash is a United States delivery marketplace. On March 25, 2025, it published Geo-Grid-Cache, its system for answering travel-time questions from a precomputed grid: <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-01.html">January 2025 edition: precomputed travel-time grids</a>.</p>
+<p>The reason is speed, because dispatch asks for travel times constantly. The cache answers in 5 milliseconds with 25.1 percent deviation, while DoorDash&#x27;s in-house routing takes 100 milliseconds with 18.0 percent deviation, company figures. Deviation means average percentage error against realised times, and lower is better. A straight-line estimate takes 2 milliseconds with 56.7 percent deviation. Third-party routing sits at 22.1 percent and 200 milliseconds, limited to 1,000 queries per second, also company figures.</p>
+<p>Underneath, about 6 billion H3 hexagonal cell-pair estimates span three tiers, company figures. Fine cells cover one mile and coarse cells reach 100 miles. The Open Source Routing Machine, or OSRM, ran inside Spark on Databricks to build the tables, speeding generation up to 10 times, a company figure. Redis serves the lookups, so 1,000 pairs take about 5 seconds one after another, against 100 seconds by engine.</p>
+<p>Average-traffic tables go stale during closures, and DoorDash did not state its rebuild cadence. Arrival-time prediction has the same freshness problem: <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: arrival-time prediction</a>.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/doordash-fast-travel-estimates/">DoorDash</a></p>
 <h3>2. Massachusetts pools driver hours across Uber and Lyft for benefits</h3>
-<ul>
-<li>Uber and Lyft Massachusetts drivers entered 2025 under a pay-and-benefits settlement announced June 27, 2024, covering ride-hailing and excluding food delivery.</li>
-<li>Floor: $33.48 per engaged hour from January 2025, up from $32.50 on August 15, 2024 (official figures, Massachusetts Attorney General).</li>
-<li>Engaged time includes pickup travel and the trip. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: pay clocks</a></li>
-<li>Combined payment: $175 million — Uber $148 million, Lyft $27 million (official figures).</li>
-<li>Sick leave: one hour per 30 worked, maximum 40 yearly; accident cover reaches $1 million; paid family and medical leave stipend began January 30, 2025 (official materials). Example: 40 hours earning $1,200 receives a $139.20 top-up to $1,339.20.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Two-week average earnings below the floor get topped up.</li>
-<li>Health stipends need over 15 weekly hours, pooled across both platforms.</li>
-<li>Rivals report hours into shared quarterly calculations without sharing trip data.</li>
-<li>Benefits attach to the driver; contributions follow platform use.</li>
-<li>Source: <a href="https://www.mass.gov:443/news/ag-campbell-reaches-nation-leading-settlement-with-uber-and-lyft-secures-landmark-wages-benefits-and-protections-for-drivers">Attorney-General</a>; <a href="https://WWW.mass.gov/doc/ago-presentation-uberlyft-settlement-and-what-it-means-for-drivers-0/download">presentation</a></li>
-</ul>
+<p>Uber and Lyft are ride-hailing companies. Their Massachusetts drivers entered 2025 under a pay-and-benefits settlement announced on June 27, 2024, covering ride-hailing and excluding food delivery.</p>
+<p>The floor is $33.48 per engaged hour from January 2025, up from $32.50 on August 15, 2024, using official figures from the Massachusetts Attorney General. Engaged time includes pickup travel and the trip itself: <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: pay clocks</a>.</p>
+<p>The combined payment is $175 million, with Uber paying $148 million and Lyft $27 million, official figures. Sick leave accrues at one hour per 30 worked, up to 40 hours a year. Accident cover reaches $1 million, and a paid family and medical leave stipend began on January 30, 2025, according to official materials. In the official example, 40 hours earning $1,200 receives a $139.20 top-up to $1,339.20.</p>
+<p>Underneath, hours pool across both platforms. Two-week average earnings below the floor get topped up, and health stipends need over 15 hours a week pooled across Uber and Lyft. The rivals report hours into shared quarterly calculations without sharing trip data. Benefits attach to the driver, and contributions follow platform use.</p>
+<p>Source: <a href="https://www.mass.gov:443/news/ag-campbell-reaches-nation-leading-settlement-with-uber-and-lyft-secures-landmark-wages-benefits-and-protections-for-drivers">Attorney-General</a>; <a href="https://WWW.mass.gov/doc/ago-presentation-uberlyft-settlement-and-what-it-means-for-drivers-0/download">presentation</a></p>
 <h2>Learn</h2>
 <h3>Fraud rules with backtesting and shadow mode: how a rule earns production</h3>
-<ul>
-<li>Fraud rules allow, flag, or block checkouts within milliseconds; DoorDash described its pipeline on March 9, 2026.</li>
-<li>Backtesting replays history, estimating fraud caught and honest customers blocked.</li>
-<li>Shadow mode scores live traffic without applying decisions.</li>
-<li>Experiments compare variants on isolated cohorts before gradual enforcement.</li>
-<li>Scale: about 10,000 requests per second at peak, 15,000 facts, thousands of rules (company figures); configuration-based rules cut safe rollout time by over 80% (company figure).</li>
-<li>Illustrative narrowing: 4,000 blocks with 800 honest customers becomes 2,600 blocks with 150.</li>
-<li>Source: <a href="https://careersatdoordash.com/blog/doordash-fraud-insights-from-building-a-real-time-rules-engine/">DoorDash</a>; <a href="https://www.dispatchtrack.com/news/dt-agent">DispatchTrack</a>; <a href="https://www.klarna.com/international/press/doordash-partners-with-klarna-to-offer-us-customers-even-more-convenience">Klarna</a>; <a href="https://careersatdoordash.com/blog/ship-to-production-darkly-moving-fast-staying-safe-with-ml-deployments/">dark-shipping</a></li>
-</ul>
+<p>A fraud rule allows, flags, or blocks a checkout within milliseconds. DoorDash described its pipeline for building these rules on March 9, 2026.</p>
+<p>A new rule earns its place in stages. Backtesting replays history, estimating fraud caught and honest customers blocked. Shadow mode then scores live traffic without applying decisions, so real behaviour can be watched safely. Experiments compare variants on isolated groups before enforcement grows gradually.</p>
+<p>The scale explains the care: about 10,000 requests per second at peak, 15,000 facts, and thousands of rules, company figures. Configuration-based rules cut safe rollout time by over 80 percent, also a company figure. In an illustrative example, 4,000 blocks including 800 honest customers narrows to 2,600 blocks including 150 honest customers.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/doordash-fraud-insights-from-building-a-real-time-rules-engine/">DoorDash</a>; <a href="https://www.dispatchtrack.com/news/dt-agent">DispatchTrack</a>; <a href="https://www.klarna.com/international/press/doordash-partners-with-klarna-to-offer-us-customers-even-more-convenience">Klarna</a>; <a href="https://careersatdoordash.com/blog/ship-to-production-darkly-moving-fast-staying-safe-with-ml-deployments/">dark-shipping</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

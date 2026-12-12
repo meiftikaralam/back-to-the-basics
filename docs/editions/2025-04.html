@@ -41,43 +41,26 @@
 <p><em>Backfill edition, researched in December 2026.</em></p>
 <h2>This month</h2>
 <h3>1. New York City raises its delivery pay floor to $21.44 an hour</h3>
-<ul>
-<li>April 1, 2025: minimum pay, app-based restaurant delivery workers, New York City, United States, rose to $21.44/hour before tips, from $19.56 (April 2024).</li>
-<li>The Department of Consumer and Worker Protection (DCWP) applied 7.41% inflation (December 2022–December 2024) to the $19.96 final phase-in rate.</li>
-<li>December 26, 2025: DCWP final rule covers restaurant/grocery apps; all-delivery rate due early 2027. 2026: $22.13, first pay period on/after April 1, 2026 (+3.2%).</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: the $19.56 rate and the two pay clocks</a></li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Standard Method prices trip plus combined trip/on-call time. Alternative pays trip time only at rate÷60%≈$35.73/trip-hour ($0.596/minute; connected≈$0.357/minute).</li>
-<li>The 60% divisor assumes trip time is 60% of connected time, so cheaper method flips with trip share: 1,000 connected/550 trip hours→Standard $21,440, Alternative≈$19,653; at 700 trip hours, Alternative≈$25,013. Scheduling/dispatch density set cost; rate/window/divisor need versioned parameters.</li>
-<li>Source: <a href="https://www.nyc.gov/site/dca/workers/Delivery-Worker-Public-Hearing-Minimum-Pay-Rate.page?utm_medium=email&amp;utm_name&amp;utm_source=govdelivery">DCWP pay page</a></li>
-</ul>
+<p>New York City, in the United States, sets minimum pay for app-based restaurant delivery workers. On April 1, 2025, the rate rose to $21.44 an hour before tips, up from $19.56 in April 2024.</p>
+<p>The reason is inflation. The Department of Consumer and Worker Protection, or DCWP, applied 7.41 percent inflation from December 2022 to December 2024 to the $19.96 final phase-in rate: <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition: the $19.56 rate and the two pay clocks</a>.</p>
+<p>Coverage keeps widening. On December 26, 2025, DCWP issued a final rule covering restaurant and grocery apps, with an all-delivery rate due in early 2027. The rate reaches $22.13 in 2026, from the first pay period on or after April 1, 2026, up 3.2 percent.</p>
+<p>Underneath, platforms choose between two methods. The Standard Method prices the trip plus combined trip and on-call time. The Alternative Method pays trip time only, at the rate divided by 60 percent, about $35.73 per trip-hour or $0.596 per minute. Connected time works out at about $0.357 per minute.</p>
+<p>The 60 percent divisor assumes trip time is 60 percent of connected time, and that assumption decides which method costs less. With 1,000 connected hours and 550 trip hours, Standard costs $21,440 and Alternative about $19,653. With 700 trip hours, Alternative costs about $25,013. Scheduling and dispatch density set the cost, so rate, window, and divisor need versioned parameters.</p>
+<p>Source: <a href="https://www.nyc.gov/site/dca/workers/Delivery-Worker-Public-Hearing-Minimum-Pay-Rate.page?utm_medium=email&amp;utm_name&amp;utm_source=govdelivery">DCWP pay page</a></p>
 <h3>2. Bringg computes delivery slots from live fleet capacity at checkout</h3>
-<ul>
-<li>April 22, 2025: Bringg (last-mile platform) launched Dynamic Delivery Slots: cart windows from live capacity.</li>
-<li>Company-cited survey: 79% will not rebuy after poor delivery; base unstated. No outcome numbers published.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Inputs: fleet capacity, order requirements, driver compliance, customer profile, service area, service level agreements (SLAs, agreed promise, example two hours), hourly blackouts.</li>
-<li>Bookings consume capacity; windows recalculate; unservable windows never display. Slots discount underused times, prefer repeat customers. Stale feeds: main risk.</li>
-<li>Source: <a href="https://www.prnewswire.com/news-releases/bringg-dynamic-delivery-slots-increases-cart-conversion-and-customer-loyalty-with-accurate-ecommerce-delivery-promises-302434948.html">Bringg release, PR Newswire</a></li>
-</ul>
+<p>Bringg is a last-mile delivery platform. On April 22, 2025, it launched Dynamic Delivery Slots, building cart delivery windows from live fleet capacity. A window shown at checkout should match the fleet that can serve it.</p>
+<p>Bringg cited a survey in which 79 percent of customers will not buy again after poor delivery. The survey base was unstated, and no outcome numbers were published.</p>
+<p>Underneath, the calculation reads fleet capacity, order requirements, driver compliance, customer profile, and service area together. It also reads service level agreements, or SLAs, the agreed promises such as delivery within two hours, plus hourly blackouts. Each booking consumes capacity and windows recalculate, so an unservable window never displays. Slots can discount underused times and prefer repeat customers. Stale capacity feeds are the main risk.</p>
+<p>Source: <a href="https://www.prnewswire.com/news-releases/bringg-dynamic-delivery-slots-increases-cart-conversion-and-customer-loyalty-with-accurate-ecommerce-delivery-promises-302434948.html">Bringg release, PR Newswire</a></p>
 <h2>Learn</h2>
 <h3>Anomaly detection over many small segments: spotting a fraud trend early</h3>
-<ul>
-<li>Fraud starts small in one slice (example: one retailer&#x27;s refunds). Segment=one dimension-value combination (country/business/platform); segments overlap.</li>
-<li>DoorDash (United States delivery marketplace), September 15, 2025: daily single/paired/tripled-dimension metrics, hundreds of millions of segments, absolute/relative (refund $÷order $).</li>
-<li>Test: 21 baseline days, seven-day gap, day 28 over six standard deviations above baseline mean, plus a business-significance threshold. Example: mean 40, deviation 5, threshold 70, day 28 at 85.</li>
-<li>Flags cluster (parents/children/siblings sharing two of three values): several thousand daily→20–60 clusters, consumer/Dasher (driver) fraud (company figures).</li>
-<li>DuckDB (in-memory analytical database) aggregates in under 10 minutes/day (company figures). DoorDash reports over 60% of new fraud trends found here, detection from over 100 days to under three, tens of millions saved yearly (company claim, method undisclosed).</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-03.html">March 2025 edition: fraud-rule backtesting</a></li>
-<li>Source: <a href="https://careersatdoordash.com/blog/doordash-anomaly-detection-platform-to-catch-fraud-trends/">DoorDash post</a></li>
-</ul>
-<ul>
-<li>Also tracked: <a href="https://www.prnewswire.com/in/news-releases/aramex-partners-with-shipsy-to-enhance-last-mile-efficiency-and-productivity-using-ai-302427507.html">Aramex–Shipsy agreement</a></li>
-</ul>
+<p>Fraud starts small in one slice, such as one retailer&#x27;s refunds. A segment is one combination of dimension values, such as country, business, and platform, and segments overlap.</p>
+<p>DoorDash, a United States delivery marketplace, described its approach on September 15, 2025. It computes daily metrics across single, paired, and tripled dimensions, covering hundreds of millions of segments, in absolute terms and relative terms such as refund dollars divided by order dollars.</p>
+<p>Each segment faces a test: 21 baseline days, a seven-day gap, then day 28 over six standard deviations above the baseline mean, plus a business-significance threshold. In an example, a mean of 40 and deviation of 5 give a threshold of 70, and day 28 reaches 85.</p>
+<p>Flags cluster where parent, child, and sibling segments share two of three values. Several thousand daily flags narrow to 20 to 60 clusters covering consumer and Dasher fraud, company figures. A Dasher is a DoorDash delivery driver. DuckDB, an in-memory analytical database, aggregates in under 10 minutes a day, company figures.</p>
+<p>DoorDash reports over 60 percent of new fraud trends found this way, detection falling from over 100 days to under three, and tens of millions saved yearly, a company claim with method undisclosed: <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2025-03.html">March 2025 edition: fraud-rule backtesting</a>.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/doordash-anomaly-detection-platform-to-catch-fraud-trends/">DoorDash post</a></p>
+<p>Also tracked: <a href="https://www.prnewswire.com/in/news-releases/aramex-partners-with-shipsy-to-enhance-last-mile-efficiency-and-productivity-using-ai-302427507.html">Aramex–Shipsy agreement</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

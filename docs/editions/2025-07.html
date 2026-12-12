@@ -41,58 +41,25 @@
 <p><em>Backfill edition, researched December 2026 from July 2025 sources.</em></p>
 <h2>This month&#x27;s stories</h2>
 <h3>1. Uber teaches its matcher to value where a trip ends</h3>
-<ul>
-<li>Uber (United States ridesharing/delivery) published this July 2, 2025.</li>
-<li>Switchback tests: earnings +0.52% (≈$1 on $200/day), cancellations −2.2% (≈98/100) (company figures); 400+ cities.</li>
-<li>Related: <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: DoorDash dispatch trade-offs</a></li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Reinforcement learning learns from later outcomes; the value function estimates each driver state&#x27;s (place/time) future reward.</li>
-<li>Completed trips train positive; idling in low-demand places trains at zero reward, discounting dead ends.</li>
-<li>Value tilts normal ranking, retrains weekly, auto-scales down when quality degrades; also used for autonomous vehicle matching/repositioning.</li>
-<li>Source: <a href="https://www.uber.com/bd/en/blog/reinforcement-learning-for-modeling-marketplace-balance/">Uber Engineering</a></li>
-</ul>
+<p>Uber is a United States ridesharing and delivery company. On July 2, 2025, it published how its matcher values where a trip ends: busy areas leave drivers near the next request, quiet areas can leave them idle. In switchback tests alternating systems in time blocks, earnings rose 0.52 percent, about $1 on $200 a day, and cancellations fell 2.2 percent, about 98 per 100, company figures across over 400 cities. See <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition: DoorDash dispatch trade-offs</a>.</p>
+<p>Underneath is reinforcement learning, learning from later outcomes. The value function estimates future reward per driver state, place and time. Completed trips train positive; idling in low-demand places trains at zero, discounting dead ends. Value tilts ranking, retrains weekly, and auto-scales down as quality degrades. It also serves autonomous vehicle matching and repositioning.</p>
+<p>Source: <a href="https://www.uber.com/bd/en/blog/reinforcement-learning-for-modeling-marketplace-balance/">Uber Engineering</a></p>
 <h3>2. Bmart times rider arrivals to the minute packing finishes</h3>
-<ul>
-<li>Delivery Hero (Germany), July 16, 2025, on Bmart (Woowa, South Korea).</li>
-<li>Scheduled outbound processing: 11.6→9.4 minutes (−19%); rider pickup wait 0.75→0.1 minutes (−86%+) (company figures, pilots).</li>
-<li>Waits &gt;5 minutes: 5.9%→0.4% (≈59→4/1,000 pickups); &gt;10 minutes: 0.8%→0.04% (company figures).</li>
-<li>Ready-time error: 4.9→3.15 minutes standard deviation (−35.7%); pilot sizes unstated.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Scheduled packing spreads into quiet, freshness-safe slots: 15–18% of orders per 10 minutes (company figures).</li>
-<li>Ready time now uses live staffing/queue, replacing a fixed 10-minute estimate; validated in deterministic event-replay simulation.</li>
-<li>Source: <a href="https://deliveryhero.jobs/blog/optimizing-outbound-operations-through-bmart-oms-order-management/">Delivery Hero Tech</a></li>
-</ul>
+<p>Delivery Hero, a German delivery company, reported July 16, 2025 on Bmart, run by Woowa in South Korea. Bmart retimed packing and ready-time prediction so riders arrive as packing finishes. In pilots, company figures, scheduled outbound processing fell from 11.6 to 9.4 minutes, down 19 percent. Rider pickup wait fell from 0.75 to 0.1 minutes, down over 86 percent. Waits over 5 minutes fell from 5.9 percent to 0.4 percent, about 59 to 4 per 1,000 pickups, and waits over 10 minutes fell from 0.8 percent to 0.04 percent. Ready-time error fell from 4.9 to 3.15 minutes standard deviation, down 35.7 percent. Pilot sizes are unstated.</p>
+<p>Scheduled packing spreads orders into quiet, freshness-safe slots, 15 to 18 percent per 10 minutes, company figures. Ready time uses live staffing and queue, replacing a fixed 10-minute estimate, validated in deterministic event-replay simulation before launch.</p>
+<p>Source: <a href="https://deliveryhero.jobs/blog/optimizing-outbound-operations-through-bmart-oms-order-management/">Delivery Hero Tech</a></p>
 <h3>3. Delhivery buys Ecom Express and retires its network</h3>
-<ul>
-<li>Delhivery (India&#x27;s largest integrated logistics provider) completed buying rival Ecom Express July 18, 2025.</li>
-<li>Bought 99.87% for ≈Rs 1,369 crore (≈$160 million at ≈Rs 86/$; one crore = ten million rupees).</li>
-<li>April 2025 approval: ≤Rs 1,407 crore for ≥99.4%; amended July 17.</li>
-<li>Only 7 Ecom facilities kept long-term; volume intake ended quarter ended June 2025 (company disclosures).</li>
-<li>Express parcels, quarter ended September 30, 2025: 246 million vs 185 million year-earlier (+32%).</li>
-<li>Integration cost that quarter Rs 90 crore (≈$10 million); guidance Rs 300 crore (≈$35 million, ≈22% of price) (company figures).</li>
-<li>Source: <a href="https://www.delhivery.com/uploads/2025/11/PressRelease_Q2FY26.pdf">Delhivery Q2 FY26 release</a>; <a href="https://nsearchives.nseindia.com/corporate/DELHIVERYLTD_17072025220255_Reg_30_Disclosure_SPA_Amendment.pdf">share purchase filing, July 17, 2025</a></li>
-</ul>
+<p>Delhivery is India&#x27;s largest integrated logistics provider. On July 18, 2025, it completed buying rival Ecom Express, taking 99.87 percent for about Rs 1,369 crore, about $160 million at about Rs 86 to the US dollar. One crore is ten million rupees. April 2025 approval allowed up to Rs 1,407 crore for at least 99.4 percent, amended July 17.</p>
+<p>The reason is volume on one network. Only 7 Ecom facilities stay long-term, and volume intake ended in the quarter ended June 2025, company disclosures. Express parcels in the quarter ended September 30, 2025 reached 246 million against 185 million a year earlier, up 32 percent. Integration cost that quarter was Rs 90 crore, about $10 million, with guidance of Rs 300 crore, about $35 million, about 22 percent of the price, company figures.</p>
+<p>Sources: <a href="https://www.delhivery.com/uploads/2025/11/PressRelease_Q2FY26.pdf">Delhivery Q2 FY26 release</a>; <a href="https://nsearchives.nseindia.com/corporate/DELHIVERYLTD_17072025220255_Reg_30_Disclosure_SPA_Amendment.pdf">share purchase filing, July 17, 2025</a></p>
 <h2>Learn</h2>
 <h3>Route density: why cost per delivery falls as stops per route rise</h3>
-<ul>
-<li>Density (stops/route-hour or /km²) spreads fixed cost; doubling orders cuts spacing ≈29%, again ≈29%.</li>
-<li>Flat door time floors cost per stop.</li>
-<li>Illustration: $240 fixed cost = $6.00/stop at 40 stops, $4.00 at 60, $3.00 at 80.</li>
-<li>3 door-minutes/stop caps an hour at 20 stops; travel 2 min/stop → 12/hour, 1 min → 15/hour (+25%).</li>
-<li>Levers: batching, wider windows, pickup points, smaller areas.</li>
-<li>Related: <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-03.html">March 2024 edition: batching economics</a></li>
-<li>Source: <a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash Engineering</a></li>
-</ul>
+<p>Route density is stops per route-hour or square kilometre, spreading fixed cost over more stops. Doubling orders cuts spacing about 29 percent, again about 29 percent. Flat door time floors cost per stop. Illustration: $240 fixed cost is $6.00 per stop at 40 stops, $4.00 at 60, $3.00 at 80. At 3 door-minutes per stop, an hour caps at 20 stops; 2 travel minutes gives 12 an hour, 1 minute gives 15, up 25 percent. Levers: batching, wider windows, pickup points, smaller areas. See <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-03.html">March 2024 edition: batching economics</a>.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash Engineering</a></p>
 <h2>Research queue</h2>
-<ul>
-<li>Grab DispatchGym (July 7, 2025): dispatch simulator, directional accuracy, no production numbers. <a href="http://engineering.grab.com/techblog_-dispatchgym">Grab Engineering</a></li>
-<li>Bihar gig-worker Act (July 2025): welfare board, cross-platform IDs, reported 1–2% fee; commencement unconfirmed. <a href="https://uniglobalunion.org/news/historic-law-passed-in-patna-india-for-gig-and-platform-workers-after-strikes-and-union-pressure/">UNI Global Union</a></li>
-<li>Delhivery Lucknow hub (July 22, 2025): two sortation systems, 5,000 shipments/hour, +40% regional capacity, base unstated (company figures). <a href="https://v3.delhivery.com/press-release/delhivery-launches-state-of-the-art-lucknow-hub">Delhivery</a></li>
-</ul>
+<p>Grab DispatchGym (July 7, 2025): dispatch simulator, directional accuracy, no production numbers. <a href="http://engineering.grab.com/techblog_-dispatchgym">Grab Engineering</a></p>
+<p>Bihar gig-worker Act (July 2025): welfare board, cross-platform IDs, reported 1–2% fee; commencement unconfirmed. <a href="https://uniglobalunion.org/news/historic-law-passed-in-patna-india-for-gig-and-platform-workers-after-strikes-and-union-pressure/">UNI Global Union</a></p>
+<p>Delhivery Lucknow hub (July 22, 2025): two sortation systems, 5,000 shipments/hour, +40% regional capacity, base unstated (company figures). <a href="https://v3.delhivery.com/press-release/delhivery-launches-state-of-the-art-lucknow-hub">Delhivery</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

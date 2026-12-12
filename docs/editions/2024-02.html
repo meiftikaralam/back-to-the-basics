@@ -41,37 +41,19 @@
 <p><em>Backfill edition, researched in December 2026. One candidate cleared the gates, so one story and a longer Learn piece.</em></p>
 <h2>This month</h2>
 <h3>1. Shadowfax raises $100 million to expand a shared delivery network</h3>
-<ul>
-<li>Shadowfax, an Indian third-party logistics company headquartered in Bengaluru, India, raised $100 million, Series E, announced February 27, 2024.</li>
-<li>Some secondary transactions included: existing shareholders sell, money goes to them.</li>
-<li>Capital supports express parcel and middle-mile expansion, plus last-mile coverage for e-commerce and quick commerce clients.</li>
-<li>Middle-mile: parcel movement between sorting hubs and city stations, before the final ride.</li>
-<li>Company figures as reported by TechCrunch: over 2,500 cities, 15,000-plus pincodes (Indian postal code areas), over 2 million packages daily, over 125,000 monthly active delivery partners.</li>
-<li>Company figures: 35 percent yearly growth, over $220 million raised since 2015. Volume over partners implies about 16 packages per active partner daily, mixing full-time and part-time riders.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>One fleet, one sorting network, many brands. Brands buy capacity instead of hiring riders city by city.</li>
-<li>Flow: brand hands over parcel, middle-mile to destination hub, sort to local station, partner delivers.</li>
-<li>More brands mean more parcels per route, less empty riding, lower cost per delivery.</li>
-<li>Ten-minute quick commerce usually keeps brand-owned riders near dark stores. Shadowfax serves it via a hyperlocal arm, same-day and next-day, per the company.</li>
-</ul>
-<ul>
-<li>Source: <a href="https://techcrunch.com/2024/02/27/shadowfax-speeds-ahead-with-100m-funding-as-instant-delivery-boom-fuels-growth/?mod=djemlogistics_h">TechCrunch</a></li>
-</ul>
+<p>Shadowfax is an Indian third-party logistics company headquartered in Bengaluru, India. On February 27, 2024, it announced a $100 million Series E funding round. Some secondary transactions were included, which means existing shareholders sold shares and that money went to them.</p>
+<p>The capital supports expansion in express parcel and middle-mile services, plus last-mile coverage for e-commerce and quick commerce clients. The middle-mile is the parcel movement between sorting hubs and city stations, before the final ride to the customer. The last mile is that final ride itself.</p>
+<p>The network is already large. Company figures as reported by TechCrunch put it at over 2,500 cities and 15,000-plus pincodes, which are Indian postal code areas. It handles over 2 million packages daily, with over 125,000 monthly active delivery partners. Company figures also show 35 percent yearly growth and over $220 million raised since 2015. Volume over partners implies about 16 packages per active partner daily, mixing full-time and part-time riders.</p>
+<p>The reason brands use a shared network is cost. One fleet and one sorting network serve many brands, so brands buy capacity instead of hiring riders city by city. The flow runs from the brand handing over a parcel, through the middle-mile to the destination hub, then sorting to a local station, and finally a partner delivers it. More brands mean more parcels per route, less empty riding, and a lower cost per delivery.</p>
+<p>Quick commerce works differently. Ten-minute delivery usually keeps brand-owned riders near dark stores, the small warehouses set up only for online orders. Shadowfax serves quick commerce through a hyperlocal arm, with same-day and next-day delivery, per the company.</p>
+<p>Source: <a href="https://techcrunch.com/2024/02/27/shadowfax-speeds-ahead-with-100m-funding-as-instant-delivery-boom-fuels-growth/?mod=djemlogistics_h">TechCrunch</a></p>
 <h2>Learn</h2>
 <h3>The vehicle routing problem with time windows, in plain words</h3>
-<ul>
-<li>Vehicle routing problem: given stops, a start point, and travel times, find routes visiting every stop at lowest total cost.</li>
-<li>Time windows add earliest and latest arrival per stop. Arriving after a window closes makes a route invalid.</li>
-<li>Feasibility: every window and capacity limit respected, such as parcels a rider can carry.</li>
-<li>Example: 6:00 evening start, three parcels. A is 10 minutes away, window ends 6:20. B is 15 minutes past A, ends 7:00. C is 8 minutes the other way, ends 6:15. Every order misses one window, so dispatch adds a second rider for C.</li>
-<li>DoorDash, a United States delivery marketplace, formulates assignment and routing together as a mixed-integer program, solved commercially.</li>
-<li>Company figures: up to 10 times faster than its earlier matching algorithm, 34 times faster on average than an open-source solver, outputs matching the old optimizer over 99 percent in side-by-side tests.</li>
-<li>Watch: stops inside windows, rider time per delivery, solve time per cycle.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: arrival-time prediction as a routing baseline plus a learned correction</a></li>
-<li>Source: <a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash Engineering</a></li>
-</ul>
+<p>Every delivery network must decide which rider takes which stops, and in what order. That decision has a name: the vehicle routing problem. Given the stops, a start point, and travel times, the goal is to find routes that visit every stop at the lowest total cost.</p>
+<p>Delivery promises make the problem harder. Time windows add an earliest and latest arrival time for each stop, and arriving after a window closes makes a route invalid. A route is feasible only when every window and every capacity limit is respected, such as the number of parcels a rider can carry.</p>
+<p>A small example shows why. A rider starts at 6:00 in the evening with three parcels. A is 10 minutes away, and its window ends at 6:20. B is 15 minutes past A, and its window ends at 7:00. C is 8 minutes the other way, and its window ends at 6:15. Every order misses one window, so dispatch adds a second rider for C.</p>
+<p>DoorDash, a United States delivery marketplace, formulates assignment and routing together as a mixed-integer program, solved commercially. Company figures put it at up to 10 times faster than its earlier matching algorithm and 34 times faster on average than an open-source solver, with outputs matching the old optimizer over 99 percent in side-by-side tests. The measures to watch are stops inside windows, rider time per delivery, and solve time per cycle. Arrival times feed into these routes, as <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-01.html">January 2024 edition: arrival-time prediction as a routing baseline plus a learned correction</a> explained.</p>
+<p>Source: <a href="https://careersatdoordash.com/blog/next-generation-optimization-for-dasher-dispatch-at-doordash/">DoorDash Engineering</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

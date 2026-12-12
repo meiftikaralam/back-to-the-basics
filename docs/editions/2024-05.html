@@ -40,57 +40,29 @@
 <p>May 2024 covers Uber&#x27;s machine learning platform, a Minnesota pay floor, and a federal buy-now-pay-later rule.</p>
 <p><em>This is a backfill edition, researched in December 2026.</em></p>
 <h2>This month</h2>
-<h3>1. Uber&#x27;s Michelangelo platform carries 5,000 production models, and delivery runs on it</h3>
-<ul>
-<li>May 2, 2024: Uber (United States mobility and delivery) published on Michelangelo, its machine learning (ML) platform.</li>
-<li>Company figures: about 400 active projects, over 5,000 production models, 10 million predictions per second at peak, over 20,000 training jobs monthly.</li>
-<li>Models cover arrival time, matching, Eats ranking, and fraud.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Launched in 2016, replacing 2015 notebook-built custom pipelines.</li>
-<li>Model changes run as code with review; deep learning is first-class; quality tiers set monitoring.</li>
-<li>Palette feature store holds over 20,000 reusable signals, such as distance and traffic speed.</li>
-<li>Kubernetes operators let teams declare desired state via a standard application programming interface (API).</li>
-<li>DeepETA: over 100 million parameters, over one billion trips (company figures); highest-tier deep learning rose near zero to over 60%.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></li>
-<li>Source: <a href="https://www.uber.com/ca/en/blog/from-predictive-to-generative-ai">Uber</a></li>
-</ul>
-<h3>2. Minnesota sets a pay floor from miles and minutes</h3>
-<ul>
-<li>May 2024: Minnesota (United States) signed a rideshare pay floor, effective December 1, 2024; delivery was not covered.</li>
-<li>Floor: $1.28 per mile plus $0.31 per minute transporting a rider, $5.00 minimum per trip.</li>
-<li>Wheelchair-accessible trips add $0.91 per mile; cancellation after departing for pickup pays 80% of the fee.</li>
-<li>Earnings excluding tips are checked over at most 14 days; shortfalls are added by the next period.</li>
-<li>Example: 8 miles, 20 minutes = $10.24 + $6.20 = $16.44 before tips.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></li>
-<li>Source: <a href="https://www.revisor.mn.gov/statutes/cite/181C.03">Minnesota Statutes 181C.03</a></li>
-</ul>
-<h3>3. A federal rule treats buy-now-pay-later accounts as credit cards</h3>
-<ul>
-<li>May 22, 2024: the Consumer Financial Protection Bureau (CFPB) issued a buy-now-pay-later (BNPL) rule, published May 31, applicable July 30, 2024.</li>
-<li>It covered United States BNPL digital accounts, commonly four 25% payments every two weeks.</li>
-<li>Accounts counted as credit cards under Regulation Z, making lenders card issuers.</li>
-<li>Duties: billing-error disputes, refunds, disclosures, and statements.</li>
-<li>Example: $80 splits into four $20 payments; a missing $12 item is disputed separately.</li>
-<li>Withdrawn May 12, 2025, with 67 guidance documents.</li>
-<li>Source: <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-31/pdf/2024-11800.pdf">CFPB rule</a></li>
-</ul>
+<h3>Uber&#x27;s Michelangelo platform carries 5,000 production models, and delivery runs on it</h3>
+<p>Uber is a United States mobility and delivery company. On May 2, 2024, it published on Michelangelo, its machine learning platform, the system that trains models to predict things like arrival time. Company figures: about 400 active projects, over 5,000 production models, 10 million predictions per second at peak, and over 20,000 training jobs monthly. The models cover arrival time, matching, Eats ranking, and fraud.</p>
+<p>Michelangelo launched in 2016, replacing 2015 notebook-built custom pipelines, where each team built its own training setup. Now model changes run as code with review, deep learning is first-class, and quality tiers set monitoring. Palette, its feature store, holds over 20,000 reusable signals such as distance and traffic speed, so teams share inputs instead of rebuilding them. Kubernetes operators let teams declare desired state via a standard application programming interface (API).</p>
+<p>DeepETA shows the payoff. ETA means estimated time of arrival, and this model has over 100 million parameters and learned from over one billion trips, company figures. Highest-tier deep learning rose from near zero to over 60%. A better arrival estimate changes both the customer promise and driver matching underneath. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></p>
+<p>Source: <a href="https://www.uber.com/ca/en/blog/from-predictive-to-generative-ai">Uber</a></p>
+<h3>Minnesota sets a pay floor from miles and minutes</h3>
+<p>Minnesota, in the United States, signed a rideshare pay floor in May 2024, effective December 1, 2024. Delivery was not covered. The floor is $1.28 per mile plus $0.31 per minute transporting a rider, with a $5.00 minimum per trip. Wheelchair-accessible trips add $0.91 per mile, and cancellation after departing for pickup pays 80% of the fee.</p>
+<p>The check runs over a period, not one trip. Earnings excluding tips are checked over at most 14 days, and shortfalls are added by the next period. An 8-mile, 20-minute trip gives $10.24 + $6.20 = $16.44 before tips.</p>
+<p>Underneath, the platform must track miles, minutes, and trip type, compare earnings with the floor, and pay any difference. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></p>
+<p>Source: <a href="https://www.revisor.mn.gov/statutes/cite/181C.03">Minnesota Statutes 181C.03</a></p>
+<h3>A federal rule treats buy-now-pay-later accounts as credit cards</h3>
+<p>Buy-now-pay-later (BNPL) lets a shopper pay later in parts, commonly four 25% payments every two weeks. On May 22, 2024, the Consumer Financial Protection Bureau (CFPB) issued a BNPL rule, published May 31, 2024, applicable July 30, 2024. It covered United States BNPL digital accounts.</p>
+<p>The rule changed what these accounts legally are. They counted as credit cards under Regulation Z, making lenders card issuers, with duties for billing-error disputes, refunds, disclosures, and statements. So an $80 purchase splits into four $20 payments, and a missing $12 item is disputed separately.</p>
+<p>It did not last: withdrawn May 12, 2025, with 67 guidance documents. While it stood, checkout software needed dispute and refund flows a simple split-payment button does not.</p>
+<p>Source: <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-31/pdf/2024-11800.pdf">CFPB rule</a></p>
 <h2>Learn</h2>
 <h3>Peak pay: buying rider supply by the hour and the zone</h3>
-<ul>
-<li>Peak pay adds money per offer where and when rider supply is thin.</li>
-<li>DoorDash company figures: base pay $2 to $10+, peak pay extra, tips passed in full.</li>
-<li>Forecast demand and supply, price the incentive, allocate budget, update from results.</li>
-<li>Illustrative: $2 on 380 offers costs about $760, covering 60 more of 400 orders.</li>
-<li>Too little leaves orders waiting; too much pulls riders from nearby zones.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></li>
-<li>Source: <a href="https://help.doordash.com/en-us/dashers/article/how-is-dasher-pay-calculated?ctry=US&amp;divcode=UT">DoorDash</a></li>
-</ul>
+<p>Peak pay adds money per offer where and when rider supply is thin. The reason is plain: orders wait because too few riders are nearby, and a higher offer pulls riders into that zone for that hour. DoorDash company figures: base pay $2 to $10+, peak pay extra, tips passed in full.</p>
+<p>Running it is a loop: forecast demand and supply, price the incentive, allocate budget, update from results. Illustrative: $2 on 380 offers costs about $760, covering 60 more of 400 orders. Too little leaves orders waiting; too much pulls riders from nearby zones, which then run short. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-04.html">April 2024 edition</a></p>
+<p>Source: <a href="https://help.doordash.com/en-us/dashers/article/how-is-dasher-pay-calculated?ctry=US&amp;divcode=UT">DoorDash</a></p>
 <h2>Research queue</h2>
-<ul>
-<li><a href="https://towardsdatascience.com/managing-supply-and-demand-balance-through-machine-learning-70d4f0808617">DoorDash 2021</a>; <a href="https://www.dli.mn.gov/news/new-statewide-minimum-compensation-transportation-network-company-drivers">Minnesota notice</a></li>
-</ul>
+<p><a href="https://towardsdatascience.com/managing-supply-and-demand-balance-through-machine-learning-70d4f0808617">DoorDash 2021</a></p>
+<p><a href="https://www.dli.mn.gov/news/new-statewide-minimum-compensation-transportation-network-company-drivers">Minnesota notice</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>

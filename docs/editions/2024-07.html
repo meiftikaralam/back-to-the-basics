@@ -40,63 +40,31 @@
 <p>Proposition 22, FarEye routing, and Swiggy picker batching.</p>
 <p><em>Backfill edition, researched December 2026.</em></p>
 <h2>This month</h2>
-<h3>1. California Supreme Court upholds Proposition 22</h3>
-<ul>
-<li>July 25, 2024: California&#x27;s Supreme Court upheld Proposition 22 (2020), app drivers in California, United States, stay independent contractors.</li>
-<li>Floor: 120% of minimum wage for engaged time plus $0.35 per engaged mile in 2024, checked over at most 14 days; tips excluded.</li>
-<li>Engaged time runs acceptance to completion; waiting excluded.</li>
-<li>Example: 30 hours at $16.00 = $576, plus 400 miles = $140, floor $716; $560 earned means $156 top-up.</li>
-<li>Conditions bar set login hours, required acceptance, and other-work restrictions.</li>
-<li>Includes accident insurance, quarterly health subsidy, and a seven-eighths amendment vote.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition</a></li>
-<li>Source: <a href="https://www.courts.ca.gov/opinions/archive/S279622.PDF">California Supreme Court</a></li>
-</ul>
-<h3>2. FarEye prices the choice to outsource one delivery</h3>
-<ul>
-<li>July 31, 2024: FarEye (delivery orchestration) released Rate-Based Routing in beta.</li>
-<li>Private-fleet deliveries are simulated against gig carriers (Uber, Roadie).</li>
-<li>Vendor example: 12 hours at $40 = $480; outsourcing one delivery for $8 gives 11 hours, $448 total, saving $32 (about 7%).</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Rate models use time, distance, stops, boxes, route cost, and overtime rates.</li>
-<li>Remove one stop, price it with a carrier, recompute route cost; outsource only if total falls.</li>
-<li>Failure costs belong in the model.</li>
-<li>Source: <a href="https://fareye.com/resources/product-release/fareye-product-enhancements-july-2024">FarEye</a></li>
-</ul>
-<h3>3. Swiggy Instamart batches two orders per picker</h3>
-<ul>
-<li>July 10, 2024: Swiggy (India) described Instamart dark store picking.</li>
-<li>Two similar orders go to one picker, replacing single-order round-robin.</li>
-<li>Worked example saves 10 seconds of travel across two orders.</li>
-</ul>
-<p><strong>Engineering detail:</strong></p>
-<ul>
-<li>Pairs must pass weight, bill value, and item-count thresholds.</li>
-<li>Similarity uses categories and rack closeness; assignment weighs pack time, picker availability, and delay cost.</li>
-<li>Batching runs only when unassigned orders outnumber free pickers, capped at two orders.</li>
-<li>Simulation: assignment and ready times fell; no percentages published.</li>
-<li><a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition</a></li>
-<li>Source: <a href="https://medium.com/swiggy-bytes/optimizing-the-picking-process-to-enable-faster-deliveries-for-instamart-93de0fe9d819">Swiggy Bytes</a></li>
-</ul>
+<h3>California Supreme Court upholds Proposition 22</h3>
+<p>Proposition 22 is a California ballot measure from 2020 on how app drivers are classified. On July 25, 2024, California&#x27;s Supreme Court upheld it, so app drivers in California, United States, stay independent contractors, not employees.</p>
+<p>Contractor status comes with a pay floor: 120% of minimum wage for engaged time plus $0.35 per engaged mile in 2024, checked over at most 14 days, tips excluded. Engaged time runs acceptance to completion; waiting is excluded, so only trip time counts. Example: 30 hours at $16.00 = $576, plus 400 miles = $140, floor $716; $560 earned means $156 top-up.</p>
+<p>Conditions bar set login hours, required acceptance, and other-work restrictions. The measure includes accident insurance, a quarterly health subsidy, and a seven-eighths amendment vote. Underneath, platforms must track engaged time and miles per trip and settle the floor each period. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition</a></p>
+<p>Source: <a href="https://www.courts.ca.gov/opinions/archive/S279622.PDF">California Supreme Court</a></p>
+<h3>FarEye prices the choice to outsource one delivery</h3>
+<p>FarEye sells delivery orchestration software, which plans and coordinates deliveries. On July 31, 2024, it released Rate-Based Routing in beta. Each private-fleet delivery is simulated against gig carriers (Uber, Roadie), and the cheaper total wins.</p>
+<p>A vendor example shows why. A route of 12 hours at $40 = $480. Outsourcing one delivery for $8 shortens it to 11 hours, $448 total, saving $32 (about 7%). The saving comes from the shorter route, not the $8 alone.</p>
+<p>Rate models use time, distance, stops, boxes, route cost, and overtime rates. The system removes one stop, prices it with a carrier, recomputes route cost, and outsources only if the total falls. Failure costs belong in the model, because a cheap handoff that fails is not cheap.</p>
+<p>Source: <a href="https://fareye.com/resources/product-release/fareye-product-enhancements-july-2024">FarEye</a></p>
+<h3>Swiggy Instamart batches two orders per picker</h3>
+<p>Swiggy (India) runs Instamart, its quick commerce service, picking orders in dark stores, small warehouses only for online orders. On July 10, 2024, it described a change: two similar orders go to one picker, replacing single-order round-robin, where orders were handed out one at a time in turn. A worked example saves 10 seconds of travel across two orders, because shared aisles are walked once.</p>
+<p>Pairs must pass weight, bill value, and item-count thresholds, so a picker is not overloaded. Similarity uses categories and rack closeness; assignment weighs pack time, picker availability, and delay cost. Batching runs only when unassigned orders outnumber free pickers, capped at two orders, so it switches on under load.</p>
+<p>In simulation, assignment and ready times fell; no percentages were published. Small seconds per order decide whether promise times hold at peak. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2026-12-10.html">Dec 10, 2026 edition</a></p>
+<p>Source: <a href="https://medium.com/swiggy-bytes/optimizing-the-picking-process-to-enable-faster-deliveries-for-instamart-93de0fe9d819">Swiggy Bytes</a></p>
 <h2>Learn</h2>
 <h3>Inventory locks: reserving stock before the picker walks</h3>
-<ul>
-<li>Available = on-hand minus reserved; soft locks hold stock at checkout, hard locks after payment.</li>
-<li>Expired soft locks return stock from abandoned checkouts.</li>
-<li>Instacart (United States, no exact live counts) predicts availability from three scores.</li>
-<li>Computation costs fell about 80% (company figure via InfoQ, 2024).</li>
-<li>DoorDash keeps per-store balances plus a separate availability flag.</li>
-<li>Example: 2 milk units lock for two checkouts; a third sees zero; one expiry frees a unit.</li>
-<li>Lock check plus reservation must be atomic to prevent overselling.</li>
-<li>Sources: <a href="https://www.infoq.com/news/2024/02/instacart-item-availability/">InfoQ</a>, <a href="https://developer.doordash.com/en-US/docs/marketplace/retail/inventory_pricing/overview/">DoorDash</a></li>
-</ul>
+<p>Shelf count is not stock a customer can buy. Available = on-hand minus reserved, because some units are promised to checkouts in progress. Soft locks hold stock at checkout, hard locks after payment, and expired soft locks return stock from abandoned checkouts. Without locks, two customers could buy the last unit.</p>
+<p>Instacart (United States, no exact live counts) predicts availability from three scores; computation costs fell about 80% (company figure via InfoQ, 2024). DoorDash keeps per-store balances plus a separate availability flag.</p>
+<p>Example: 2 milk units lock for two checkouts; a third sees zero; one expiry frees a unit. Lock check plus reservation must be atomic, one indivisible step, to prevent overselling between checking and reserving.</p>
+<p>Source: <a href="https://www.infoq.com/news/2024/02/instacart-item-availability/">InfoQ</a>, <a href="https://developer.doordash.com/en-US/docs/marketplace/retail/inventory_pricing/overview/">DoorDash</a></p>
 <h2>Research queue</h2>
-<ul>
-<li>Uber GenAI Gateway, July 11: 16 million queries monthly, ~30 teams (company figures). <a href="https://www.uber.com/en-CA/blog/genai-gateway/">Uber</a></li>
-<li>Buy-now-pay-later rule applicable July 30, 2024; withdrawn May 2025. <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-31/pdf/2024-11800.pdf">Federal Register</a></li>
-<li>Colorado 60-second rule from August 7, 2024. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-06.html">June 2024 edition</a> <a href="https://leg.colorado.gov/bills/HB24-1129">Colorado</a></li>
-</ul>
+<p>Uber GenAI Gateway, July 11: 16 million queries monthly, ~30 teams (company figures). <a href="https://www.uber.com/en-CA/blog/genai-gateway/">Uber</a></p>
+<p>Buy-now-pay-later rule applicable July 30, 2024; withdrawn May 2025. <a href="https://www.govinfo.gov/content/pkg/FR-2024-05-31/pdf/2024-11800.pdf">Federal Register</a></p>
+<p>Colorado 60-second rule from August 7, 2024. <a href="https://meiftikaralam.github.io/back-to-the-basics/editions/2024-06.html">June 2024 edition</a> <a href="https://leg.colorado.gov/bills/HB24-1129">Colorado</a></p>
 <hr>
 <p><em>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</em></p>
 <div class="disclaimer"><p>For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.</p></div>
