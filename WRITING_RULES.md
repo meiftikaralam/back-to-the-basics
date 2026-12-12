@@ -10,6 +10,8 @@ Purpose: keep Iftikar up to date with the news. Very simple TLDR executive summa
 - No mandatory Learn piece, no worked example, no measures-to-watch section, no long narrative. A Learn explainer runs only when the engineering detail deserves it, and stays short.
 - Whole edition reads in about 3 to 5 minutes. Simple words, short sentences, acronyms spelled out, companies and places identified, non-USD amounts with a USD anchor, company figures labelled, figures footed. Those basics below still apply.
 - Title leads with the day's searchable topics, brand after, 60 characters or under with numbers kept.
+
+- Reader-question format (Iftikar, Dec 12, 2026, from his voice review): write for an engineer ramping up on last-mile delivery, safety, and compliance who wants the point fast. Each item answers, in bullets: **What happened**, **Why it matters**, **Technical impact** or **How it works underneath**, and **Term** for any key term (dark store, batching window, unit economics) in one plain sentence. Add **Is it compliance** for regulation items, **What company is this** for providers, and the difference that matters when two things are easily confused (drone vs robot, operator vs platform). Technical news focus; this blog does not follow the islamicfintech.org format.
 - Approval gate unchanged: draft first, publish only on Iftikar's explicit approval.
 
 The sections below are the Dec 10 rules. They apply to backfill-style long pieces and posts when Iftikar asks for depth. For daily editions, the TLDR rule above wins wherever they conflict.
