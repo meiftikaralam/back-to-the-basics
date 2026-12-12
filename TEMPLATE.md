@@ -1,79 +1,51 @@
-# Daily edition template
+# Daily edition template — TLDR format (Iftikar, Dec 12, 2026)
 
-> NEWS-INDEX CHECK: before selecting stories, read `news-index.md`. If a candidate's core event is already listed there, published or seen in a reviewed draft, drop it. Exception: a material new development, referenced back with a bracket link, with only what is new explained. After drafting, append every story to `news-index.md` the same day.
+> NEWS-INDEX CHECK: before writing, read `news-index.md`. An item already covered with nothing new stays out. A material update runs short, with a bracket link to the earlier edition. After drafting, append every item to `news-index.md` the same day.
 
-> CROSS-EDITION LINKS: every reference to a past edition carries an inline bracket link at the point of relevance, one line, verified to return 200 before handover.
-
-> NARRATIVE: each story and Learn piece opens with a 10-second highlight in plain sentences, with no bold label heading. Terms from the highlight are explained in flowing prose. Then so what, how it works, impact, and a worked example in short sentences with bridge sentences, in the reader's question order. Where an order, goods, or money moves, the steps live in a flow diagram showing who hands what to whom. Simple division steps stay out of the text. No named-person opening example. Each piece ends with a plain conclusion and the measures to watch.
+> NO FILTERING: no gates, no scorecard. Everything relevant from the scan runs, grouped. Keep it crisp.
 
 ```markdown
-# Back to the Basics — <Day, Month D, YYYY>
+# <Day's top topics> — <Month D, YYYY>
 
-Today's edition covers <one plain sentence naming the day's topics>.
+<One plain sentence: the day in brief.>
 
-## In Short
+## Quick commerce
 
-*Quick updates on stories covered in earlier editions.*
+### <Plain headline with the key number>
 
-**<Bold title with the new fact.>** <80 to 100 words in simple language. One linked line to the earlier coverage. Source link at the end.>
+<2 to 4 short sentences: what happened, key numbers, why it matters.> Source: [Name](url)
 
-## Today's stories
+## Delivery systems and engineering
 
-### 1. <Headline>
+### <Plain headline>
 
-<10-second highlight in plain sentences: what happened, the key numbers, why it matters. No bold label.>
+<2 to 4 short sentences.> Source: [Name](url)
 
-<Terms from the highlight, explained in plain words in flowing prose. Every acronym spelled out at first mention. Every company identified by what it does and where it operates.>
+<Only when the source has good engineering detail: a few extra short sentences explaining the mechanism in simple words. Small flow diagram only if it clarifies.>
 
-<So what, how it works, impact, and a worked example. Short sentences, one idea each, bridge sentences between them. Where an order moves, insert a flow diagram:>
+## Regulation, compliance, hiring
 
-Customer places order
-  -> System checks store stock and locks the items
-  -> Picker collects the items in the dark store
-  -> Rider receives the sealed bag at the dispatch counter
-  -> Rider delivers to the customer's door
+### <Plain headline>
 
-<A plain reading of the diagram. Then the comparison against the alternatives where it helps. Then the hard question the story raises, answered plainly.>
+<2 to 4 short sentences. Jurisdiction and effective date stated. Counsel flag where needed.> Source: [Name](url)
 
-<Plain conclusion. Then the measures to watch, as short plain sentences.>
+## Providers
 
-Source: [<Outlet>](<story URL>)
+### <Plain headline>
 
-### 2. <Headline>
-
-...
-
-### 3. <Headline>
-
-...
-
-## Learn
-
-<One mechanism explained from primary sources. Same narrative: highlight, terms, how it works, worked example with a diagram, conclusion, measures to watch. Aim at a software engineer who is new to delivery systems. Log the concept in concepts-log.md the same day.>
+<2 to 4 short sentences.> Source: [Name](url)
 
 ## From LinkedIn today
 
-<Up to three public LinkedIn items that teach or signal something real: a leadership post with a mechanism, a hiring program with numbers, a store network change, a talk worth hearing. Each item names the author and company, gives two or three plain sentences in original words, labels the source type, and links the post. Numbers carry their cross-check status. Items that fail the gates stay in the audit report.>
-
-## Research queue
-
-<Three to five primary posts or papers worth reading next, each with one line on the mechanism it teaches and a link. This section is the reading list for the day.>
+**<Bold headline.>** <2 to 3 short sentences. Source type labelled.> [Read the post](url)
 
 ## All sources
 
-- [<Outlet>](<URL>) — <one line on what it supports>
+- [Name](url) — one line on what it supports.
 
 ---
 
 *For educational purposes only. Nothing here is investment, legal, or employment advice. Company figures are labelled as company figures where they appear. AI-assisted content can contain mistakes. Check primary sources before acting on anything you read here.*
 ```
 
-## Audit report, delivered with every draft
-
-- Every candidate considered, with gate results and scorecard scores for survivors.
-- Blog-scan candidates listed separately, with company figures labelled.
-- Filtered candidates with their gate reasons, so Iftikar can overrule a call.
-- Source limits named plainly: secondary only, snippet only, paywalled, or company-claimed.
-- Figure footing notes: each derived number and its source inputs.
-- Humanizer and newcomer-reader pass results, with fixes applied.
-- Second re-read recorded.
+Groups with no items are dropped. Whole edition reads in about 3 to 5 minutes.

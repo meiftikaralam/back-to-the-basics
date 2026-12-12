@@ -1,5 +1,19 @@
 # Writing rules for Back to the Basics
 
+## TLDR rule (Iftikar, Dec 12, 2026) — this section governs daily editions
+
+Purpose: keep Iftikar up to date with the news. Very simple TLDR executive summary. Crisp and short.
+
+- No filtering. The five gates and the 90-point scorecard no longer decide what runs. Everything relevant found in the daily scan runs, grouped by topic. Duplicates and already-covered items with nothing new stay out; a material update on a covered story runs as a short item with a bracket link to the earlier edition.
+- Each item: a plain headline, then 2 to 4 short sentences. What happened, the key numbers, why it matters. Source link at the end. That is the whole item.
+- Engineering detail exception: when a source carries good engineering detail (a real mechanism, architecture, algorithm, or measured result), explain it in simple words in a few extra short sentences. A small flow diagram only when it makes the mechanism clearer. Depth lives here, nowhere else.
+- No mandatory Learn piece, no worked example, no measures-to-watch section, no long narrative. A Learn explainer runs only when the engineering detail deserves it, and stays short.
+- Whole edition reads in about 3 to 5 minutes. Simple words, short sentences, acronyms spelled out, companies and places identified, non-USD amounts with a USD anchor, company figures labelled, figures footed. Those basics below still apply.
+- Title leads with the day's searchable topics, brand after, 60 characters or under with numbers kept.
+- Approval gate unchanged: draft first, publish only on Iftikar's explicit approval.
+
+The sections below are the Dec 10 rules. They apply to backfill-style long pieces and posts when Iftikar asks for depth. For daily editions, the TLDR rule above wins wherever they conflict.
+
 Adapted from Iftikar's islamicfintech.org writing rules on December 10, 2026. The discipline is the same. The subject is engineering, so the examples, terms, and diagrams change.
 
 ## Voice and basics

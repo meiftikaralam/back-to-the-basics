@@ -13,10 +13,10 @@ Daily, morning Pacific Time. The run produces a draft edition and an audit repor
 3. Scan regulation and hiring sources: classification and minimum pay developments, dark store licensing, company hiring announcements, store network changes.
 3a. Run the LinkedIn lane from `research/LINKEDIN_LANE.md`: public posts, Pulse articles, and company pages through the public web index. Label each item by source type. Cross-check numbers before use. Login-walled items use the public snippet with the limit named.
 4. Build the candidate list. Record every candidate, including marginal ones.
-5. Apply the five gates. Score survivors on the 90-point scorecard. Select stories at 40 and above, up to three. Below the cutoff, the slot goes to a Learn piece from the mechanism queue.
+5. No filtering (TLDR rule, Dec 12, 2026). Everything relevant runs, grouped by topic. Drop only duplicates and already-covered items with nothing new.
 6. Check each selected story against the company's own blog and releases. Upgrade to the primary source where one exists. Label company figures.
 7. Foot every figure. Recompute derived numbers. State percentage bases. Give non-USD amounts a USD anchor at one stated rate per story.
-8. Draft in the template narrative: 10-second highlight, terms explained, so what and how and impact, worked example, flow diagram where an order moves, plain conclusion, measures to watch.
+8. Draft in the TLDR template: headline plus 2 to 4 short sentences per item. Explain good engineering detail in a few extra sentences when a source carries it. Whole edition reads in 3 to 5 minutes.
 9. Title check before the humanizer pass. Title leads with the day's searchable topics and carries "Back to the Basics" after them. Description keeps the "Mon D:" format.
 10. Run the reader test as an engineer new to delivery systems. Spell out acronyms. Identify every company and place. Fix every gap.
 11. Run the humanizer 26-pattern check. Apply fixes.
