@@ -2,6 +2,19 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-13, daily brief, draft for review
+
+- Dollar General delivery from about 20,000 of 21,000+ stores, 85 percent of orders under one hour, subscription pilot planned Q4 2026 (company figures, earnings call reported Dec 12). Draft item.
+- FRAI clarifies Rs 1,000 demand as statutory floor not fee, Dec 12, 2026; 1.85 million shops displacement projection by 2030-31, association estimate. Draft update, bracket link Dec 12.
+- DoorDash-Instacart about $17 billion: tech stacks stay separate, logistics commingle, memberships merge; close end 2027/H1 2028; senators ask DOJ answers by Dec 17, 2026. Draft item.
+- Grab menu payload normalisation Dec 5, 2026: gateway bytes down about 20 percent, Android compressed bytes down 38.1 percent matched, company figures. Draft engineering item.
+- Hyprlabs Roobot shown Dec 10, 2026 San Francisco: 20 cents per delivery claim, 10 percent restaurant fee, 40 pilot units for 2027. Draft item, company claims.
+- NYC Delivery Protection Act council vote Dec 17, 2026: licensing, four compliance paths, no route/discipline control over contractor drivers. Draft regulation item.
+- FAA Part 108 BVLOS final rule missed Dec 7, 2026 statutory deadline, in White House review since Jul 10, 2026. Draft regulation item.
+- Maharashtra FDA fourth round this year; 34 further suspensions reported Dec 10 incl Blinkit Versova, BigBasket Andheri (opinion piece). Draft update, bracket link Dec 12.
+- Provider pricing meters comparison rechecked Dec 11, 2026: Onfleet $619/2,500 completed tasks, Detrack $29/driver, enterprise quote-only. Draft provider item.
+- Go Zero shuts food delivery Dec 1, 2026, Mumbai Dec 31; 95 percent sales via quick commerce, founder LinkedIn post. Draft LinkedIn item.
+
 ## 2026-12-12, daily brief, draft for review
 
 - Amazon Now past 300 cities in India, assortment up to 10 times, Samir Kumar interview December 10, 2026; current count 170 in Moneycontrol reporting against 150 in other reports. Draft item.
