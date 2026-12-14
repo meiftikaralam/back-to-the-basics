@@ -2,6 +2,16 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-14, daily brief, draft for review
+
+- Emkay Research Dec 14, 2026: India quick commerce easing discounts, raising free-delivery minimums, rechecking smaller-city dark stores; Amazon still chasing growth. Draft item.
+- Rewalto tracker counts 13,864 dark stores across 7 Indian apps on Dec 4, 2026, Blinkit 5,225; method conflicts with Eternal reported 2,751. Draft item.
+- Rozmo price test Dec 14, 2026: BigBasket bbnow cheaper in 33 of 50 checks, Flipkart Minutes faster with lower free-delivery floor. Draft item.
+- Amazon same-day fresh groceries reach more than 3,000 US cities and towns, Dec 8, 2026, up from 2,300; speed tiers $4.99/$9.99 Prime. Draft item, caught up today.
+- Eternal opens Ether AI platform Dec 2, 2026; Nugget 40-50 clients per Dec 8 brokerage note; Dark privacy assistant. Draft item.
+- Amazon Nampa, Idaho drone protest Dec 11, 2026, petition 2,052 signatures; FAA drone noise complaints 449 in nine months of 2026 vs 165 in 2025. Draft item.
+- Snitch store-based 60-minute delivery practitioner LinkedIn post; Starlinks dark store warehousing company page post Dec 7, 2026. LinkedIn lane items.
+
 ## 2026-12-13, daily brief, draft for review
 
 - Dollar General delivery from about 20,000 of 21,000+ stores, 85 percent of orders under one hour, subscription pilot planned Q4 2026 (company figures, earnings call reported Dec 12). Draft item.
