@@ -2,6 +2,17 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-15, daily brief, draft for review
+
+- Blinkit Rs 3.02 loss/order FY26 vs Instamart Rs 85.18, Zepto Rs 78.75; orders 916.6m/412.2m/640.2m (Storyboard18 Dec 15, FY26 disclosures). Draft item.
+- Amazon Now US 300+ cities, 18 states, Dec 15, 2026; $3.99 Prime / $13.99 non-Prime, free Prime over $25 to year-end (company figures). Draft item.
+- DoorDash stockholders 53.79% approve Instacart share issuance Dec 11, 2026; S-4 Dec 14; Warren letter answers due Jan 4, 2027. Draft update, bracket link Dec 13.
+- Uber secured 87.13% Delivery Hero Nov 27, 2026; Morocco comments to Dec 14; close expected H2 2027. Draft item.
+- Walmart store-fulfilled deliveries +40%, expedited +50%, 80%+ e-commerce via stores (Zacks Dec 14). Draft item.
+- Amazon Prime Air Matteson, Illinois hub launched Dec 14, 2026, second Chicago south suburb, 7.5-mile radius. Draft item.
+- Blinkit Gurugram picker/packer walk-in hiring Dec 14-21, 2026, Rs 15,994-18,000/month (job post). Draft item.
+- Restauromics Pulse Dec 14 FTC delivery pricing; Walmart Carnesville $1.3bn fulfillment center LinkedIn post Dec 12. LinkedIn lane items.
+
 ## 2026-12-14, daily brief, draft for review
 
 - Emkay Research Dec 14, 2026: India quick commerce easing discounts, raising free-delivery minimums, rechecking smaller-city dark stores; Amazon still chasing growth. Draft item.
