@@ -2,6 +2,17 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-16, daily brief, draft for review
+
+- Inc42 Dec 16, 2026 profit review: Zepto fees back, Instamart inventory-led by mid-Q3 FY27, 1,192 orders/store/day reported, Zepto ad revenue Rs 1,636 crore FY26. Draft item, bracket link Dec 15.
+- Boston Dynamics and Veho Spot parcel pilot, Boston area, announced Dec 15, 2026; human-mapped paths, Orbit coordination, training early 2027. Draft item.
+- Balint/Warren/Baldwin letter Dec 15, 2026: Instacart 58% third-party grocery, pricing experiments up to 23% more, multi-apping, answers Jan 4, 2027. Draft update, bracket link Dec 15.
+- Portland, Oregon 120-day drone hub moratorium effective Dec 16, 2026, 5 p.m. PT, vote 10-0 Dec 10; ground sites only, proposal due around Apr 2027. Draft item.
+- Burq names Dexa first drone provider Dec 15, 2026: Dayton then Columbus, $5 flat for committed merchants, up to 4 lb, ground fallback. Draft item.
+- Deliverect and Flytrex POS integration Dec 15, 2026: 20+ Dallas-Fort Worth towns, Sky2 8.8 lb, 250,000+ deliveries company figure. Draft item.
+- Delhivery board approves last-mile transfer to wholly owned Delhivery InCity Services Dec 14, 2026, slump sale, amount by valuation. Draft item.
+- Amazon NODE principal program manager job post on LinkedIn, $137,600-$186,200 Arlington/Bellevue. LinkedIn lane item, hiring signal.
+
 ## 2026-12-15, daily brief, draft for review
 
 - Blinkit Rs 3.02 loss/order FY26 vs Instamart Rs 85.18, Zepto Rs 78.75; orders 916.6m/412.2m/640.2m (Storyboard18 Dec 15, FY26 disclosures). Draft item.
