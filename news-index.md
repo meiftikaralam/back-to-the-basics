@@ -2,6 +2,19 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-17, daily brief, draft for review
+
+- NYC Delivery Protection Act (Intro 518) council vote Dec 17, 2026, result unconfirmed at writing; licensing at 3,000 stops/month or 40,000 sq ft, no route/discipline control over contractors. Draft update, bracket link Dec 13.
+- Amazon Hub Delivery internal plan: 560m+ packages 2027, about 5% local/rural volume, $230m added cost/3y, 1,500 to 4,500 primary ZIP codes by 2028 (preliminary, reported Dec 16). Draft item.
+- Tesco and Wing Chorley, England drone grocery trial announced Dec 16, 2026: up to 5 drones, 1.25 kg, 3 km, planning permission pending. Draft item.
+- Avride Jersey City nearly citywide Dec 16, 2026: 100+ robots, 7.2x launch area, 1m+ deliveries company figures. Draft item.
+- Flipkart reviews Shopsy shutdown/fold-in and Eat-in by Minutes pilot Dec 15-16, 2026; Shopsy about 50,000 orders/day from 300,000-400,000, unnamed sources. Draft item.
+- ONDC DigiDukaan road map Dec 15, 2026: 23,000 kirana stores to 100,000 by Mar 2027, 1m+ by Mar 2028; Rs 220 crore raised. Draft item.
+- SCDA chemists back FRAI Rs 1,000 minimum order call Dec 16, 2026, Schedule H1 concern. Draft update, bracket link Dec 13.
+- Amazon Prime Air Fort Wayne, Indiana first state site planned late Dec 2026, 7.5 miles, 5 lb. Draft item.
+- Locus Dec 2026 delivery software comparison ranks itself first; 98.5% kept-window tested-week company claim. Draft provider item, vendor limit named.
+- eLog dark store lead hiring Kolkata/Jharkhand, Rs 3.6-4.2 lakh/year, 30-35 riders. LinkedIn lane item, public snippet.
+
 ## 2026-12-16, daily brief, draft for review
 
 - Inc42 Dec 16, 2026 profit review: Zepto fees back, Instamart inventory-led by mid-Q3 FY27, 1,192 orders/store/day reported, Zepto ad revenue Rs 1,636 crore FY26. Draft item, bracket link Dec 15.
