@@ -2,6 +2,16 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-18, daily brief, draft for review
+
+- NYC Delivery Protection Act (Intro 518-A) passed 41-8 Dec 17, 2026; mayor 30 days to sign, licensing 360 days after signing, Amazon $5/order claim vs 15c/package earlier-draft study, court challenge expected. Draft update, bracket link Dec 13.
+- BigBasket FY26 consumer-arm loss Rs 3,073 crore up 66%, revenue Rs 8,223 crore up 7.7%, BBNow 900+ dark stores, 4-5% order share (Moneycontrol Dec 18, filings). Draft item, bracket link Dec 15.
+- Kodiak AI daily driverless IKEA freight Dallas-Houston announced Dec 14, 2026, first run Dec 5, 219 of 292 miles, one truck. Draft item.
+- Uber Eats inside Meta Muse AI agent Dec 17, 2026, approval before payment, DoorDash/Grubhub since Dec 8. Draft item.
+- DoorDash Perry Ellis apparel delivery from 51 stores Dec 14, 2026; AAdvantage miles Dec 15. Draft item.
+- Flytrex joins Toast Partner Ecosystem Dec 10, 2026, 18 Dallas-Fort Worth communities, marketplace orders only. Draft item, caught up.
+- Onfleet Form D Dec 11, 2026: $6.5m equity sold of $6.75m offering, two investors, no announcement. Draft provider item, caught up.
+
 ## 2026-12-17, daily brief, draft for review
 
 - NYC Delivery Protection Act (Intro 518) council vote Dec 17, 2026, result unconfirmed at writing; licensing at 3,000 stops/month or 40,000 sq ft, no route/discipline control over contractors. Draft update, bracket link Dec 13.
