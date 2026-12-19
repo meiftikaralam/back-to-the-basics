@@ -2,6 +2,16 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-19, daily brief, draft for review
+
+- Amazon-Zipline agreement Dec 18, 2026: Zipline flies Amazon Now and select Same-Day orders from 2027, Prime Air stays at larger sites, 13 states, no cities named. Draft item, bracket link Dec 15.
+- Walmart drone deliveries pass 2 million by Nov 2026, first million May 2026, Switch/AirPods mix, Arvada Dec 15 hub pushback, Castle Rock pause to Jan 21, 2027. Draft item, bracket link Dec 16.
+- Delhivery opens 4,580 centres to walk-in bookings Dec 17, 2026, 99.5% of PIN codes, 18,850+ PIN codes. Draft item, bracket link Dec 16.
+- DoorDash-Instacart: Schumer block call Dec 15, 2026, DOJ reviewing, answers Jan 5, 2027; $1.79bn delayed-draw loan plus $3.5bn revolver reported Dec 19. Draft update, bracket link Dec 16.
+- NYC deactivation law blocked Dec 17, 2026, injunction pending Uber/Amazon/Instacart suit, law due Jan 17, 2027, trip elongation dispute. Draft item, bracket link Dec 18.
+- Australia ACCC reviews Uber-Delivery Hero Dec 17, 2026, submissions to Dec 23, TabSquare overlap, 94% two-player forecast. Draft update, bracket link Dec 15.
+- Carriyo auto-ship carrier booking on allocation, checkout stock/distance check. LinkedIn lane item, company page public snippet, date unconfirmed.
+
 ## 2026-12-18, daily brief, draft for review
 
 - NYC Delivery Protection Act (Intro 518-A) passed 41-8 Dec 17, 2026; mayor 30 days to sign, licensing 360 days after signing, Amazon $5/order claim vs 15c/package earlier-draft study, court challenge expected. Draft update, bracket link Dec 13.
