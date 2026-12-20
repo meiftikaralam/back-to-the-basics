@@ -2,6 +2,15 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-20, daily brief, draft for review
+
+- Instamart How India Instamarted 2026 report released Dec 16, 2026, reported Dec 17-19: Diet Coke most-ordered in AI-assisted MCP carts, count/share undisclosed, matcha +455%, protein +~50%, biggest cart Rs 5.26 lakh. Draft item.
+- Walmart Christmas Eve cutoffs Dec 16, 2026: Express to 4 p.m. local Dec 24, same-day to noon, standard to 12:30 p.m. Dec 21; Amazon Same-Day through Christmas Eve in 10,000+ cities, guidance updated Dec 17. Draft item.
+- NYC Delivery Protection Act final-text numbers reported Dec 19, 2026: licence $390/2 years above 3,000 stops/month, 6 training hours/year, $10,000/day unlicensed, pre-Dec 1 2026 agreements shielded to Dec 1, 2028. Draft update, bracket link Dec 18.
+- Australia delivery pay floor Jan 1, 2027: A$31.80 engaged hour bike/foot, A$32.00 petrol motorcycle, A$32.50 car/van; California Prop 22 floor Jan 1, 2027: $20.88 engaged hour + $0.38/mile. Draft item.
+- Philippines DOLE Labor Advisory No. 22, Nov 2026: rider heat protection, penalty ban for stopping, SOS channel. Draft item, caught up.
+- McDonald's own-app delivery: Deliverect Dispatch Nov 30, 2026, Uber Direct preferred in 14 markets Nov 9, 2026, $20bn delivery business company figure. LinkedIn lane item, practitioner summary cross-checked.
+
 ## 2026-12-19, daily brief, draft for review
 
 - Amazon-Zipline agreement Dec 18, 2026: Zipline flies Amazon Now and select Same-Day orders from 2027, Prime Air stays at larger sites, 13 states, no cities named. Draft item, bracket link Dec 15.
