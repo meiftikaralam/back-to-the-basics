@@ -2,6 +2,19 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-21, daily brief, draft for review
+
+- Flipkart Eat-in by Minutes still employee-only pilot in Bengaluru, Financial Express reported late Dec 20, 2026, October launch and 5-6 cities likely missed, about 300 restaurants discussed, 10-11% commission proposals. Draft item, bracket link Dec 17.
+- Bernstein Dec 16, 2026: Eternal target Rs 350 to Rs 500, competition easing 2027, industry dark store adds 600-700 in Sep 2026 quarter from about 900, analyst figures. Draft item, caught up.
+- Zepto and Coca-Cola NFC Diet Coke fridge magnet Dec 21, 2026, tap adds can to cart, count undisclosed. Draft item.
+- DoorDash ETA windows Dec 18, 2026: distribution base model plus decision layer, on-time accuracy +2.9%, severe lateness -1.7%, window +2.6%, company figures. Draft engineering item.
+- Maharashtra yellow plates proposal, officials Dec 18, 2026: draft Sep 23, 2026, transport registration, daily fee, up to 2% welfare surcharge, real-time portal, 80-85 objections. Draft item.
+- NCPCR child-safety extension to e-commerce, Dec 19, 2026: draft guidelines Dec 18, suggestions to Jan 20, 2027, no commerce draft yet. Draft item.
+- Ambrane power banks still listed on Blinkit, Zepto, Instamart Dec 21, 2026 after BIS licence cancellation Dec 4, about 480 models. Draft item.
+- New York One Fair Price Act vetoed Dec 19, 2026, NYC Local Law 176 effective Dec 12, 2027 as reported. Draft item, bracket link Dec 16.
+- UPS 2027 rates effective Dec 21, 2026: base +5.9% average company figure, ground residential $6.50 to $7.10, delivery area residential $6.55 to $7.15. Draft provider item.
+- DoorDash company page LinkedIn post Dec 18, 2026 on ETA windows, public snippet, numbers cross-checked to engineering post. LinkedIn lane item.
+
 ## 2026-12-20, daily brief, draft for review
 
 - Instamart How India Instamarted 2026 report released Dec 16, 2026, reported Dec 17-19: Diet Coke most-ordered in AI-assisted MCP carts, count/share undisclosed, matcha +455%, protein +~50%, biggest cart Rs 5.26 lakh. Draft item.
