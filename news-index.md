@@ -2,6 +2,19 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-22, daily brief, draft for review
+
+- Google Connected Apps India Dec 22, 2026: bigbasket, Instamart, Zepto carts in AI Mode and Gemini, Universal Commerce Protocol, checkout and payment in partner app. Draft item.
+- Mint analysis Dec 21, 2026: Blinkit NOV Rs 20,940 crore and adjusted EBITDA Rs 184 crore vs Instamart Rs 6,594 crore and minus Rs 895 crore, Jul-Sep 2026; gap Rs 1,079 crore; order share Blinkit 45.7%, Zepto 19.0%, Instamart 17.0% Jan-Nov 2026 Datum estimates. Draft item.
+- Rapido Ownly eight cities Dec 16, 2026, 100,000+ restaurants, 10m+ Bengaluru orders, zero commission confirmed Dec 20, distance delivery fee in Bengaluru, slabs conflict. Draft item.
+- Olive Garden exclusive on Uber Eats from early 2027, announced Dec 18, 2026; Uber Direct stays for Darden channels; two prices shown and margin neutrality as reported. Draft item, caught up.
+- H.R. 11510 Empowering Independent Workers Act introduced Dec 16, 2026: narrower employee test, digital platform carve-out on hours, declines, multi-platform work. Draft item, bill not law.
+- Maharashtra seeks central talks Dec 21, 2026 on registering low-speed delivery e-scooters below 25 kmph, currently exempt. Draft update, bracket link Dec 21.
+- India separate delivery guidelines planned, Gadkari Dec 15, 2026, no draft or timetable; passenger aggregator insurance figures not stated to apply. Draft item, caught up.
+- Telangana gig worker rules notified Nov 14, 2026: human approval before automated termination, decline without punishment, 14-day automated-system change notice, welfare fee capped 2% of payout borne by platform. Draft item, caught up.
+- Shadowfax disputes Vivriti Capital Rs 5.91 crore lease claim, advance copy Dec 16, 2026, application proposed not admitted. Draft provider item.
+- LinkedIn lane: no item ran; Swiggy job posts are hiring signals, practitioner stack claims unverified. Audit only.
+
 ## 2026-12-21, daily brief, draft for review
 
 - Flipkart Eat-in by Minutes still employee-only pilot in Bengaluru, Financial Express reported late Dec 20, 2026, October launch and 5-6 cities likely missed, about 300 restaurants discussed, 10-11% commission proposals. Draft item, bracket link Dec 17.
