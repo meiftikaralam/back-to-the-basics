@@ -2,6 +2,20 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-23, daily brief, draft for review
+
+- India handling fees Dec 23, 2026: Instamart Rs 13.68 incl tax from Rs 10.99, Zepto Rs 13 reintroduced, Blinkit Rs 13-14 select localities from Rs 5 in Jan, Amazon Now Rs 10, Flipkart Minutes none; Raghav Chadha Dec 22 Parliament dark patterns, transparency demand, restaurant spend 25-35% of revenue reported. Draft item.
+- Nike on Myntra M-Now Dec 23, 2026: Mumbai and Delhi, delivery from 30 minutes, 80+ dark stores, 940+ pin codes, 10% of orders in active zones company figures. Draft item.
+- DoorDash-Instacart DOJ second request confirmed Dec 22, 2026; about $17bn, close late 2027/H1 2028 company statement, senators 77%+ consumer spending figure. Draft update, bracket link Dec 19.
+- Wing Dec 22, 2026 update: more than 1m US deliveries in 2026 to date, 118,000 active households about 9.8x, 1,000+ customers at 100+ orders, Sunday 1pm peak, company figures, no cost per delivery. Draft item.
+- Amazon Prime Air Richmond, Virginia launch Dec 22, 2026: 7.5 miles, 5 lb, from 30 minutes, Prime free $50+ / $2.99; Nampa, Idaho Dec 21 unanimous 182-day freeze on new drone hub permits, existing hub flying. Draft item, bracket link Dec 14.
+- India FSSAI Rajya Sabha reply Dec 22, 2026: no separate quick commerce violation count; 40,023 failed of 223,808 samples analysed 2025-26, inspections down 10.4%. Draft item.
+- NYC deactivation Local Law 34 written order signed Dec 21, 2026: paused for Uber, Amazon, Instacart and affiliates, Jan 17, 2027 date paused, joint plan Jan 8, 2027; DCWP Dec 22 tipping $104m first 7 months 2026, min pay $22.13/hr, $2bn+ earnings city figures. Draft update, bracket link Dec 19.
+- Malaysia minimum income plan, ministry reply Dec 22, 2026: trip plus distance formula, rate early 2027, study 1,962 workers and 487,805 transactions, fine up to RM50,000. Draft item.
+- Telangana night suspension announced Dec 22, 2026: Ola, Uber, Rapido cab/auto 6pm-6am Dec 24-31, rate card and white-plate demands, 650,000+ workers union figure, delivery not named. Draft item.
+- EU Platform Work Directive patchwork after Dec 2, 2026 deadline: Italy, Slovakia, Estonia, Greece, Lithuania laws; Germany, France, Spain no government bill, legal analysis caught up. Draft item.
+- LinkedIn lane: no item ran; old posts and undated strike snippet only. Audit only.
+
 ## 2026-12-22, daily brief, draft for review
 
 - Google Connected Apps India Dec 22, 2026: bigbasket, Instamart, Zepto carts in AI Mode and Gemini, Universal Commerce Protocol, checkout and payment in partner app. Draft item.
