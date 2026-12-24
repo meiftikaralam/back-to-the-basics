@@ -2,6 +2,17 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-24, daily brief, draft for review
+
+- Eternal +47.6% and Swiggy -46.5% in 2026 to Dec 23, 2026 (Upstox Dec 24, NSE closes); Blinkit 39.89 crore orders vs Instamart 13.03 crore Jul-Sep 2026, stores 2,751 vs 1,240, five-quarter Instamart losses Rs 4,288 crore. Draft item, bracket link Dec 22.
+- Young brands channel costs above 50% of product price in some cases, ageing charges, dark stores 10,000-40,000 variants, quick commerce $13-14bn FY26 Redseer (Dec 24 report drawing on Mint). Draft item.
+- Christmas Eve Dec 24, 2026 cutoffs: Walmart same-day noon, Express 4pm local; Target same-day 3pm; Kohl's via DoorDash/Uber Eats/Instacart 5pm; Shipt 3pm; Instacart Eve/Day by retailer; Amazon rolling windows 10,000+ cities. Draft update, bracket link Dec 20.
+- Amazon Ruskin, Florida about 300 drone deliveries/day, 12 drones, holiday rush (Spectrum Dec 21); Tampa Walmart/Wing non-member fee $19.99 vs Amazon Prime $2.99 under $50 (Dec 24). Draft item, bracket link Dec 12.
+- Grab $2bn bridge loan talks for GoTo above $7bn, 100 rupiah/share reported, Danantara minority stake weighed, no agreement announced by Dec 20, 2026; Taiwan blocked Grab-foodpanda Oct 21, 2026. Draft item, caught up.
+- COMESA extends Uber-Delivery Hero assessment 90 days to May 14, 2027, notice Dec 21, 2026; Uber 87.13% secured, close H2 2027 company statement. Draft update, bracket link Dec 15.
+- Seattle 2027 app worker pay $0.48/minute and $5.54/offer, per-mile not yet determined on city page checked Dec 24, 2026, effective Jan 1, 2027. Draft item.
+- Delhivery EV memoranda with Tata, Euler, Montra: 1,500-2,000 four-wheelers 12-18 months, close to 5,000 in 3 years, 12-13% eligible intra-city fleet electric (announced Nov 13, 2026). LinkedIn lane item, practitioner post Dec 23 cross-checked.
+
 ## 2026-12-23, daily brief, draft for review
 
 - India handling fees Dec 23, 2026: Instamart Rs 13.68 incl tax from Rs 10.99, Zepto Rs 13 reintroduced, Blinkit Rs 13-14 select localities from Rs 5 in Jan, Amazon Now Rs 10, Flipkart Minutes none; Raghav Chadha Dec 22 Parliament dark patterns, transparency demand, restaurant spend 25-35% of revenue reported. Draft item.
