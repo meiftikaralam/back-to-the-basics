@@ -2,6 +2,15 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-25, daily brief, draft for review
+
+- India fees and discounts Dec 24, 2026: Blinkit delivery under Rs 199 Rs 30 to Rs 35, Instamart delivery Rs 30 to Rs 36 select markets, Zepto free threshold Rs 99 to Rs 199 and peak Rs 299, discounts 22% to about 16% of MRP on 45 items across eight platforms, fee revenue estimate Rs 450 crore FY22 to Rs 10,500 crore FY25. Draft update, bracket link Dec 23.
+- Eternal GST demand Rs 98.51 crore, Maharashtra order Dec 24, 2026, split tax 50.52, interest 42.94, penalty 5.05 crore, FY23, appeal planned. Draft item.
+- Christmas Day Dec 25, 2026 United States delivery through open drugstores and convenience stores, Instacart by retailer hours, Walgreens about 5,300 pharmacies 9am-5pm, Walmart and Target closed, reopen Dec 26. Draft update, bracket link Dec 24.
+- DoorDash-Instacart deal terms reported Dec 24, 2026: outside date Oct 28, 2027, $1.25bn antitrust termination payment, approvals Canada, Israel, Kuwait, UAE, about 40% courier overlap Gridwise reported. Draft update, bracket link Dec 23.
+- Taiwan delivery pay floor NT$47.1 an order from Jan 1, 2027, time floor NT$256.25 an engaged hour; Indonesia delivery pay rules due Dec 31, 2026, 8% cap not automatically food, secondary summary. Draft item.
+- LinkedIn lane: no item ran; old hiring posts only. Audit only.
+
 ## 2026-12-24, daily brief, draft for review
 
 - Eternal +47.6% and Swiggy -46.5% in 2026 to Dec 23, 2026 (Upstox Dec 24, NSE closes); Blinkit 39.89 crore orders vs Instamart 13.03 crore Jul-Sep 2026, stores 2,751 vs 1,240, five-quarter Instamart losses Rs 4,288 crore. Draft item, bracket link Dec 22.
