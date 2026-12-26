@@ -2,6 +2,17 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-26, daily brief, draft for review
+
+- Flipkart Minutes more than 1,300 dark stores in more than 150 cities, orders fourfold in 2026, interim CEO year-end email reported Dec 25, 2026; no absolute orders, basket, or margin; M-Now 180,000 styles, 1,700+ brands, 12 cities. Draft item, bracket link Dec 23.
+- Redseer Dec 25, 2026 projections: India quick commerce above Rs 900 crore and more than 17 million orders Dec 31, 2026, about 1.5x normal November day; food delivery about Rs 500 crore, 8 million orders; peak 8-11 p.m. Draft item, projections labelled.
+- Zepto Unpacked 2026 released Dec 24, 2026: milk 44.5 crore orders, chips 16.5, curd 11.6, tomatoes 7.6 crore, fastest delivery 98 seconds Kolkata, company figures, no median. Draft item.
+- Deloitte India outlook reported Dec 25, 2026: retail growth 7-8% in 2026, about 10% in 2027; festive quick commerce orders up 70-75% year on year, about 15% of online festive sales from 10-12%. Draft item.
+- Amazon Prime Air Leawood, Kansas from Dec 24, 2026, flying from near Raymore, Missouri, 5 lb, 7.5 miles, Prime free $50+ / $2.99, non-Prime $4.99. Draft item, bracket link Dec 23.
+- United States returns open Dec 26, 2026; 18.6% of holiday sales expected returned from 16.8% (NRF/ReturnPro preview Dec 17); deadlines Jan 8-31, 2027 by store and product. Draft item, bracket link Dec 25.
+- Spain rider strike 33 hours midnight Dec 25 to 9 a.m. Dec 26, 2026, Glovo, Uber Eats, Just Eat and subcontractors; demand 0.26 euros/km from assignment; worker count conflicts; repeat Jan 1-2, 2027. Draft item.
+- LinkedIn lane: no item ran; old posts only. India Dec 25/31 strike results checked and found to be 2025, dropped. Audit only.
+
 ## 2026-12-25, daily brief, draft for review
 
 - India fees and discounts Dec 24, 2026: Blinkit delivery under Rs 199 Rs 30 to Rs 35, Instamart delivery Rs 30 to Rs 36 select markets, Zepto free threshold Rs 99 to Rs 199 and peak Rs 299, discounts 22% to about 16% of MRP on 45 items across eight platforms, fee revenue estimate Rs 450 crore FY22 to Rs 10,500 crore FY25. Draft update, bracket link Dec 23.
