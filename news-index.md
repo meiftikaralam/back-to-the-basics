@@ -2,6 +2,16 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-27, daily brief, draft for review
+
+- Eternal Christmas Day Dec 25, 2026 net order value above Rs 500 crore, about one crore customers, seventh such day in 2026, record above Rs 700 crore Nov 6; Jul-Sep 2026 average about Rs 387 crore/day, no app split, company figure via CFO post Dec 26. Draft item.
+- Blinkit Jul-Sep 2026 adjusted revenue Rs 19,152 crore vs DMart consolidated operational revenue Rs 19,644 crore, gap Rs 492 crore about 2.5%, inventory-led basis change, reported Dec 22, 2026. Draft item, caught up.
+- Ahmedabad CEPT study reported Dec 26, 2026: 64 recognised dark stores, Surat and Vadodara 15 each, Rajkot 6, about 80% western; independent app-based count 269 on Dec 4, definitions conflict. Draft item.
+- India e-commerce rules effective Jan 1, 2027, confirmed Dec 24, 2026, notified Sep 9: 30-day prior price, sponsored labels, ranking disclosure, annual dark-pattern audit certificate. Draft item, bracket link Dec 25.
+- Indonesia draft delivery pay rules, consultation opened Dec 18, 2026: income guarantee, minimum plus per-km zonal charge, handling, waiting and risk components, real-time payment, 20 kg cap; percentages left to later decisions. Draft item, bracket link Dec 25.
+- Spain strike ended Dec 26, 2026, CGT 76% estimate, CCOO provisional regional Glovo figures, no verified national turnout, inspectorate complaint Dec 23, repeat Jan 1-2, 2027. Draft update, bracket link Dec 26.
+- LinkedIn lane: no item ran; old posts only. Audit only.
+
 ## 2026-12-26, daily brief, draft for review
 
 - Flipkart Minutes more than 1,300 dark stores in more than 150 cities, orders fourfold in 2026, interim CEO year-end email reported Dec 25, 2026; no absolute orders, basket, or margin; M-Now 180,000 styles, 1,700+ brands, 12 cities. Draft item, bracket link Dec 23.
