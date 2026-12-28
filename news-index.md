@@ -2,6 +2,16 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-28, daily brief, draft for review
+
+- Books on quick commerce reported Dec 28, 2026: Penguin Random House India under 15% of online business, at least half incremental estimate; Zepto book GMV nearly tripled year on year, no value; Blinkit six Penguin and five HarperCollins titles; Instamart 50,000 SKUs, average order value Rs 527 to Rs 700 March 2026 quarter. Draft item.
+- Blinkit 2026 in a Blink Delhi Metro campaign reported Dec 28, 2026: Delhi 3,093,406 LEGO blocks, Ghaziabad 180,357 lipsticks, 63% of school maps after 9 p.m., selected city company figures, no national report. Draft item, bracket link Dec 26.
+- ShopeeFood Philippines official launch Dec 21, 2026: more than 1,500 merchants, over 4,500 outlets Metro Manila, Greater Manila Area Q1 2027, rider recruiting through 2027 independent contractor model, fifth Southeast Asian market. Draft item, caught up.
+- DoorDash outage Dec 27, 2026: reports from 3:12 p.m. Eastern, acknowledged 3:32, cause found 3:52, resolved 4:19 p.m., more than 900 tracker reports, cause undisclosed; Nov 21 order incident database connection. Draft item.
+- Amazon and Walmart speed race summary Dec 26, 2026: Amazon more than 1.5 billion same-day or overnight Prime items Q3 2026; Walmart under-30-minute delivery 38 US markets Q2 2026, fast delivery use up 48% year on year; cost 36% vs speed 23% across eight markets. Draft item, caught up.
+- Seattle 2027 per-mile pay amount still not yet determined on city page checked Dec 28, 2026; $0.48/minute and $5.54/offer from Jan 1, 2027. Draft update, bracket link Dec 24.
+- LinkedIn lane: no item ran; old posts only. India Dec 25/31 strike results checked and found to be 2025, dropped. Audit only.
+
 ## 2026-12-27, daily brief, draft for review
 
 - Eternal Christmas Day Dec 25, 2026 net order value above Rs 500 crore, about one crore customers, seventh such day in 2026, record above Rs 700 crore Nov 6; Jul-Sep 2026 average about Rs 387 crore/day, no app split, company figure via CFO post Dec 26. Draft item.
