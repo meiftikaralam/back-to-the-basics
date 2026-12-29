@@ -2,6 +2,16 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-29, daily brief, draft for review
+
+- India quick commerce about $20bn in 2026, nearly double, online retail about $90bn up nearly 20%, quick commerce about 22% of online retail and about 40% in eight largest cities, groceries 20% vs smartphones 15% vs fashion 25%, Redseer estimates reported Dec 28, 2026, merchandise value before cancellations/returns. Draft item.
+- New Year's Eve Dec 31, 2026 projections reported Dec 28-29: quick commerce plus food delivery Rs 1,400-1,450 crore vs about Rs 870 crore regular day, quick commerce over Rs 900 crore, food about Rs 500 crore, 16-17m quick commerce orders up about 75%, stores open to about 2 a.m., rider incentives up about 15% for 7-10 days, peak 8-11 p.m., store orders up 30-35%. Draft update, bracket link Dec 26.
+- Amazon Prime Air Tallahassee, Florida live Dec 26, 2026, announced Dec 28: 7.5-mile radius, 5 lb or less, $2.99 Prime / $4.99 nonmember / free Prime $50+, 30 minutes best, 45-90 most, Jacksonville coming months. Draft item.
+- FarEye draft prospectus filed, reported Dec 29, 2026: offer for sale only, up to 4.82 crore shares, no new money, Microsoft/Elevation/TCV/23i among sellers; FY26 revenue Rs 246.6 crore up 24.6%, net loss Rs 9.4 crore, Q1 FY27 revenue Rs 74.2 crore profit Rs 2.8 crore, 145 customers, 64 countries, 1.95bn+ transactions company figures. Draft provider item.
+- Sixteen US states raise minimum wage Jan 1, 2027: Washington $17.73, Connecticut $17.48, California $17.40, Michigan +$1.27 to $15.00, federal $7.25; contractors mostly uncovered, California Proposition 22 engaged floor $20.88 at state rate. Draft item, bracket link Dec 20.
+- Indonesia delivery platform rules pushback reported Dec 29, 2026: union opposition, Dec 31, 2026 adoption deadline uncertain, draft gives platforms three months to adjust algorithms, classification as independent microbusiness operators contested, MLex public summary only. Draft update, bracket link Dec 27.
+- LinkedIn lane: no item ran; public index returned older posts only. Audit only.
+
 ## 2026-12-28, daily brief, draft for review
 
 - Books on quick commerce reported Dec 28, 2026: Penguin Random House India under 15% of online business, at least half incremental estimate; Zepto book GMV nearly tripled year on year, no value; Blinkit six Penguin and five HarperCollins titles; Instamart 50,000 SKUs, average order value Rs 527 to Rs 700 March 2026 quarter. Draft item.
