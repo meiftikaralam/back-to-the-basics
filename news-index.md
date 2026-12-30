@@ -2,6 +2,17 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-30, daily brief, draft for review
+
+- KartKalesh Dec 30, 2026 price check, six apps, 30 items, 10 cities, one postal code each: Amazon Now shelf prices 1.5% above lowest, Flipkart Minutes 7.3% above; Rs 180 basket ends Rs 193 both, Blinkit Rs 240; Rs 400 basket Amazon Now Rs 416, Blinkit Rs 441; fees from Aug-Dec 2026 reports. Draft item, bracket link Dec 23.
+- Datum Intelligence estimate via Moneycontrol Dec 29, 2026: India quick commerce about 9.6 million orders a day in Dec 2026, average order value Rs 585, Blinkit about 41% of orders, modelled figure. Draft item, bracket link Dec 29.
+- Uber Muttloader failover testing, engineering post Dec 3, 2026, InfoQ Dec 28: about 2,000 production tests a month, close to 500 services, 39 critical services found short late 2025, Oct 2020 delivery order incident, company figures. Draft engineering item, caught up.
+- Grab Merchant Data Service redesign, InfoQ Dec 28, 2026 summary: P0/P1/P2 priority classes, token budget database fallback, isolated Redis pools, runtime throttling; primary post not opened, no latency numbers. Draft engineering item.
+- Seattle 2027 per-mile pay $0.84 published, city page checked Dec 30, 2026; $0.48/minute, $5.54/offer, effective Jan 1, 2027, per-mile up 5% from $0.80. Draft update, bracket link Dec 28.
+- Shadowfax employee stock option pool increase approved Dec 30, 2026 postal ballot, 80.57% of valid votes in favour, new pool size not in filing summary. Draft provider item.
+- Minus Zero shutdown announced Dec 29, 2026: Bengaluru self-driving startup, about $3m raised, team of 20, Level 4 autonomy, failed acquisition, open source plan. Draft provider item.
+- LinkedIn lane: no item ran; public index returned older posts only. Audit only.
+
 ## 2026-12-29, daily brief, draft for review
 
 - India quick commerce about $20bn in 2026, nearly double, online retail about $90bn up nearly 20%, quick commerce about 22% of online retail and about 40% in eight largest cities, groceries 20% vs smartphones 15% vs fashion 25%, Redseer estimates reported Dec 28, 2026, merchandise value before cancellations/returns. Draft item.
