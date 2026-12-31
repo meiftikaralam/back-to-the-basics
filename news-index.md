@@ -2,6 +2,17 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2026-12-31, daily brief, draft for review
+
+- India NYE forecast update Dec 30, 2026: Datum Intelligence 15-16m quick commerce orders Dec 31 vs 9.5-10m a year earlier, below 16-17m Dec 29; about 8,800 dark stores vs 5,657 Dec 2025, platform split sums 8,015; Blinkit up to Rs 60 extra/order Dec 31-Jan 1, Zepto peak extra unnamed. Draft update, bracket link Dec 29.
+- Blinkit national 2026 recap Dec 31, 2026, company figures: 2,922 orders most frequent customer, largest order Rs 386,853, smallest Rs 11, 177.9m printouts, 15.92m litres Diet Coke up 215%, noon 27% of orders, no totals. Draft update, bracket link Dec 28.
+- Eternal Aspida AI testing agent, engineering post Dec 24, 2026 reported Dec 30: agent, memory, separate checker; 20+ apps/websites three months, 70% less smoke-check time across 15 runs, 116 AndroidWorld tasks, company figures. Draft engineering item.
+- Maharashtra FDA Dec 28-29, 2026: 115 inspections, 39 suspensions (18 Greater Mumbai), 3 cancellations, 82 improvement notices; Zepto Santacruz, Blink Commerce Goregaon East; individual violations unstated. Draft item, bracket link Dec 12.
+- Indonesia delivery rules Dec 31, 2026 deadline: no issuance announcement found Dec 31 morning PT search, limit named. Draft update, bracket link Dec 29.
+- Spain strike repeat Jan 1-2, 2027, 33 hours, about 3,000 riders called in Valencian Community, demand 0.26 euros/km from assignment. Draft update, bracket link Dec 27.
+- Taiwan foodpanda early start Dec 28, 2026 of Jan 1, 2027 floors NT$47.1/order, NT$256.25/engaged hour, secondary summary. Draft update, bracket link Dec 25.
+- LinkedIn lane: no item ran; public index returned older posts only. Audit only.
+
 ## 2026-12-30, daily brief, draft for review
 
 - KartKalesh Dec 30, 2026 price check, six apps, 30 items, 10 cities, one postal code each: Amazon Now shelf prices 1.5% above lowest, Flipkart Minutes 7.3% above; Rs 180 basket ends Rs 193 both, Blinkit Rs 240; Rs 400 basket Amazon Now Rs 416, Blinkit Rs 441; fees from Aug-Dec 2026 reports. Draft item, bracket link Dec 23.
