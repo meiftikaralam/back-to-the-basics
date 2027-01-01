@@ -2,6 +2,18 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2027-01-01, daily brief, draft for review
+
+- Eternal New Year's Eve Dec 31, 2026 actuals: more than 11m orders across Zomato and Blinkit, net order value above Rs 635 crore, biggest day by orders, second by value behind Dhanteras Nov 6, 90% on time, Blinkit 11 min average, Zomato 30 min, 600,000+ delivery partners, no app split, company figures via CFO post Jan 1. Swiggy 520,000 biryani plates, peak 1,716/min vs 1,336 a year earlier, 320,000 cakes, company figures. Draft update, bracket link Dec 31.
+- Zepto pre-listing placement first tranche allotted Dec 31, 2026, reported Jan 1, 2027: Rs 444.36 crore from 10 existing investors at Rs 30.63/share, about 19% below Rs 37.74 Oct 2025, Glade Brook Rs 238.90 crore, fresh issue Rs 8,010 crore to about Rs 7,566 crore, approved placement up to Rs 1,602 crore, listing deferred, no date. Draft item.
+- Delivery Hero Dmart assortment about 8,000 items average in 2026 vs about 4,000 in 2023, 20-30 min deliveries, close to 900 Dmarts Oct 2026, company figures reported Dec 31, 2026. Draft item.
+- India e-commerce rules effective Jan 1, 2027: sponsored labels, ranking factors, 30-day lowest prior price, annual dark-pattern self-audit certificate; readiness unclear, Amazon responded Dec 30, Zepto/Meesho declined, Flipkart/Blinkit/Instamart no response; LocalCircles 14 of 32 cleared Dec 2026; Zepto Rs 7 lakh fine disclosed, date not given; quick commerce ad spend Rs 1,325 crore 2024 to Rs 4,000 crore 2025. Draft update, bracket link Dec 27.
+- Grab Singapore fees from Jan 1, 2027: delivery S$0.60 to S$0.70, rides S$1.20 to S$1.40 in brief, Central Provident Fund operator share 7% to 10.5% of net earnings covered workers 65 and below, combined 20% to 26% at 35 and below, Platform Workers Act step-up. Draft item.
+- Four delivery pay floors start Jan 1, 2027: Seattle $0.48/min plus $0.84/mile or $5.54/offer, California $20.88/engaged hour plus $0.38/mile, Australia A$31.80/A$32.00/A$32.50 engaged hour by vehicle, Taiwan NT$47.1/order or NT$256.25/engaged hour. Draft update, bracket links Dec 29-31.
+- Spain strike running Jan 1-2, 2027, CCOO Dec 30, 2026 retaliation allegation (warnings, discipline, activity metrics), no company response found, no Jan 1 turnout yet, demand 0.26 euros/km from assignment. Draft update, bracket link Dec 31.
+- Indonesia delivery rules: Dec 31, 2026 deadline passed, no issuance announcement found Jan 1, 2027 morning PT search, limit named, passenger 8% cap already in force. Draft update, bracket link Dec 29.
+- LinkedIn lane: no item ran; public index returned older practitioner posts on India e-commerce rules and Nov 26, 2026 ONDC NearU post. Audit only.
+
 ## 2026-12-31, daily brief, draft for review
 
 - India NYE forecast update Dec 30, 2026: Datum Intelligence 15-16m quick commerce orders Dec 31 vs 9.5-10m a year earlier, below 16-17m Dec 29; about 8,800 dark stores vs 5,657 Dec 2025, platform split sums 8,015; Blinkit up to Rs 60 extra/order Dec 31-Jan 1, Zepto peak extra unnamed. Draft update, bracket link Dec 29.
