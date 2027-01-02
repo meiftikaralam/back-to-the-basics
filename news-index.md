@@ -2,6 +2,20 @@
 
 Every story seen, published or reviewed in draft. Check this file before selecting stories. A reviewed draft counts as seen. Append every drafted story the same day.
 
+## 2027-01-02, daily brief, draft for review
+
+- Swiggy shares Jan 1, 2027: intraday fall about 8%, close Rs 188.13 NSE down Rs 13.87 or 6.87% from Rs 202 after Zepto Rs 444.36 crore placement, Eternal flat. Draft update, bracket link Jan 1.
+- Jefferies report reported Jan 1, 2027: Instamart take rate about 28% of net order value, 7-8 points below Blinkit (implied 35-36%), profitability separates quick commerce in 2027, analyst figures. Draft item.
+- NIQ India 2026 report Jan 2, 2027: quick commerce 80-85% of metro e-commerce FMCG value, 73% of metro FMCG shoppers use it, 50% non-metro, average order Rs 405 metro / Rs 407 non-metro, estimates. Draft item.
+- Amazon Prime Air Bondurant, Iowa started Dec 18, 2026 reported Jan 1, 2027: first in Iowa, 7.5 miles, 5 lb, up to 5 drones / 200 flights a day expected, sound study condition not posted Dec 29, council Jan 4. Draft item, bracket link Dec 29.
+- Meesho Valmo insourcing, Kotak note Jan 1, 2027: Delhivery traded -6.7% Rs 433, Shadowfax -7.2% Rs 310 intraday; Valmo 66-67% of Meesho shipments Jul-Sep 2025 analyst estimate, cost low Rs 40s vs Rs 48-51, 18,000+ partners, 4+ handovers, no Meesho statement. Draft provider item.
+- Tennessee delivery insurance law effective Jan 1, 2027 (HB 2175, Public Chapter 1011): $50,000/$100,000/$25,000 liability in availability and service periods, company backstop, written disclosure, insurer exclusion allowed, 12-hour period-time sharing. Draft item.
+- Malaysia gig minimum income 2027 priority, minister Dec 31, 2026: job-plus-distance formula, RM160m government/Grab package starting 2027, median rider income up to RM100/month projection, no rate yet. Draft update, bracket link Dec 23.
+- Indonesia platform wage/social security drafting Dec 30, 2026 (Said Iqbal, Law 27/2026): accident, death, health insurance first, platforms expected to pay, pension open; delivery tariff rule still no issuance found Jan 2 search. Draft update, bracket link Jan 1.
+- Indonesia Zero ODOL truck enforcement from Jan 1, 2027: 124,691 trial violations Nov 13-Dec 10, 2026, 64,230 load capacity, 51,135 documents, ministry figures, monthly joint operations Jan-Apr 2027. Draft item.
+- Spain strike ended Jan 2, 2027 9 a.m. Spain time: CCOO broad turnout first hours Jan 1 claim, no verified national figure, no company response found, no further dates. Draft update, bracket link Jan 1.
+- LinkedIn lane: no item ran; older e-commerce rules posts, Nov 26, 2026 ONDC NearU, Relay Technologies podcast post dropped (date unconfirmed, numbers conflict). Audit only.
+
 ## 2027-01-01, daily brief, draft for review
 
 - Eternal New Year's Eve Dec 31, 2026 actuals: more than 11m orders across Zomato and Blinkit, net order value above Rs 635 crore, biggest day by orders, second by value behind Dhanteras Nov 6, 90% on time, Blinkit 11 min average, Zomato 30 min, 600,000+ delivery partners, no app split, company figures via CFO post Jan 1. Swiggy 520,000 biryani plates, peak 1,716/min vs 1,336 a year earlier, 320,000 cakes, company figures. Draft update, bracket link Dec 31.
